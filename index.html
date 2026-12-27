@@ -54,7 +54,7 @@ const plan=document.getElementById('plan').value;
 const result=document.getElementById('result');
 result.style.display='block';
 orderButton.style.display='none';
-if(!/^0[789][01]\\d{8}$/.test(phone)){
+if(!/^0\d{10}$/.test(phone)){
 result.textContent='Please enter a valid 11-digit Nigerian mobile number.';
 return;
 }
