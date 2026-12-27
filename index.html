@@ -38,16 +38,32 @@ footer{background:#091a2d;color:#cbd5e1;text-align:center;padding:20px;font-size
 <label for="network">Choose network</label><select id="network"><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select>
 <label for="phone">Phone number to receive data</label><input id="phone" type="tel" inputmode="numeric" maxlength="11" value="08061217720" required>
 <label for="plan">Choose data plan</label><select id="plan"><option>500MB</option><option selected>1GB</option><option>2GB</option><option>5GB</option></select>
-<button class="btn" type="submit">Preview my order</button><div class="result" id="result" aria-live="polite"></div>
-<p class="note">Design preview only. No payment, live order, Bigisub request or data delivery occurs. Prices and purchases will be added after secure integration and testing.</p></form></section>
+<button class="btn" type="submit">Preview my order</button><div class="result" id="result" aria-live="polite"></div><button class="btn" id="whatsappOrder" type="button" style="display:none;background:#1f9d55;color:white">Send order to WhatsApp</button>
+<p class="note">WhatsApp order request only. This sends your selected details to our WhatsApp for manual confirmation. No payment, live order, Bigisub request or automatic data delivery occurs.</p></form></section>
 <section class="about" id="about"><div class="heading"><h2>About Xerckson</h2><p>Xerckson Global Service focuses on making connectivity and selected bill-payment services easier to access, with convenient customer support.</p></div></section>
 <section class="contact" id="contact"><h2>Get in touch</h2><p>WhatsApp: <a href="https://wa.me/2348061217720">+234 806 121 7720</a></p><p>Email: <a href="mailto:Xerckson05@gmail.com">Xerckson05@gmail.com</a></p><p>Location: Kashim Ibrahim University, Maiduguri</p></section>
 <footer>© 2026 Xerckson Global Service. All rights reserved.</footer>
 <script>
+const orderButton=document.getElementById('whatsappOrder');
+let currentOrder='';
 document.getElementById('dataForm').addEventListener('submit',function(e){
-e.preventDefault();const network=document.getElementById('network').value,phone=document.getElementById('phone').value.trim(),plan=document.getElementById('plan').value,result=document.getElementById('result');
+e.preventDefault();
+const network=document.getElementById('network').value;
+const phone=document.getElementById('phone').value.trim();
+const plan=document.getElementById('plan').value;
+const result=document.getElementById('result');
 result.style.display='block';
-if(!/^0[789][01]\d{8}$/.test(phone)){result.textContent='Please enter a valid 11-digit Nigerian mobile number.';return;}
-result.innerHTML='<strong>Order preview</strong><br>Network: '+network+'<br>Phone number: '+phone+'<br>Data plan: '+plan+'<br><br><strong>Preview only — no payment or purchase has been made.</strong>';
+orderButton.style.display='none';
+if(!/^0[789][01]\\d{8}$/.test(phone)){
+result.textContent='Please enter a valid 11-digit Nigerian mobile number.';
+return;
+}
+currentOrder='Hello Xerckson Global Service. I want to order data.\\nNetwork: '+network+'\\nPhone number: '+phone+'\\nData plan: '+plan+'\\nPlease confirm the price and payment details.';
+result.innerHTML='<strong>Order preview</strong><br>Network: '+network+'<br>Phone number: '+phone+'<br>Data plan: '+plan+'<br><br><strong>Next: send these details to WhatsApp for confirmation.</strong>';
+orderButton.style.display='block';
+});
+orderButton.addEventListener('click',function(){
+if(!currentOrder)return;
+window.open('https://wa.me/2348061217720?text='+encodeURIComponent(currentOrder),'_blank','noopener');
 });
 </script></body></html>
