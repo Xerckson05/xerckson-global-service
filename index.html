@@ -1,81 +1,53 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102747">
-<meta name="description" content="Xerckson Global Service offers data subscriptions, airtime, VTU and bill payment support.">
-<title>Xerckson Global Service | Data & Telecommunications</title>
+<title>Xerckson Global Service</title>
 <style>
-:root{--navy:#102747;--navy2:#183a63;--gold:#d5ad50;--ink:#172437;--muted:#64748b;--bg:#f5f7fb;--white:#fff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
-header{background:var(--navy);color:white;position:sticky;top:0;z-index:10;box-shadow:0 3px 14px #07162933}
-.nav{max-width:1100px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-weight:800;letter-spacing:1px;font-size:19px;color:var(--gold)}.brand small{display:block;color:#e8edf5;font-size:10px;letter-spacing:2px}
-nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;font-size:13px}
-.hero{background:linear-gradient(135deg,#102747,#1c4775);color:white;padding:76px 20px 82px}
-.wrap{max-width:1100px;margin:auto}.hero-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:30px;align-items:center}
-.eyebrow{color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:12px}
-h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:12px 0 18px}
-.hero p{color:#dce6f2;max-width:590px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.btn{display:inline-block;padding:12px 19px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;border:1px solid transparent}
-.primary{background:var(--gold);color:#172437}.secondary{border-color:#b8c8da;color:white}
-.hero-card{background:#ffffff12;border:1px solid #ffffff30;border-radius:18px;padding:25px}
-.hero-card strong{display:block;font-size:19px;color:var(--gold);margin-bottom:8px}
-section{padding:62px 20px}.section-title{text-align:center;margin:0 auto 32px;max-width:650px}
-.section-title h2{color:var(--navy);font-size:30px;margin:0 0 8px}.section-title p{color:var(--muted);margin:0}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.card{background:white;border:1px solid #e5eaf1;border-radius:14px;padding:22px;box-shadow:0 5px 20px #10274708}
-.icon{font-size:27px}.card h3{color:var(--navy);margin:9px 0 5px}.card p{color:var(--muted);font-size:14px;margin:0}
-.about{background:white}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
-.about h2{color:var(--navy);font-size:30px}.checks{padding:0;list-style:none}.checks li{margin:9px 0}.checks li:before{content:"✓";color:#16834a;font-weight:bold;margin-right:10px}
-.contact{background:var(--navy);color:white}.contact .section-title h2{color:white}.contact .section-title p{color:#dce6f2}
-.contact-box{max-width:700px;margin:auto;background:#ffffff12;border:1px solid #ffffff30;border-radius:16px;padding:25px;text-align:center}
-.contact-box a{color:var(--gold);font-weight:bold;text-decoration:none;overflow-wrap:anywhere}
-footer{background:#091a2d;color:#cbd5e1;text-align:center;padding:22px 15px;font-size:12px}
-.note{font-size:12px;color:#64748b;margin-top:18px}
-@media(max-width:720px){.hero-grid,.about-grid{grid-template-columns:1fr}.hero{padding:55px 20px}.cards{grid-template-columns:repeat(2,1fr)}nav{gap:10px}nav a{font-size:12px}}
-@media(max-width:440px){.cards{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}nav{width:100%;justify-content:space-between}}
-</style>
-</head>
-<body>
-<header><div class="nav">
-  <div class="brand">XERCKSON <small>GLOBAL SERVICE</small></div>
-  <nav><a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-</div></header>
-<main>
-<section class="hero" id="home"><div class="wrap hero-grid">
-  <div><div class="eyebrow">Data • Airtime • Bill Payments</div>
-    <h1>Your connection.<br><span style="color:#e4bd65">Our commitment.</span></h1>
-    <p>Welcome to Xerckson Global Service. We provide convenient telecommunications services and digital payment support for individuals and businesses.</p>
-    <div class="actions"><a class="btn primary" href="https://wa.me/2348061217720?text=Hello%20Xerckson%20Global%20Service%2C%20I%20want%20to%20make%20an%20enquiry.">Chat on WhatsApp</a><a class="btn secondary" href="#services">Explore services</a></div>
-  </div>
-  <div class="hero-card"><strong>Reliable digital services</strong><div>Data subscriptions across major Nigerian networks, airtime, VTU and bill payment assistance.</div><p style="font-size:12px;color:#dce6f2">Contact us to confirm availability, prices and processing times.</p></div>
+:root{--navy:#102747;--gold:#d5ad50;--ink:#172437;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:#f5f7fb;line-height:1.6}
+header{background:var(--navy);color:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:bold;color:var(--gold);letter-spacing:1px}.brand small{display:block;color:white;font-size:10px}
+nav{display:flex;gap:15px;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-size:13px}
+.hero{background:linear-gradient(135deg,#102747,#1c4775);color:white;padding:65px 7%}.hero h1{font-size:clamp(34px,6vw,55px);line-height:1.1;margin:12px 0}.hero p{max-width:600px;color:#e0e8f2}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
+.btn{display:inline-block;background:var(--gold);color:#172437;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
+section{padding:55px 7%}.heading{text-align:center;margin:0 auto 28px}.heading h2{color:var(--navy);margin:0}.heading p,.muted{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}.card,.order{background:white;border:1px solid #e1e8f0;border-radius:14px;padding:20px}
+.card h3{color:var(--navy);margin:7px 0}.card p{font-size:14px;color:var(--muted);margin:0}
+.order-section{background:#edf2f8}.order{max-width:570px;margin:auto;padding:24px;box-shadow:0 10px 28px #10274712}
+label{display:block;font-weight:bold;color:var(--navy);font-size:13px;margin:13px 0 6px}
+input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;background:white}
+button{width:100%;margin-top:18px;font-size:15px}.result{display:none;background:#f5f7fb;border:1px solid #d7e1ed;border-radius:9px;padding:14px;margin-top:16px}
+.note{font-size:12px;color:var(--muted)}.about{background:white}.contact{background:var(--navy);color:white;text-align:center}.contact h2{color:white}.contact a{color:var(--gold)}
+footer{background:#091a2d;color:#cbd5e1;text-align:center;padding:20px;font-size:12px}
+</style></head><body>
+<header><div class="brand">XERCKSON<small>GLOBAL SERVICE</small></div><nav><a href="#home">Home</a><a href="#services">Services</a><a href="#order">Order preview</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<section class="hero" id="home"><div class="eyebrow">Data • Airtime • Bill Payments</div><h1>Your connection.<br><span style="color:#e4bd65">Our commitment.</span></h1><p>Convenient telecommunications services and digital payment support for individuals and businesses.</p><a class="btn" href="https://wa.me/2348061217720">Chat on WhatsApp</a></section>
+<section id="services"><div class="heading"><h2>Our Services</h2><p>Digital and telecommunications solutions in one place.</p></div><div class="cards">
+<div class="card"><h3>📶 Mobile Data</h3><p>MTN, Airtel, Glo and 9mobile data subscriptions.</p></div>
+<div class="card"><h3>📱 Airtime & VTU</h3><p>Airtime sales and virtual top-up services.</p></div>
+<div class="card"><h3>📺 Cable TV</h3><p>DStv, GOtv and Startimes subscription assistance.</p></div>
+<div class="card"><h3>⚡ Electricity Bills</h3><p>Electricity bill payment support.</p></div>
+<div class="card"><h3>🪪 SIM Support</h3><p>SIM registration guidance and support, subject to regulations.</p></div>
+<div class="card"><h3>✉️ Bulk SMS</h3><p>Bulk messaging for businesses and organisations.</p></div>
+<div class="card"><h3>💡 Telecom Consultancy</h3><p>Telecommunications and digital service guidance.</p></div>
 </div></section>
-<section id="services"><div class="wrap">
-  <div class="section-title"><h2>Our Services</h2><p>Digital and telecommunications solutions in one place.</p></div>
-  <div class="cards">
-    <article class="card"><div class="icon">📶</div><h3>Mobile Data</h3><p>MTN, Airtel, Glo and 9mobile data subscriptions.</p></article>
-    <article class="card"><div class="icon">📱</div><h3>Airtime & VTU</h3><p>Airtime sales and virtual top-up services.</p></article>
-    <article class="card"><div class="icon">📺</div><h3>Cable TV</h3><p>DStv, GOtv and Startimes subscription assistance.</p></article>
-    <article class="card"><div class="icon">⚡</div><h3>Electricity Bills</h3><p>Electricity bill payment support, subject to provider availability.</p></article>
-    <article class="card"><div class="icon">🪪</div><h3>SIM Support</h3><p>SIM registration guidance and support, subject to applicable regulations.</p></article>
-    <article class="card"><div class="icon">✉️</div><h3>Bulk SMS</h3><p>Bulk messaging solutions for businesses and organisations.</p></article>
-    <article class="card"><div class="icon">💡</div><h3>Telecom Consultancy</h3><p>Guidance on telecommunications and digital service solutions.</p></article>
-  </div>
-</div></section>
-<section class="about" id="about"><div class="wrap about-grid">
-  <div><div class="eyebrow">About our business</div><h2>Service you can reach. Support you can trust.</h2><p>Xerckson Global Service is a telecommunications and digital services business focused on making everyday connectivity and bill-payment services easier to access.</p></div>
-  <div class="card"><h3>Why contact Xerckson?</h3><ul class="checks"><li>Convenient WhatsApp enquiries</li><li>Multiple network options</li><li>Support for selected bill payments</li><li>Friendly customer assistance</li></ul></div>
-</div></section>
-<section class="contact" id="contact"><div class="wrap">
-  <div class="section-title"><h2>Get in touch</h2><p>Contact us for service availability, current prices and assistance.</p></div>
-  <div class="contact-box"><p><strong>WhatsApp / Phone</strong><br><a href="https://wa.me/2348061217720">+234 806 121 7720</a></p>
-  <p><strong>Email</strong><br><a href="mailto:Xerckson05@gmail.com">Xerckson05@gmail.com</a></p>
-  <p><strong>Location</strong><br>Kashim Ibrahim University, Maiduguri</p>
-  <a class="btn primary" href="https://wa.me/2348061217720?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20your%20services.">Send us a WhatsApp message</a>
-  <p class="note" style="color:#dce6f2">Online automatic purchases and payments are not activated yet. Please contact us to place an order.</p></div>
-</div></section>
-</main>
+<section class="order-section" id="order"><div class="heading"><h2>Data Order Preview</h2><p>Choose your network, phone number and data size.</p></div>
+<form class="order" id="dataForm"><div class="eyebrow">Xerckson online services</div>
+<label for="network">Choose network</label><select id="network"><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select>
+<label for="phone">Phone number to receive data</label><input id="phone" type="tel" inputmode="numeric" maxlength="11" value="08061217720" required>
+<label for="plan">Choose data plan</label><select id="plan"><option>500MB</option><option selected>1GB</option><option>2GB</option><option>5GB</option></select>
+<button class="btn" type="submit">Preview my order</button><div class="result" id="result" aria-live="polite"></div>
+<p class="note">Design preview only. No payment, live order, Bigisub request or data delivery occurs. Prices and purchases will be added after secure integration and testing.</p></form></section>
+<section class="about" id="about"><div class="heading"><h2>About Xerckson</h2><p>Xerckson Global Service focuses on making connectivity and selected bill-payment services easier to access, with convenient customer support.</p></div></section>
+<section class="contact" id="contact"><h2>Get in touch</h2><p>WhatsApp: <a href="https://wa.me/2348061217720">+234 806 121 7720</a></p><p>Email: <a href="mailto:Xerckson05@gmail.com">Xerckson05@gmail.com</a></p><p>Location: Kashim Ibrahim University, Maiduguri</p></section>
 <footer>© 2026 Xerckson Global Service. All rights reserved.</footer>
-</body></html>
+<script>
+document.getElementById('dataForm').addEventListener('submit',function(e){
+e.preventDefault();const network=document.getElementById('network').value,phone=document.getElementById('phone').value.trim(),plan=document.getElementById('plan').value,result=document.getElementById('result');
+result.style.display='block';
+if(!/^0[789][01]\d{8}$/.test(phone)){result.textContent='Please enter a valid 11-digit Nigerian mobile number.';return;}
+result.innerHTML='<strong>Order preview</strong><br>Network: '+network+'<br>Phone number: '+phone+'<br>Data plan: '+plan+'<br><br><strong>Preview only — no payment or purchase has been made.</strong>';
+});
+</script></body></html>
