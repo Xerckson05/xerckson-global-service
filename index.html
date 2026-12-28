@@ -6,77 +6,103 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102747">
 <title>Xerckson Global Service</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f5fa;color:#172437}
-header{background:#102747;color:white;padding:18px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:bold;color:#e1b957;font-size:19px}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172437}
+header{background:#102747;color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-size:19px;font-weight:bold;color:#e0b958}
 .logo small{display:block;color:white;font-size:10px;letter-spacing:2px}
-.wallet{background:#1d3c65;padding:10px;border-radius:10px;font-size:12px}
-.hero{background:linear-gradient(130deg,#102747,#24558a);color:white;padding:25px 20px}
-.hero h1{margin:5px 0;font-size:26px}
-.hero p{color:#dbe6f5;font-size:13px}
-.container{padding:18px;max-width:750px;margin:auto}
-.section-title{font-size:18px;font-weight:bold;margin:10px 0 15px;color:#102747}
-.services{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.service{background:white;border-radius:13px;padding:15px 5px;text-align:center;border:1px solid #e3e9f1;cursor:pointer}
+.wallet{background:#1c3d66;padding:10px 14px;border-radius:10px;font-size:12px}
+.hero{background:linear-gradient(130deg,#102747,#28598b);color:white;padding:35px 6%}
+.hero h1{font-size:29px;margin:10px 0}
+.hero p{font-size:14px;color:#e0e9f5}
+.container{max-width:760px;margin:auto;padding:20px}
+.heading{font-size:19px;font-weight:bold;color:#102747;margin:12px 0 16px}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.service{background:white;border:1px solid #e0e7f0;border-radius:13px;padding:16px 5px;text-align:center;cursor:pointer}
 .service.active{border:2px solid #d5ad50;background:#fffaf0}
-.service .ico{font-size:25px}
+.service .icon{font-size:26px}
 .service p{font-size:11px;font-weight:bold;margin:8px 0 0}
-.panel{background:white;padding:18px;border-radius:15px;margin-top:20px;box-shadow:0 5px 18px #1027470c}
-label{display:block;font-size:13px;font-weight:bold;margin:14px 0 6px}
-input,select{width:100%;padding:13px;border:1px solid #d5dce7;border-radius:9px;font-size:15px;background:white}
-button{border:0;border-radius:9px;padding:14px;font-weight:bold;cursor:pointer}
-.buy{background:#d5ad50;color:#102747;width:100%;margin-top:18px;font-size:15px}
-.price{background:#f3f6fa;padding:14px;border-radius:10px;margin-top:15px;display:flex;justify-content:space-between;font-weight:bold}
-.note{font-size:11px;color:#718096;line-height:1.5}
-.transactions{background:white;padding:16px;border-radius:13px;margin-top:20px}
-.transaction{border-bottom:1px solid #eee;padding:12px 0;font-size:13px}
-footer{text-align:center;background:#102747;color:white;padding:22px;font-size:12px;margin-top:25px}
-@media(max-width:380px){.services{grid-template-columns:repeat(2,1fr)}}
+.panel{background:white;border-radius:15px;padding:20px;margin-top:22px;box-shadow:0 5px 20px #10274710}
+.panel h2{font-size:19px;color:#102747;margin:0 0 12px}
+label{display:block;font-size:13px;font-weight:bold;margin:15px 0 7px}
+input,select{width:100%;padding:14px;border:1px solid #d7dfeb;border-radius:9px;background:white;font-size:15px;outline:none}
+input:focus,select:focus{border-color:#d5ad50}
+.price{display:flex;justify-content:space-between;background:#f2f5f9;padding:15px;border-radius:10px;margin-top:18px;font-weight:bold}
+.price strong{color:#a77b18}
+.buy{width:100%;padding:15px;background:#d5ad50;color:#102747;border:0;border-radius:9px;font-weight:bold;font-size:15px;margin-top:18px;cursor:pointer}
+.buy:disabled{opacity:.6}
+.note{font-size:11px;color:#718096;line-height:1.6}
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.feature{background:white;padding:15px;border-radius:12px;border:1px solid #e2e8f0;font-size:13px}
+footer{background:#102747;color:white;text-align:center;padding:25px;font-size:12px;margin-top:25px}
+footer a{color:#e0b958}
+@media(max-width:430px){.services{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
+
 <body>
 
 <header>
  <div class="logo">XERCKSON<small>GLOBAL SERVICE</small></div>
- <div class="wallet">WALLET BALANCE<br><b>₦0.00</b></div>
+ <div class="wallet">CUSTOMER SERVICE<br><b>Online Orders</b></div>
 </header>
 
 <div class="hero">
  <small>WELCOME TO XERCKSON GLOBAL</small>
  <h1>All Digital Services<br>In One Place</h1>
- <p>Fast, simple and convenient digital services.</p>
+ <p>Buy data, airtime and pay your bills conveniently.</p>
 </div>
 
-<div class="container">
- <div class="section-title">Our Services</div>
+<main class="container">
+
+ <div class="heading">Choose a Service</div>
+
  <div class="services">
-  <div class="service active" onclick="choose('Data',this)"><div class="ico">📶</div><p>Data</p></div>
-  <div class="service" onclick="choose('Airtime',this)"><div class="ico">📱</div><p>Airtime</p></div>
-  <div class="service" onclick="choose('Cable TV',this)"><div class="ico">📺</div><p>Cable TV</p></div>
-  <div class="service" onclick="choose('Electricity',this)"><div class="ico">⚡</div><p>Electricity</p></div>
-  <div class="service" onclick="choose('Edu Pins',this)"><div class="ico">🎓</div><p>Edu Pins</p></div>
-  <div class="service" onclick="choose('Bulk SMS',this)"><div class="ico">✉️</div><p>Bulk SMS</p></div>
-  <div class="service" onclick="choose('Recharge PIN',this)"><div class="ico">🎫</div><p>Recharge PIN</p></div>
-  <div class="service" onclick="choose('Airtime Swap',this)"><div class="ico">🔄</div><p>Airtime Swap</p></div>
+  <div class="service active" onclick="chooseService('Data',this)">
+   <div class="icon">📶</div><p>Data</p>
+  </div>
+  <div class="service" onclick="chooseService('Airtime',this)">
+   <div class="icon">📱</div><p>Airtime</p>
+  </div>
+  <div class="service" onclick="chooseService('Cable TV',this)">
+   <div class="icon">📺</div><p>Cable TV</p>
+  </div>
+  <div class="service" onclick="chooseService('Electricity',this)">
+   <div class="icon">⚡</div><p>Electricity</p>
+  </div>
+  <div class="service" onclick="chooseService('Edu Pins',this)">
+   <div class="icon">🎓</div><p>Edu Pins</p>
+  </div>
+  <div class="service" onclick="chooseService('Bulk SMS',this)">
+   <div class="icon">✉️</div><p>Bulk SMS</p>
+  </div>
+  <div class="service" onclick="chooseService('Recharge PIN',this)">
+   <div class="icon">🎫</div><p>Recharge PIN</p>
+  </div>
+  <div class="service" onclick="chooseService('Airtime Swap',this)">
+   <div class="icon">🔄</div><p>Airtime Swap</p>
+  </div>
  </div>
 
  <div class="panel">
-  <div class="section-title" id="formTitle">Buy Data</div>
+  <h2 id="formTitle">Buy Data</h2>
 
-  <label>Choose Network / Provider</label>
-  <select id="provider" onchange="updatePlans()">
-   <option value="MTN">MTN</option>
-   <option value="Airtel">Airtel</option>
-   <option value="Glo">Glo</option>
-   <option value="9mobile">9mobile</option>
-  </select>
+  <div id="providerField">
+   <label id="providerLabel">Select Network</label>
+   <select id="provider" onchange="updatePrice()">
+    <option value="MTN">MTN</option>
+    <option value="Airtel">Airtel</option>
+    <option value="Glo">Glo</option>
+    <option value="9mobile">9mobile</option>
+   </select>
+  </div>
 
   <label id="numberLabel">Phone Number</label>
-  <input id="phone" type="tel" placeholder="Enter phone number" maxlength="11">
+  <input id="phone" type="tel" maxlength="11" placeholder="Enter phone number">
 
-  <div id="planArea">
+  <div id="extraFields">
    <label>Select Data Plan</label>
    <select id="plan" onchange="updatePrice()">
     <option value="500MB">500MB</option>
@@ -88,117 +114,236 @@ footer{text-align:center;background:#102747;color:white;padding:22px;font-size:1
 
   <div class="price">
    <span>Estimated Price</span>
-   <span id="price">₦400</span>
+   <strong id="price">₦400</strong>
   </div>
 
-  <button class="buy" onclick="placeOrder()">CONTINUE ORDER</button>
-  <p class="note">Prices are estimates for preview only. Your order is not completed until payment and service availability are confirmed.</p>
+  <button class="buy" id="buyButton" onclick="placeOrder()">CONTINUE ORDER</button>
+
+  <p class="note">
+   Prices are estimates and may change. Orders are subject to confirmation of payment and service availability. No automatic delivery or payment is enabled yet.
+  </p>
  </div>
 
- <div class="transactions">
-  <b>Recent Transactions</b>
-  <div class="transaction">Your submitted orders will be shown in your order records.</div>
+ <div class="heading">Why Choose Xerckson?</div>
+ <div class="features">
+  <div class="feature">📲 Easy ordering</div>
+  <div class="feature">⚡ Quick order processing</div>
+  <div class="feature">🔒 Customer support</div>
+  <div class="feature">💬 WhatsApp assistance</div>
  </div>
-</div>
+
+</main>
 
 <footer>
  <b>XERCKSON GLOBAL SERVICE</b>
  <p>Reliable Digital Services</p>
+ <p>WhatsApp: <a href="https://wa.me/2348061217720">08061217720</a></p>
+ <p>Email: Xerckson05@gmail.com</p>
  <p>© 2026 Xerckson Global Service</p>
 </footer>
 
 <script>
-let service="Data";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw9kPMRhwwgv-J28NrV_DvvSQsZK7vKMHOl2z5gaWPtwBQPNDAkh3Vc0wBpXEVb1zaE/exec";
 
-const prices={
- "MTN":{"500MB":400,"1GB":800,"2GB":1500,"5GB":3500},
- "Airtel":{"500MB":400,"1GB":800,"2GB":1500,"5GB":3500},
- "Glo":{"500MB":350,"1GB":700,"2GB":1300,"5GB":3200},
- "9mobile":{"500MB":400,"1GB":800,"2GB":1500,"5GB":3500}
+let currentService = "Data";
+
+const prices = {
+ MTN: {"500MB":400,"1GB":800,"2GB":1500,"5GB":3500},
+ Airtel: {"500MB":400,"1GB":800,"2GB":1500,"5GB":3500},
+ Glo: {"500MB":350,"1GB":700,"2GB":1300,"5GB":3200},
+ "9mobile": {"500MB":400,"1GB":800,"2GB":1500,"5GB":3500}
 };
 
-function choose(name,element){
- service=name;
- document.querySelectorAll(".service").forEach(x=>x.classList.remove("active"));
+function chooseService(service, element){
+ currentService = service;
+
+ document.querySelectorAll(".service").forEach(item=>{
+  item.classList.remove("active");
+ });
  element.classList.add("active");
 
- document.getElementById("formTitle").innerText="Order "+name;
- document.getElementById("planArea").innerHTML="";
- document.getElementById("price").innerText="Confirm price";
+ document.getElementById("formTitle").innerText =
+  "Order " + service;
 
- let provider=document.getElementById("provider");
- let label=document.getElementById("numberLabel");
+ const provider = document.getElementById("provider");
+ const extra = document.getElementById("extraFields");
+ const numberLabel = document.getElementById("numberLabel");
+ const providerLabel = document.getElementById("providerLabel");
 
- if(name==="Data"){
-  provider.innerHTML='<option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option>';
-  label.innerText="Phone Number";
-  document.getElementById("planArea").innerHTML=
-  '<label>Select Data Plan</label><select id="plan" onchange="updatePrice()"><option>500MB</option><option>1GB</option><option>2GB</option><option>5GB</option></select>';
+ document.getElementById("phone").value = "";
+ extra.innerHTML = "";
+
+ if(service === "Data"){
+  providerLabel.innerText = "Select Network";
+  provider.innerHTML = `
+   <option>MTN</option><option>Airtel</option>
+   <option>Glo</option><option>9mobile</option>`;
+  numberLabel.innerText = "Phone Number";
+  extra.innerHTML = `
+   <label>Select Data Plan</label>
+   <select id="plan" onchange="updatePrice()">
+    <option>500MB</option><option>1GB</option>
+    <option>2GB</option><option>5GB</option>
+   </select>`;
   updatePrice();
- }else if(name==="Airtime"){
-  provider.innerHTML='<option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option>';
-  label.innerText="Phone Number";
-  document.getElementById("planArea").innerHTML='<label>Amount (₦)</label><input id="amount" type="number" placeholder="Enter amount">';
- }else if(name==="Cable TV"){
-  provider.innerHTML='<option>DStv</option><option>GOtv</option><option>StarTimes</option>';
-  label.innerText="Smart Card / IUC Number";
-  document.getElementById("planArea").innerHTML='<label>Subscription Package</label><input id="amount" placeholder="Enter package name">';
- }else if(name==="Electricity"){
-  provider.innerHTML='<option>IKEDC</option><option>EKEDC</option><option>Abuja Electric</option><option>Jos Electric</option><option>Other</option>';
-  label.innerText="Meter Number";
-  document.getElementById("planArea").innerHTML='<label>Amount (₦)</label><input id="amount" type="number" placeholder="Enter amount">';
+
+ }else if(service === "Airtime"){
+  providerLabel.innerText = "Select Network";
+  provider.innerHTML = `
+   <option>MTN</option><option>Airtel</option>
+   <option>Glo</option><option>9mobile</option>`;
+  numberLabel.innerText = "Phone Number";
+  extra.innerHTML = `
+   <label>Amount (₦)</label>
+   <input id="amount" type="number" min="50" placeholder="Enter amount">`;
+  showPrice("Enter amount");
+
+ }else if(service === "Cable TV"){
+  providerLabel.innerText = "Select Cable Provider";
+  provider.innerHTML = `
+   <option>DStv</option><option>GOtv</option><option>StarTimes</option>`;
+  numberLabel.innerText = "Smart Card / IUC Number";
+  extra.innerHTML = `
+   <label>Subscription Package</label>
+   <input id="amount" placeholder="e.g. Compact, Jolli, Nova">`;
+  showPrice("Confirm package price");
+
+ }else if(service === "Electricity"){
+  providerLabel.innerText = "Select Electricity Provider";
+  provider.innerHTML = `
+   <option>Abuja Electricity</option>
+   <option>Jos Electricity</option>
+   <option>Kano Electricity</option>
+   <option>Yola Electricity</option>
+   <option>Other</option>`;
+  numberLabel.innerText = "Meter Number";
+  extra.innerHTML = `
+   <label>Amount (₦)</label>
+   <input id="amount" type="number" min="100" placeholder="Enter amount">`;
+  showPrice("Enter amount");
+
+ }else if(service === "Edu Pins"){
+  providerLabel.innerText = "Select Examination";
+  provider.innerHTML = `
+   <option>WAEC</option><option>NECO</option>
+   <option>JAMB</option><option>NABTEB</option>`;
+  numberLabel.innerText = "Customer Phone Number";
+  extra.innerHTML = `
+   <label>Quantity</label>
+   <input id="amount" type="number" min="1" placeholder="Enter quantity">`;
+  showPrice("Confirm price");
+
+ }else if(service === "Bulk SMS"){
+  providerLabel.innerText = "Service";
+  provider.innerHTML = `<option>Bulk SMS</option>`;
+  numberLabel.innerText = "Contact Phone Number";
+  extra.innerHTML = `
+   <label>Number of SMS Units</label>
+   <input id="amount" type="number" min="1" placeholder="Enter SMS units">`;
+  showPrice("Confirm price");
+
+ }else if(service === "Recharge PIN"){
+  providerLabel.innerText = "Select Network";
+  provider.innerHTML = `
+   <option>MTN</option><option>Airtel</option>
+   <option>Glo</option><option>9mobile</option>`;
+  numberLabel.innerText = "Customer Phone Number";
+  extra.innerHTML = `
+   <label>Recharge Amount</label>
+   <input id="amount" type="number" min="50" placeholder="Enter amount">`;
+  showPrice("Confirm price");
+
  }else{
-  provider.innerHTML='<option>Other</option>';
-  label.innerText="Phone Number / Customer Details";
-  document.getElementById("planArea").innerHTML='<label>Details / Amount</label><input id="amount" placeholder="Enter your request">';
+  providerLabel.innerText = "Select Network";
+  provider.innerHTML = `
+   <option>MTN</option><option>Airtel</option>
+   <option>Glo</option><option>9mobile</option>`;
+  numberLabel.innerText = "Customer Phone Number";
+  extra.innerHTML = `
+   <label>Amount (₦)</label>
+   <input id="amount" type="number" min="50" placeholder="Enter amount">`;
+  showPrice("Confirm price");
  }
 }
 
-function updatePlans(){
- updatePrice();
+function showPrice(value){
+ document.getElementById("price").innerText = value;
 }
 
 function updatePrice(){
- if(service!=="Data")return;
- let network=document.getElementById("provider").value;
- let plan=document.getElementById("plan").value;
- document.getElementById("price").innerText="₦"+prices[network][plan].toLocaleString();
+ if(currentService !== "Data") return;
+
+ const network = document.getElementById("provider").value;
+ const plan = document.getElementById("plan").value;
+
+ document.getElementById("price").innerText =
+  "₦" + prices[network][plan].toLocaleString();
 }
 
 function placeOrder(){
- let phone=document.getElementById("phone").value.trim();
- let provider=document.getElementById("provider").value;
- let details="";
+ const phone = document.getElementById("phone").value.trim();
+ const provider = document.getElementById("provider").value;
 
- if(!phone){
-  alert("Please enter the required phone number or customer number.");
+ if(!/^[0-9]{11}$/.test(phone)){
+  alert("Please enter a valid 11-digit phone number or customer number.");
   return;
  }
 
- if(service==="Data"){
-  let plan=document.getElementById("plan").value;
-  details="Data Plan: "+plan;
-  details+="\nEstimated Price: "+document.getElementById("price").innerText;
+ let details = "";
+ let amount = "";
+
+ if(currentService === "Data"){
+  details = document.getElementById("plan").value;
+  amount = prices[provider][details];
+
  }else{
-  let amount=document.getElementById("amount");
-  if(!amount || !amount.value.trim()){
-   alert("Please enter the required service details.");
+  const field = document.getElementById("amount");
+
+  if(!field || !field.value.trim()){
+   alert("Please complete the order details.");
    return;
   }
-  details="Order Details: "+amount.value;
+
+  details = field.value.trim();
+  amount = field.value;
  }
 
- let message=
- "NEW ORDER - XERCKSON GLOBAL SERVICE\n\n"+
- "Service: "+service+"\n"+
- "Provider: "+provider+"\n"+
- "Customer / Meter Number: "+phone+"\n"+
- details+
- "\n\nPlease confirm availability and payment.";
+ const order = {
+  service: currentService,
+  phone: phone,
+  provider: provider,
+  plan: currentService === "Data" ? details : "",
+  details: currentService === "Data" ? "" : currentService + ": " + details,
+  amount: amount
+ };
 
- let url="https://wa.me/2348061217720?text="+encodeURIComponent(message);
- window.open(url,"_blank");
+ const message =
+  "NEW ORDER - XERCKSON GLOBAL SERVICE\n\n" +
+  "Service: " + currentService + "\n" +
+  "Provider: " + provider + "\n" +
+  "Customer Number: " + phone + "\n" +
+  "Details: " + details + "\n" +
+  "Estimated Amount: " + amount + "\n\n" +
+  "Please confirm my order.";
+
+ const whatsappURL =
+  "https://wa.me/2348061217720?text=" +
+  encodeURIComponent(message);
+
+ window.open(whatsappURL, "_blank");
+
+ fetch(SCRIPT_URL,{
+  method:"POST",
+  mode:"no-cors",
+  headers:{"Content-Type":"text/plain;charset=utf-8"},
+  body:JSON.stringify(order)
+ }).catch(error=>{
+  console.error("Order submission error:",error);
+ });
+
+ alert("Your order request has been sent. Please send the WhatsApp message to complete your request.");
 }
 </script>
+
 </body>
 </html>
