@@ -153,7 +153,7 @@ const auth=getAuth(app),db=getFirestore(app);
 const SCRIPT_URL="https://script.google.com/macros/s/AKfycbx8DXqE91QsczaYiAuqxNioJoEjpEsnr7fPW-Jo01PnuifcSj_4pqjB-0lPL4YsPzIv/exec";
 const PAYSTACK_PUBLIC_KEY="pk_test_85412102ef52f694ab68c90d3bd692f5673c7c11";
 const WALLET_URL="https://script.google.com/macros/s/AKfycbw5VpsUXvLfM61x7Ob891RDjo8SpzHUtMPn0Q8W_qVDkj2UtYqLax--wRlCj9J_E6qp/exec";
-const ADMIN_EMAIL="xerckson05@gmail.com",WA="2348061217720";
+const CK_URL="https://script.google.com/macros/s/AKfycbw0-zzdB77F82qNloRu6pbo6Po0k5SNod4w8Npi27uNMJeiVwxBWXPMarZ9pOM-Z5QU0w/exec",CK_SECRET="xerckson_ck_9f4k2m7q",NET_IDS={MTN:"01",Glo:"02","9mobile":"03",Airtel:"04"};let ckPlans=[],selPlan=null;async function ckPost(p){const r=await fetch(CK_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...p,secret:CK_SECRET})});return r.json()}const sellPrice=a=>Math.ceil(a*1.2/10)*10; const ADMIN_EMAIL="xerckson05@gmail.com",WA="2348061217720";
 const SERVICES=[["Data Subscription","Data","📶"],["Airtime Top-up","Airtime","📱"],["Cable TV Subscription","Cable","📺"],["Electricity Bills","Electricity","💡"],["Educational PINs","Edu Pins","🎓"],["Bulk SMS","Bulk SMS","💬"],["Recharge PIN","Recharge Pin","🎟️"],["Airtime Swap","Airtime Swap","🔄"]];
 const PLANS=[["200MB",150],["500MB",270],["1GB",450],["2GB",900],["5GB",2250],["10GB",4500]];
 let user=null,profile=null,service="Data Subscription",provider="MTN",plan="1GB",orders=[],adminOrders=[],adminPass="",receipt="",chatUnsub=null,adminChatUnsub=null,chatUid=null;
@@ -189,10 +189,10 @@ if(["Data Subscription","Airtime Top-up","Recharge PIN","Airtime Swap"].includes
 $("providerArea").innerHTML=`<div class="networks">${[["MTN","mtn"],["Glo","glo"],["Airtel","airtel"],["9mobile","m9"]].map(n=>`<button type="button" class="net ${n[1]} ${provider===n[0]?"active":""}" onclick="setProvider('${n[0]}')">${n[0]}</button>`).join("")}</div>`;
 }else{const o={"Cable TV Subscription":["DStv","GOtv","Startimes"],"Electricity Bills":["AEDC","IKEDC","EKEDC","KEDCO","YEDC"],"Educational PINs":["WAEC","NECO","NABTEB","JAMB"]}[service]||[];
 $("providerArea").innerHTML=o.length?`<select id="providerSelect" onchange="window._p=this.value">${o.map(x=>`<option>${x}</option>`).join("")}</select>`:`<input id="providerSelect" placeholder="Sender ID" maxlength="11">`;window._p=o[0]||""}}
-window.setProvider=p=>{provider=p;renderProvider()};
+window.setProvider=p=>{provider=p;selPlan=null;renderProvider();renderFields()};
 window.setPlan=p=>{plan=p;$("amount").value=PLANS.find(x=>x[0]===p)[1];renderFields()};
-function renderFields(){const b=$("dynamicFields");
-if(service==="Data Subscription"){b.innerHTML=`<label>Choose a Plan</label><div class="plans">${PLANS.map(p=>`<button type="button" class="plan ${plan===p[0]?"active":""}" onclick="setPlan('${p[0]}')"><b>${p[0]}</b><small>${money(p[1])}</small></button>`).join("")}</div>`;$("amount").value=PLANS.find(x=>x[0]===plan)[1]}
+function renderFields(){const b=$("dynamicFields");if(service!=="Data Subscription")$("amount").readOnly=false;
+if(service==="Data Subscription"){$("amount").readOnly=true;if(!ckPlans.length){b.innerHTML="<label>Choose a Plan</label><p class=muted>Loading plans...</p>";loadCkPlans().then(()=>renderFields()).catch(()=>{b.innerHTML="<p class=muted>Could not load plans. Check network and reopen.</p>"});return}const list=ckPlans.filter(p=>String(p.networkId)===NET_IDS[provider]&&p.amount<=6000);if(!selPlan&&list.length){selPlan=list.find(p=>/1GB/.test(p.name))||list[0];plan=selPlan.name;$("amount").value=sellPrice(selPlan.amount)}b.innerHTML=`<label>Choose a Plan</label><div class="plans">${list.map(p=>`<button type="button" class="plan ${selPlan&&String(selPlan.code)===String(p.code)?"active":""}" onclick="setPlan('${p.code}')"><b>${esc(p.name)}</b><small>${money(sellPrice(p.amount))}</small></button>`).join("")}</div>`}
 else if(service==="Airtime Top-up")b.innerHTML="";
 else if(service==="Cable TV Subscription")b.innerHTML=`<label>Smartcard / IUC Number *</label><input id="acc" required><label>Package *</label><input id="planInput" required>`;
 else if(service==="Electricity Bills")b.innerHTML=`<label>Meter Type *</label><select id="planInput"><option>Prepaid</option><option>Postpaid</option></select><label>Meter Number *</label><input id="acc" required>`;
@@ -209,8 +209,8 @@ if(Number(w.balance)<amt)throw new Error("Insufficient wallet balance. Your bala
 st("statusBox","info","Saving your order...");
 const d=await post({action:"createOrder",requestId:reqId,idToken,customerName:name,customerPhone:phone,service,provider:prov,plan:pl,accountDetails:acc,amount:amt});
 st("statusBox","info","Deducting from wallet...");
-const debit=await walletPost({action:"debitWallet",idToken:await user.getIdToken(true),orderId:d.orderId,amount:amt});setBalance(debit.balance);
-receipt=["🧾 XERCKSON GLOBAL SERVICE","Order ID: "+d.orderId,"Date: "+new Date().toLocaleString("en-NG"),"Name: "+name,"Phone: "+phone,"Service: "+service,"Provider: "+prov,"Plan: "+pl,"Amount: "+money(amt),"Payment Status: Paid from Wallet","Wallet Balance: ₦"+Number(debit.balance).toLocaleString("en-NG",{minimumFractionDigits:2})].join("\n");
+const debit=await walletPost({action:"debitWallet",idToken:await user.getIdToken(true),orderId:d.orderId,amount:amt});setBalance(debit.balance); let delivery=""; if(service==="Data Subscription"&&selPlan){st("statusBox","info","Sending data...");try{const ck=await ckPost({action:"buyData",networkId:NET_IDS[prov],planCode:selPlan.code,phone,requestId:d.orderId});delivery=JSON.stringify(ck.result||ck)}catch(e){delivery="Delivery pending: "+e.message}}
+receipt=["🧾 XERCKSON GLOBAL SERVICE","Order ID: "+d.orderId,"Date: "+new Date().toLocaleString("en-NG"),"Name: "+name,"Phone: "+phone,"Service: "+service,"Provider: "+prov,"Plan: "+pl,"Amount: "+money(amt),"Payment Status: Paid from Wallet",delivery?("Delivery: "+delivery):"","Wallet Balance: ₦"+Number(debit.balance).toLocaleString("en-NG",{minimumFractionDigits:2})].join("\n");
 $("receiptText").textContent=receipt;$("receiptBox").classList.remove("hidden");
 $("whatsappLink").href="https://wa.me/"+WA+"?text="+encodeURIComponent(receipt);
 st("statusBox","success","Order successful! Paid from wallet. Order ID: "+d.orderId);reqId="REQ-"+Date.now();loadOrders();
