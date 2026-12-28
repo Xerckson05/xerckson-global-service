@@ -1,1036 +1,912 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Xerckson Global Service | Nigerian VTU &amp; Digital Services</title>
-  <style>
-    :root {
-      --bg: #07162C;
-      --bg-secondary: #0B203F;
-      --card: #0D1F3C;
-      --card-alt: #12294D;
-      --input-bg: #061224;
-      --gold: #D4AF37;
-      --gold-bright: #F5C518;
-      --text: #F8FAFC;
-      --muted: #B6C2D1;
-      --border: rgba(212, 175, 55, 0.28);
-      --border-soft: rgba(255, 255, 255, 0.12);
-      --success: #16A34A;
-      --danger: #DC2626;
-      --warning: #D97706;
-      --radius: 12px;
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xerckson Global Service | VTU & Digital Services</title>
 
-    html[data-theme="light"] {
-      --bg: #F3F6FB;
-      --bg-secondary: #E6ECF5;
-      --card: #FFFFFF;
-      --card-alt: #F8FAFC;
-      --input-bg: #FFFFFF;
-      --gold: #B8860B;
-      --gold-bright: #996F00;
-      --text: #0F172A;
-      --muted: #475569;
-      --border: rgba(184, 134, 11, 0.35);
-      --border-soft: rgba(15, 23, 42, 0.12);
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: linear-gradient(160deg, var(--bg) 0%, var(--bg-secondary) 100%);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.5;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      padding: 12px 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .header-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .brand h1 { font-size: 1.12rem; color: var(--gold-bright); letter-spacing: 0.3px; }
-    .brand span { font-size: 0.76rem; color: var(--muted); }
-
-    .header-controls, nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-
-    .nav-btn, .util-btn {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 7px 11px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .nav-btn:hover, .util-btn:hover { border-color: var(--gold-bright); }
-    .nav-btn.active { background: var(--gold); color: #07162C; border-color: var(--gold); }
-
-    main { max-width: 1180px; margin: 0 auto; padding: 18px 14px 60px; }
-
-    .auth-shell {
-      max-width: 480px;
-      margin: 28px auto;
-    }
-
-    .hero {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
-    }
-
-    .hero h2 { color: var(--gold-bright); font-size: 1.32rem; margin-bottom: 6px; }
-    .hero p { color: var(--muted); font-size: 0.92rem; }
-
-    .announcement-bar {
-      background: rgba(212, 175, 55, 0.13);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--gold);
-      border-radius: 8px;
-      padding: 10px 12px;
-      margin-top: 12px;
-      font-size: 0.84rem;
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .service-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 10px;
-      text-align: center;
-      cursor: pointer;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.88rem;
-      box-shadow: var(--shadow);
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .service-card .icon { display: block; font-size: 1.3rem; margin-bottom: 4px; }
-    .service-card:hover { border-color: var(--gold-bright); transform: translateY(-2px); }
-    .service-card.active { background: var(--gold); color: #07162C; border-color: var(--gold-bright); }
-
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .panel h3 { color: var(--gold-bright); font-size: 1.1rem; margin-bottom: 12px; }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label { font-size: 0.83rem; color: var(--muted); font-weight: 600; }
-
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border-soft);
-      background: var(--input-bg);
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-
-    .field input:focus, .field select:focus, .field textarea:focus {
-      outline: none;
-      border-color: var(--gold-bright);
-    }
-
-    .actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; }
-
-    .btn-primary {
-      background: var(--gold);
-      color: #07162C;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
-
-    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .btn-secondary {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 11px 16px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-
-    .btn-danger {
-      background: rgba(220, 38, 38, 0.16);
-      color: #FCA5A5;
-      border: 1px solid var(--danger);
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-whatsapp {
-      display: inline-block;
-      background: #25D366;
-      color: #052E16;
-      text-decoration: none;
-      padding: 12px 18px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.94rem;
-    }
-
-    .status-box {
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      display: none;
-    }
-
-    .status-box.success { display: block; background: rgba(22, 163, 74, 0.16); border: 1px solid var(--success); color: #DCFCE7; }
-    html[data-theme="light"] .status-box.success { color: #14532D; }
-    .status-box.error { display: block; background: rgba(220, 38, 38, 0.16); border: 1px solid var(--danger); color: #FEE2E2; }
-    html[data-theme="light"] .status-box.error { color: #7F1D1D; }
-    .status-box.info { display: block; background: rgba(212, 175, 55, 0.16); border: 1px solid var(--gold); color: var(--text); }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .kpi-card {
-      background: var(--card-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-    }
-
-    .kpi-card .label { font-size: 0.78rem; color: var(--muted); }
-    .kpi-card .value { font-size: 1.3rem; font-weight: 700; color: var(--gold-bright); margin-top: 4px; }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
-    .feature-card {
-      background: var(--card-alt);
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 14px;
-    }
-
-    .feature-card h4 { color: var(--gold-bright); margin-bottom: 6px; font-size: 0.96rem; }
-    .feature-card p { font-size: 0.82rem; color: var(--muted); }
-
-    .badge {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: rgba(217, 119, 6, 0.18);
-      border: 1px solid var(--warning);
-      color: #FCD34D;
-    }
-
-    html[data-theme="light"] .badge { color: #92400E; }
-
-    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    .filter-bar input {
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border-soft);
-      background: var(--input-bg);
-      color: var(--text);
-      flex: 1;
-      min-width: 140px;
-    }
-
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
-    table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 0.84rem; }
-    th, td { padding: 10px; border-bottom: 1px solid var(--border-soft); text-align: left; vertical-align: middle; }
-    th { background: var(--bg); color: var(--gold-bright); position: sticky; top: 0; }
-
-    .auth-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-    .hidden { display: none !important; }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.8rem;
-      padding: 20px 14px;
-      border-top: 1px solid var(--border);
-      margin-top: 24px;
-    }
-
-    @media (max-width: 640px) {
-      .btn-primary, .btn-whatsapp, .btn-secondary { width: 100%; text-align: center; }
-    }
-  </style>
+<style>
+:root {
+  --bg:#07162C;--panel:#0D1F3C;--input:#061224;
+  --text:#F8FAFC;--muted:#B6C2D1;--gold:#D4AF37;
+  --border:rgba(212,175,55,.3);--success:#16A34A;
+  --danger:#DC2626;
+}
+html[data-theme="light"] {
+  --bg:#F3F6FB;--panel:#FFFFFF;--input:#FFFFFF;
+  --text:#0F172A;--muted:#475569;--gold:#B8860B;
+  --border:rgba(184,134,11,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+header{background:var(--panel);padding:14px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.header-inner,main{max-width:1150px;margin:auto}
+.header-inner{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:19px;color:var(--gold)}
+header span,.muted{color:var(--muted);font-size:13px}
+nav,.actions,.auth-tabs{display:flex;gap:7px;flex-wrap:wrap}
+button{cursor:pointer}
+.nav-btn,.util-btn,.btn-secondary{
+ background:transparent;color:var(--text);border:1px solid var(--border);
+ padding:9px 12px;border-radius:8px;font-weight:bold
+}
+.nav-btn.active{background:var(--gold);color:#07162C}
+main{padding:18px 14px 50px}
+.panel,.hero{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:16px}
+h2,h3{color:var(--gold);margin-bottom:10px}
+.hero p{color:var(--muted)}
+.notice{margin-top:12px;padding:12px;border-left:4px solid var(--gold);background:rgba(212,175,55,.12);border-radius:7px;font-size:13px}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-bottom:16px}
+.service-card{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:15px 8px;font-weight:bold}
+.service-card .icon{display:block;font-size:24px;margin-bottom:5px}
+.service-card.active{background:var(--gold);color:#07162C}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+label{font-size:13px;color:var(--muted);font-weight:bold}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--border);border-radius:8px;background:var(--input);color:var(--text);font-size:15px}
+.actions{margin-top:15px}
+.btn-primary{background:var(--gold);color:#07162C;border:0;padding:12px 18px;border-radius:8px;font-weight:bold}
+.btn-primary:disabled{opacity:.6}
+.btn-danger{background:#7F1D1D;color:white;border:0;padding:10px 14px;border-radius:8px}
+.status-box{display:none;margin-top:12px;padding:12px;border-radius:8px}
+.status-box.success{display:block;background:#DCFCE7;color:#14532D}
+.status-box.error{display:block;background:#FEE2E2;color:#7F1D1D}
+.status-box.info{display:block;background:rgba(212,175,55,.15);color:var(--text);border:1px solid var(--gold)}
+.hidden{display:none!important}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:15px}
+.kpi-card{background:var(--bg);border:1px solid var(--border);padding:13px;border-radius:9px}
+.kpi-card .value{font-size:22px;font-weight:bold;color:var(--gold)}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px}
+table{width:100%;border-collapse:collapse;min-width:750px;font-size:13px}
+th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left}
+th{color:var(--gold);background:var(--bg)}
+td select{min-width:90px;padding:6px}
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filter-bar input,.filter-bar select{flex:1;min-width:140px}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.feature-card{background:var(--bg);border:1px solid var(--border);padding:13px;border-radius:9px}
+.feature-card h4{color:var(--gold)}
+.badge{font-size:11px;color:var(--gold)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:22px}
+@media(max-width:600px){
+ .header-inner{align-items:flex-start}
+ nav{width:100%}
+ .nav-btn{font-size:12px;padding:8px}
+ .btn-primary,.btn-secondary{width:100%}
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <h1>Xerckson Global Service</h1>
-        <span data-i18n="tagline">Data, Airtime &amp; Digital Services — Nigeria</span>
-      </div>
-      <div class="header-controls">
-        <nav id="mainNav" class="hidden">
-          <button class="nav-btn active" id="tabOrderBtn" onclick="window.switchTab('order')" data-i18n="nav_order">Order</button>
-          <button class="nav-btn" id="tabCustomerBtn" onclick="window.switchTab('customer')" data-i18n="nav_account">Dashboard</button>
-          <button class="nav-btn" id="tabFeaturesBtn" onclick="window.switchTab('features')" data-i18n="nav_more">More</button>
-        </nav>
-        <button class="util-btn" id="langBtn" onclick="window.toggleLanguage()">HA</button>
-        <button class="util-btn" id="themeBtn" onclick="window.toggleTheme()">☀️</button>
-      </div>
+<header>
+ <div class="header-inner">
+  <div>
+   <h1>Xerckson Global Service</h1>
+   <span>Data, Airtime & Digital Services — Nigeria</span>
+  </div>
+  <div>
+   <nav>
+    <button class="nav-btn active" id="tabOrderBtn" onclick="switchTab('order')">Order</button>
+    <button class="nav-btn" id="tabCustomerBtn" onclick="switchTab('customer')">Account</button>
+    <button class="nav-btn" id="tabFeaturesBtn" onclick="switchTab('features')">More</button>
+    <button class="nav-btn" id="tabAdminBtn" onclick="switchTab('admin')">Admin</button>
+   </nav>
+   <div class="actions">
+    <button class="util-btn" onclick="toggleTheme()">☀️ / 🌙</button>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main>
+
+<section id="orderSection">
+ <div class="hero">
+  <h2>Place Your Order Securely</h2>
+  <p>Choose a service and submit your order. You must log in to your customer account before placing an order.</p>
+  <div class="notice">
+   <strong>Notice:</strong> Orders are processed manually after payment confirmation. Automated VTU delivery and wallet payments are not yet activated.
+  </div>
+ </div>
+
+ <div class="services-grid" id="servicesGrid"></div>
+
+ <div class="panel">
+  <h3 id="formTitle">Data Subscription Order</h3>
+  <form id="orderForm">
+   <div class="form-grid">
+    <div class="field">
+     <label>Customer Name *</label>
+     <input id="customerName" required>
     </div>
-  </header>
-
-  <main>
-    <!-- LOADING CHECK -->
-    <div id="authChecking" class="panel auth-shell" style="text-align:center;">
-      <p style="color:var(--muted);">Checking your session...</p>
+    <div class="field">
+     <label>Customer Phone Number *</label>
+     <input id="customerPhone" type="tel" maxlength="14" required>
     </div>
+   </div>
+   <div class="form-grid" id="dynamicFields" style="margin-top:12px"></div>
+   <div class="actions">
+    <button class="btn-primary" id="submitBtn" type="submit">Save & Submit Order</button>
+   </div>
+  </form>
+  <div id="statusBox" class="status-box"></div>
+  <div id="whatsappContainer" class="actions hidden">
+   <a id="whatsappLink" class="btn-primary" style="text-decoration:none" target="_blank" rel="noopener">Open WhatsApp Order</a>
+   <button class="btn-secondary" onclick="printLatestReceipt()">Print Receipt</button>
+  </div>
+ </div>
+</section>
 
-    <!-- MANDATORY LOGIN / SIGNUP GATE -->
-    <section id="authGate" class="auth-shell hidden">
-      <div class="panel">
-        <h3 data-i18n="auth_title">Customer Login &amp; Sign Up</h3>
-        <p style="color:var(--muted); font-size:0.86rem; margin-bottom:14px;">
-          Please log in or create an account to place orders and access your personal dashboard.
-        </p>
-
-        <div class="auth-tabs">
-          <button class="nav-btn active" id="authLoginTab" onclick="window.setAuthMode('login')" data-i18n="btn_login">Login</button>
-          <button class="nav-btn" id="authRegisterTab" onclick="window.setAuthMode('register')" data-i18n="btn_register">Register</button>
-          <button class="nav-btn" id="authResetTab" onclick="window.setAuthMode('reset')" data-i18n="btn_reset">Forgot Password</button>
-        </div>
-
-        <form id="authForm" novalidate>
-          <div class="field auth-reg-only hidden" style="margin-bottom:12px;">
-            <label for="authName">Full Name *</label>
-            <input id="authName" type="text" placeholder="Your full name" />
-          </div>
-          <div class="field auth-reg-only hidden" style="margin-bottom:12px;">
-            <label for="authPhone">Phone Number (Profile Only) *</label>
-            <input id="authPhone" type="tel" placeholder="e.g. 08012345678" />
-          </div>
-          <div class="field" style="margin-bottom:12px;">
-            <label for="authEmail">Email Address *</label>
-            <input id="authEmail" type="email" placeholder="you@example.com" required />
-          </div>
-          <div class="field" id="authPasswordWrap">
-            <label for="authPassword">Password *</label>
-            <input id="authPassword" type="password" placeholder="Min. 6 characters" />
-          </div>
-          <div class="actions">
-            <button type="submit" class="btn-primary" id="authSubmitBtn" style="width:100%;">Login</button>
-          </div>
-        </form>
-        <div id="authStatus" class="status-box"></div>
-      </div>
-    </section>
-
-    <!-- AUTHENTICATED APP SHELL -->
-    <div id="appShell" class="hidden">
-      <!-- ORDER SECTION -->
-      <section id="orderSection">
-        <div class="hero">
-          <h2 data-i18n="hero_title">Place Your Order Securely</h2>
-          <p data-i18n="hero_desc">Select a service below. Orders are saved to Google Sheets first, then you can open WhatsApp with your Order ID.</p>
-          <div class="announcement-bar">
-            <strong data-i18n="notice_label">Notice:</strong>
-            <span data-i18n="notice_text">Orders are processed manually after payment confirmation. Automated VTU delivery &amp; wallet payments require backend API integration.</span>
-          </div>
-        </div>
-
-        <div class="services-grid" id="servicesGrid"></div>
-
-        <div class="panel">
-          <h3 id="formTitle">Data Subscription Order</h3>
-          <form id="orderForm" novalidate>
-            <div class="form-grid">
-              <div class="field">
-                <label for="customerName" data-i18n="lbl_name">Customer Name *</label>
-                <input id="customerName" type="text" placeholder="Enter your full name" required />
-              </div>
-              <div class="field">
-                <label for="customerPhone" data-i18n="lbl_phone">Customer Phone Number *</label>
-                <input id="customerPhone" type="tel" placeholder="e.g. 08012345678" maxlength="14" required />
-              </div>
-            </div>
-            <div class="form-grid" id="dynamicFields" style="margin-top:12px;"></div>
-            <div class="actions">
-              <button type="submit" class="btn-primary" id="submitBtn" data-i18n="btn_submit">Save &amp; Submit Order</button>
-            </div>
-          </form>
-
-          <div id="statusBox" class="status-box"></div>
-          <div id="whatsappContainer" class="actions hidden">
-            <a id="whatsappLink" class="btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer" data-i18n="btn_whatsapp">
-              Open Order Summary on WhatsApp
-            </a>
-            <button type="button" class="btn-secondary" onclick="window.printLatestReceipt()" data-i18n="btn_receipt">Print Receipt</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- CUSTOMER DASHBOARD SECTION -->
-      <section id="customerSection" class="hidden">
-        <div class="panel">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-            <div>
-              <h3 style="margin:0;">Welcome, <span id="dashName">Customer</span></h3>
-              <span style="font-size:0.82rem; color:var(--muted);" id="dashEmail"></span>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn-secondary" onclick="window.loadCustomerOrders()">Refresh Orders</button>
-              <button class="btn-danger" onclick="window.handleLogout()">Logout</button>
-            </div>
-          </div>
-
-          <div class="kpi-grid">
-            <div class="kpi-card"><div class="label">Total Orders</div><div class="value" id="cKpiTotal">0</div></div>
-            <div class="kpi-card"><div class="label">Pending Orders</div><div class="value" id="cKpiPending">0</div></div>
-            <div class="kpi-card"><div class="label">Completed Orders</div><div class="value" id="cKpiCompleted">0</div></div>
-            <div class="kpi-card"><div class="label">Cancelled Orders</div><div class="value" id="cKpiCancelled">0</div></div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h3>My Order History &amp; Tracking</h3>
-          <div id="cOrdersStatus" class="status-box"></div>
-          <div class="filter-bar">
-            <input id="cTrackInput" type="text" placeholder="Track by Order ID (e.g. XER001)..." oninput="window.renderCustomerOrders()" />
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Order ID</th>
-                  <th>Date</th>
-                  <th>Service</th>
-                  <th>Provider / Plan</th>
-                  <th>Amount</th>
-                  <th>Payment</th>
-                  <th>Status</th>
-                  <th>Receipt</th>
-                </tr>
-              </thead>
-              <tbody id="customerOrdersBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h3>Account Settings</h3>
-          <form id="profileForm" class="form-grid" novalidate>
-            <div class="field">
-              <label for="profName">Full Name</label>
-              <input id="profName" type="text" required />
-            </div>
-            <div class="field">
-              <label for="profPhone">Phone Number</label>
-              <input id="profPhone" type="tel" required />
-            </div>
-            <div class="field" style="justify-content:flex-end;">
-              <button type="submit" class="btn-primary">Save Profile</button>
-            </div>
-          </form>
-          <div id="profStatus" class="status-box"></div>
-
-          <hr style="border:none; border-top:1px solid var(--border-soft); margin:16px 0;" />
-
-          <form id="passwordForm" class="form-grid" novalidate>
-            <div class="field">
-              <label for="newPassword">New Password (min 6 chars)</label>
-              <input id="newPassword" type="password" minlength="6" required />
-            </div>
-            <div class="field" style="justify-content:flex-end;">
-              <button type="submit" class="btn-secondary">Change Password</button>
-            </div>
-          </form>
-          <div id="pwdStatus" class="status-box"></div>
-        </div>
-      </section>
-
-      <!-- ADDITIONAL FEATURES SECTION -->
-      <section id="featuresSection" class="hidden">
-        <div class="panel">
-          <h3>Upcoming Platform Features</h3>
-          <p style="color:var(--muted); font-size:0.88rem; margin-bottom:14px;">
-            These modules are prepared in the UI structure and require secure backend APIs / payment gateways before going live.
-          </p>
-          <div class="features-grid">
-            <div class="feature-card"><h4>Wallet Balance</h4><p>Automated virtual account funding and instant balance deduction.</p><span class="badge">Requires Backend Integration</span></div>
-            <div class="feature-card"><h4>Deposit History</h4><p>Verified deposit ledger connected to a real payment webhook.</p><span class="badge">Requires Backend Integration</span></div>
-            <div class="feature-card"><h4>Referral System &amp; Commission</h4><p>Track referral codes and calculate commissions server-side.</p><span class="badge">Requires Backend Integration</span></div>
-            <div class="feature-card"><h4>Promo Codes</h4><p>Discount validation performed securely on the server.</p><span class="badge">Requires Backend Integration</span></div>
-            <div class="feature-card"><h4>PDF Receipts</h4><p>Printable receipt preview is active for saved orders.</p><span class="badge">Preview Ready</span></div>
-            <div class="feature-card"><h4>Customer Notifications</h4><p>SMS/email/push alerts triggered by order status changes.</p><span class="badge">Requires Backend Integration</span></div>
-            <div class="feature-card"><h4>Support Tickets</h4><p>Email Xerckson05@gmail.com or message +2348061217720 on WhatsApp.</p><span class="badge">Manual Support Active</span></div>
-            <div class="feature-card"><h4>Favorite Beneficiaries</h4><p>Save frequent meter, smartcard, and phone numbers in Firestore.</p><span class="badge">Requires Backend Integration</span></div>
-          </div>
-        </div>
-      </section>
+<section id="customerSection" class="hidden">
+ <div class="panel" id="authPanel">
+  <h3>Customer Account</h3>
+  <div class="auth-tabs">
+   <button class="nav-btn active" id="authLoginTab" onclick="setAuthMode('login')">Login</button>
+   <button class="nav-btn" id="authRegisterTab" onclick="setAuthMode('register')">Register</button>
+   <button class="nav-btn" id="authResetTab" onclick="setAuthMode('reset')">Forgot Password</button>
+  </div>
+  <form id="authForm">
+   <div class="form-grid">
+    <div class="field auth-reg-only hidden">
+     <label>Full Name *</label>
+     <input id="authName">
     </div>
-  </main>
+    <div class="field auth-reg-only hidden">
+     <label>Phone Number *</label>
+     <input id="authPhone" type="tel">
+    </div>
+    <div class="field">
+     <label>Email Address *</label>
+     <input id="authEmail" type="email" required>
+    </div>
+    <div class="field" id="authPasswordWrap">
+     <label>Password *</label>
+     <input id="authPassword" type="password">
+    </div>
+   </div>
+   <div class="actions">
+    <button class="btn-primary" id="authSubmitBtn" type="submit">Login</button>
+   </div>
+  </form>
+  <div id="authStatus" class="status-box"></div>
+ </div>
 
-  <footer>
-    Xerckson Global Service &bull; WhatsApp: +2348061217720 &bull; Email: Xerckson05@gmail.com
-  </footer>
+ <div id="customerDashboard" class="hidden">
+  <div class="panel">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <div>
+     <h3>Welcome, <span id="dashName">Customer</span></h3>
+     <span class="muted" id="dashEmail"></span>
+    </div>
+    <button class="btn-danger" onclick="handleLogout()">Logout</button>
+   </div>
+   <div class="kpi-grid" style="margin-top:15px">
+    <div class="kpi-card"><div class="muted">Total Orders</div><div class="value" id="cKpiTotal">0</div></div>
+    <div class="kpi-card"><div class="muted">Pending</div><div class="value" id="cKpiPending">0</div></div>
+    <div class="kpi-card"><div class="muted">Completed</div><div class="value" id="cKpiCompleted">0</div></div>
+    <div class="kpi-card"><div class="muted">Cancelled</div><div class="value" id="cKpiCancelled">0</div></div>
+   </div>
+  </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import {
-      getAuth,
-      onAuthStateChanged,
-      createUserWithEmailAndPassword,
-      signInWithEmailAndPassword,
-      sendPasswordResetEmail,
-      updatePassword,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      setDoc,
-      getDoc
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+  <div class="panel">
+   <h3>My Order History & Tracking</h3>
+   <div class="filter-bar">
+    <input id="cTrackInput" placeholder="Track by Order ID..." oninput="renderCustomerOrders()">
+    <button class="btn-secondary" onclick="loadCustomerOrders()">Refresh</button>
+   </div>
+   <div class="table-wrap">
+    <table>
+     <thead><tr>
+      <th>Order ID</th><th>Date</th><th>Service</th><th>Provider / Plan</th>
+      <th>Amount</th><th>Payment</th><th>Status</th><th>Receipt</th>
+     </tr></thead>
+     <tbody id="customerOrdersBody"></tbody>
+    </table>
+   </div>
+   <div id="customerOrderStatus" class="status-box"></div>
+  </div>
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyDakYFb2TXWb-Qp4wTwEy0vq69eHYOANZ0",
-      authDomain: "xerckson-global-service.firebaseapp.com",
-      projectId: "xerckson-global-service",
-      storageBucket: "xerckson-global-service.firebasestorage.app",
-      messagingSenderId: "372139979585",
-      appId: "1:372139979585:web:69762377fbf519eb81e7c0",
-      measurementId: "G-QJC5XH88QS"
-    };
+  <div class="panel">
+   <h3>Account Settings</h3>
+   <form id="profileForm" class="form-grid">
+    <div class="field"><label>Full Name</label><input id="profName" required></div>
+    <div class="field"><label>Phone Number</label><input id="profPhone" required></div>
+    <div class="field" style="justify-content:flex-end"><button class="btn-primary">Save Profile</button></div>
+   </form>
+   <div id="profStatus" class="status-box"></div>
+   <hr style="margin:18px 0;border-color:var(--border)">
+   <form id="passwordForm" class="form-grid">
+    <div class="field"><label>New Password (minimum 6 characters)</label><input id="newPassword" type="password" minlength="6" required></div>
+    <div class="field" style="justify-content:flex-end"><button class="btn-secondary">Change Password</button></div>
+   </form>
+   <div id="pwdStatus" class="status-box"></div>
+  </div>
+ </div>
+</section>
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
+<section id="featuresSection" class="hidden">
+ <div class="panel">
+  <h3>Platform Features</h3>
+  <div class="features-grid">
+   <div class="feature-card"><h4>Wallet Balance</h4><p>Automated wallet funding and balance deduction.</p><span class="badge">Backend integration required</span></div>
+   <div class="feature-card"><h4>Deposit History</h4><p>Verified payment records.</p><span class="badge">Backend integration required</span></div>
+   <div class="feature-card"><h4>Referral System</h4><p>Referral codes and commissions.</p><span class="badge">Backend integration required</span></div>
+   <div class="feature-card"><h4>Promo Codes</h4><p>Secure discount validation.</p><span class="badge">Backend integration required</span></div>
+   <div class="feature-card"><h4>PDF Receipts</h4><p>Printable order receipt is available.</p><span class="badge">Print preview active</span></div>
+   <div class="feature-card"><h4>Customer Support</h4><p>Email: Xerckson05@gmail.com</p><p>WhatsApp: +2348061217720</p></div>
+  </div>
+ </div>
+</section>
 
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw6ZlpF26lxBFq2S8uTND9VhpL4LBssyAlCsK_EmNFS-pIurTEJwphwTKCQxasp4l94/exec";
-    const WHATSAPP_NUMBER = "2348061217720";
+<section id="adminSection" class="hidden">
+ <div class="panel" id="adminLoginPanel">
+  <h3>Admin Dashboard Login</h3>
+  <p class="muted">Enter your private admin passcode.</p>
+  <div class="field" style="margin-top:12px">
+   <label>Admin Passcode</label>
+   <input id="adminPasscode" type="password">
+  </div>
+  <div class="actions"><button class="btn-primary" onclick="loadAdminOrders()">Sign In & Load Orders</button></div>
+  <div id="adminLoginStatus" class="status-box"></div>
+ </div>
 
-    const SERVICES = [
-      { name: "Data Subscription", icon: "📶" },
-      { name: "Airtime Top-up", icon: "📱" },
-      { name: "Cable TV Subscription", icon: "📺" },
-      { name: "Electricity Bills", icon: "💡" },
-      { name: "Educational PINs", icon: "🎓" },
-      { name: "Bulk SMS", icon: "💬" },
-      { name: "Recharge PIN", icon: "🎟️" },
-      { name: "Airtime Swap", icon: "🔄" }
-    ];
+ <div id="adminContent" class="hidden">
+  <div class="kpi-grid">
+   <div class="kpi-card"><div class="muted">Total Orders</div><div class="value" id="kpiTotal">0</div></div>
+   <div class="kpi-card"><div class="muted">Pending Payments</div><div class="value" id="kpiPending">0</div></div>
+   <div class="kpi-card"><div class="muted">Completed Orders</div><div class="value" id="kpiCompleted">0</div></div>
+   <div class="kpi-card"><div class="muted">Paid Sales</div><div class="value" id="kpiSales">₦0</div></div>
+  </div>
+  <div class="panel">
+   <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+    <h3>Recorded Orders</h3>
+    <div class="actions">
+     <button class="btn-secondary" onclick="loadAdminOrders()">Refresh</button>
+     <button class="btn-secondary" onclick="adminLogout()">Lock</button>
+    </div>
+   </div>
+   <div class="filter-bar">
+    <input id="searchInput" placeholder="Search order, phone or name..." oninput="renderAdminTable()">
+    <select id="serviceFilter" onchange="renderAdminTable()">
+     <option value="">All Services</option>
+     <option>Data Subscription</option><option>Airtime Top-up</option>
+     <option>Cable TV Subscription</option><option>Electricity Bills</option>
+     <option>Educational PINs</option><option>Bulk SMS</option>
+     <option>Recharge PIN</option><option>Airtime Swap</option>
+    </select>
+    <select id="statusFilter" onchange="renderAdminTable()">
+     <option value="">All Statuses</option>
+     <option>New</option><option>Processing</option><option>Completed</option><option>Cancelled</option>
+    </select>
+   </div>
+   <div id="adminStatus" class="status-box"></div>
+   <div class="table-wrap">
+    <table>
+     <thead><tr>
+      <th>Order ID</th><th>Date</th><th>Customer</th><th>Phone</th>
+      <th>Service</th><th>Provider / Plan</th><th>Account</th>
+      <th>Amount</th><th>Payment</th><th>Status</th><th>Save</th>
+     </tr></thead>
+     <tbody id="adminTableBody"></tbody>
+    </table>
+   </div>
+  </div>
+ </div>
+</section>
 
-    const I18N = {
-      en: {
-        tagline: "Data, Airtime & Digital Services — Nigeria",
-        nav_order: "Order",
-        nav_account: "Dashboard",
-        nav_more: "More",
-        hero_title: "Place Your Order Securely",
-        hero_desc: "Select a service below. Orders are saved to Google Sheets first, then you can open WhatsApp with your Order ID.",
-        notice_label: "Notice:",
-        notice_text: "Orders are processed manually after payment confirmation. Automated VTU delivery & wallet payments require backend API integration.",
-        lbl_name: "Customer Name *",
-        lbl_phone: "Customer Phone Number *",
-        btn_submit: "Save & Submit Order",
-        btn_whatsapp: "Open Order Summary on WhatsApp",
-        btn_receipt: "Print Receipt",
-        auth_title: "Customer Login & Sign Up",
-        btn_login: "Login",
-        btn_register: "Register",
-        btn_reset: "Forgot Password"
-      },
-      ha: {
-        tagline: "Data, Kati & Ayyukan Dijital — Najeriya",
-        nav_order: "Oda",
-        nav_account: "Asusu",
-        nav_more: "Ƙari",
-        hero_title: "Yi Oda Cikin Tsaro",
-        hero_desc: "Zaɓi sabis a ƙasa. Ana adana odarka a Google Sheets kafin buɗe WhatsApp da lambar oda.",
-        notice_label: "Sanarwa:",
-        notice_text: "Ana aiwatar da oda da hannu bayan tabbatar da biyan kuɗi.",
-        lbl_name: "Sunan Abokin Ciniki *",
-        lbl_phone: "Lambar Waya *",
-        btn_submit: "Adana & Aika Oda",
-        btn_whatsapp: "Buɗe Bayanin Oda a WhatsApp",
-        btn_receipt: "Buga Rasiti",
-        auth_title: "Shiga / Yi Rajista",
-        btn_login: "Shiga",
-        btn_register: "Yi Rajista",
-        btn_reset: "Manta Kalmar Sirri"
-      }
-    };
+</main>
 
-    let currentLang = "en";
-    let selectedService = "Data Subscription";
-    let currentRequestId = generateRequestId();
-    let currentUser = null;
-    let currentProfile = null;
-    let customerOrders = [];
-    let latestSavedOrder = null;
-    let authMode = "login";
+<footer>
+ Xerckson Global Service • WhatsApp: +2348061217720 • Email: Xerckson05@gmail.com
+</footer>
 
-    function escapeHtml(value) {
-      return String(value ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {
+ getAuth,onAuthStateChanged,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,sendPasswordResetEmail,
+ updatePassword,signOut
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,setDoc,getDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    function generateRequestId() {
-      return "REQ-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8).toUpperCase();
-    }
+const firebaseConfig={
+ apiKey:"AIzaSyDakYFb2TXWb-Qp4wTwEy0vq69eHYOANZ0",
+ authDomain:"xerckson-global-service.firebaseapp.com",
+ projectId:"xerckson-global-service",
+ storageBucket:"xerckson-global-service.firebasestorage.app",
+ messagingSenderId:"372139979585",
+ appId:"1:372139979585:web:69762377fbf519eb81e7c0",
+ measurementId:"G-QJC5XH88QS"
+};
 
-    function showStatus(id, type, msg) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.className = "status-box " + type;
-      el.textContent = msg;
-    }
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-    window.toggleTheme = function () {
-      const html = document.documentElement;
-      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      html.setAttribute("data-theme", next);
-      document.getElementById("themeBtn").textContent = next === "dark" ? "☀️" : "🌙";
-    };
+const APPS_SCRIPT_URL="https://script.google.com/macros/s/AKfycbx8DXqE91QsczaYiAuqxNioJoEjpEsnr7fPW-Jo01PnuifcSj_4pqjB-0lPL4YsPzIv/exec";
+const WHATSAPP_NUMBER="2348061217720";
 
-    window.toggleLanguage = function () {
-      currentLang = currentLang === "en" ? "ha" : "en";
-      document.getElementById("langBtn").textContent = currentLang === "en" ? "HA" : "EN";
-      const dict = I18N[currentLang];
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) el.textContent = dict[key];
-      });
-    };
+const SERVICES=[
+ {name:"Data Subscription",icon:"📶"},
+ {name:"Airtime Top-up",icon:"📱"},
+ {name:"Cable TV Subscription",icon:"📺"},
+ {name:"Electricity Bills",icon:"💡"},
+ {name:"Educational PINs",icon:"🎓"},
+ {name:"Bulk SMS",icon:"💬"},
+ {name:"Recharge PIN",icon:"🎟️"},
+ {name:"Airtime Swap",icon:"🔄"}
+];
 
-    window.switchTab = function (tab) {
-      if (!currentUser) {
-        return;
-      }
-      ["order", "customer", "features"].forEach((t) => {
-        document.getElementById(t + "Section").classList.toggle("hidden", t !== tab);
-      });
-      document.getElementById("tabOrderBtn").classList.toggle("active", tab === "order");
-      document.getElementById("tabCustomerBtn").classList.toggle("active", tab === "customer");
-      document.getElementById("tabFeaturesBtn").classList.toggle("active", tab === "features");
-    };
+let selectedService="Data Subscription";
+let currentRequestId=generateRequestId();
+let currentUser=null;
+let currentProfile=null;
+let customerOrders=[];
+let latestSavedOrder=null;
+let authMode="login";
+let adminPasscodeMemory="";
+let allAdminOrders=[];
 
-    function renderServiceCards() {
-      const grid = document.getElementById("servicesGrid");
-      grid.innerHTML = SERVICES.map((s) => {
-        const active = s.name === selectedService ? "active" : "";
-        return `<button type="button" class="service-card ${active}" onclick="window.selectService('${escapeHtml(s.name)}')"><span class="icon">${s.icon}</span>${escapeHtml(s.name)}</button>`;
-      }).join("");
-    }
+function generateRequestId(){
+ return "REQ-"+Date.now()+"-"+Math.random().toString(36).slice(2,8).toUpperCase();
+}
 
-    window.selectService = function (name) {
-      selectedService = name;
-      currentRequestId = generateRequestId();
-      document.getElementById("formTitle").textContent = name + " Order";
-      document.getElementById("statusBox").className = "status-box";
-      document.getElementById("whatsappContainer").classList.add("hidden");
-      renderServiceCards();
-      renderDynamicFields();
-    };
+function showStatus(id,type,message){
+ const el=document.getElementById(id);
+ if(!el)return;
+ el.className="status-box "+type;
+ el.textContent=message;
+}
 
-    function renderDynamicFields() {
-      const box = document.getElementById("dynamicFields");
-      if (selectedService === "Data Subscription") {
-        box.innerHTML = `
-          <div class="field"><label for="provider">Network *</label><select id="provider"><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select></div>
-          <div class="field"><label for="plan">Data Plan *</label><select id="plan"><option>500MB SME</option><option>1GB SME</option><option>2GB SME</option><option>5GB Weekly</option><option>10GB Monthly</option></select></div>
-          <div class="field"><label for="amount">Amount (₦) *</label><input id="amount" type="number" min="50" placeholder="e.g. 600" required /></div>`;
-      } else if (selectedService === "Airtime Top-up") {
-        box.innerHTML = `
-          <div class="field"><label for="provider">Network *</label><select id="provider"><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select></div>
-          <div class="field"><label for="amount">Amount (₦) *</label><input id="amount" type="number" min="50" placeholder="e.g. 1000" required /></div>`;
-      } else if (selectedService === "Cable TV Subscription") {
-        box.innerHTML = `
-          <div class="field"><label for="provider">Provider *</label><select id="provider"><option>DStv</option><option>GOtv</option><option>Startimes</option></select></div>
-          <div class="field"><label for="accountDetails">Smartcard / IUC Number *</label><input id="accountDetails" type="text" placeholder="Enter Smartcard/IUC" required /></div>
-          <div class="field"><label for="plan">Package *</label><input id="plan" type="text" placeholder="e.g. GOtv Jolli" required /></div>
-          <div class="field"><label for="amount">Amount (₦) *</label><input id="amount" type="number" min="100" placeholder="e.g. 4850" required /></div>`;
-      } else if (selectedService === "Electricity Bills") {
-        box.innerHTML = `
-          <div class="field"><label for="provider">DisCo *</label><select id="provider"><option>IKEDC</option><option>EKEDC</option><option>AEDC</option><option>KEDCO</option><option>YEDC</option><option>IBEDC</option></select></div>
-          <div class="field"><label for="plan">Meter Type *</label><select id="plan"><option>Prepaid</option><option>Postpaid</option></select></div>
-          <div class="field"><label for="accountDetails">Meter Number *</label><input id="accountDetails" type="text" placeholder="Enter meter number" required /></div>
-          <div class="field"><label for="amount">Amount (₦) *</label><input id="amount" type="number" min="500" placeholder="e.g. 5000" required /></div>`;
-      } else if (selectedService === "Educational PINs") {
-        box.innerHTML = `
-          <div class="field"><label for="provider">Exam Type *</label><select id="provider"><option>WAEC</option><option>NECO</option><option>NABTEB</option></select></div>
-          <div class="field"><label for="plan">Quantity *</label><input id="plan" type="number" min="1" value="1" required /></div>
-          <div class="field"><label for="accountDetails">Email / Delivery Note *</label><input id="accountDetails" type="text" placeholder="Email or WhatsApp note" required /></div>
-          <div class="field"><label for="amount">Total Amount (₦) *</label><input id="amount" type="number" min="500" placeholder="e.g. 3500" required /></div>`;
-      } else if (selectedService === "Bulk SMS") {
-        box.innerHTML = `
-          <div class="field"><label for="provider">Sender ID *</label><input id="provider" type="text" maxlength="11" placeholder="Max 11 chars" required /></div>
-          <div class="field"><label for="plan">Units *</label><input id="plan" type="text" placeholder="e.g. 500 SMS units" required /></div>
-          <div class="field"><label for="accountDetails">Recipient Notes *</label><input id="accountDetails" type="text" placeholder="Phone group / details" required /></div>
-          <div class="field"><label for="amount">Amount (₦) *</label><input id="amount" type="number" min="200" placeholder="e.g. 2000" required /></div>`;
-      } else if (selectedService === "Recharge PIN") {
-        box.innerHTML = `
-          <div class="field"><label for="provider">Network *</label><select id="provider"><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select></div>
-          <div class="field"><label for="plan">Denomination &amp; Qty *</label><input id="plan" type="text" placeholder="e.g. ₦100 x 10" required /></div>
-          <div class="field"><label for="amount">Total Amount (₦) *</label><input id="amount" type="number" min="100" placeholder="e.g. 1000" required /></div>`;
-      } else {
-        box.innerHTML = `
-          <div class="field"><label for="provider">Network *</label><select id="provider"><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select></div>
-          <div class="field"><label for="accountDetails">Bank Account Details *</label><input id="accountDetails" type="text" placeholder="Bank name &amp; account number" required /></div>
-          <div class="field"><label for="amount">Airtime Amount (₦) *</label><input id="amount" type="number" min="500" placeholder="e.g. 2000" required /></div>`;
-      }
-    }
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[char]));
+}
 
-    function openReceiptWindow(order) {
-      const w = window.open("", "_blank", "width=480,height=640");
-      if (!w) return alert("Please allow pop-ups to print receipt.");
-      w.document.write(`<html><head><title>Receipt ${escapeHtml(order.orderId)}</title><style>body{font-family:Arial,sans-serif;padding:24px;color:#0f172a}h2{color:#07162C;border-bottom:2px solid #D4AF37;padding-bottom:8px}p{margin:8px 0;font-size:14px}</style></head><body>
-        <h2>Xerckson Global Service</h2>
-        <p><strong>Order ID:</strong> ${escapeHtml(order.orderId)}</p>
-        <p><strong>Date:</strong> ${escapeHtml(order.dateTime)}</p>
-        <p><strong>Customer:</strong> ${escapeHtml(order.customerName)}</p>
-        <p><strong>Phone:</strong> ${escapeHtml(order.customerPhone)}</p>
-        <p><strong>Service:</strong> ${escapeHtml(order.service)}</p>
-        <p><strong>Provider / Plan:</strong> ${escapeHtml(order.provider)} / ${escapeHtml(order.plan)}</p>
-        <p><strong>Account:</strong> ${escapeHtml(order.accountDetails)}</p>
-        <p><strong>Amount:</strong> ₦${Number(order.amount || 0).toLocaleString("en-NG")}</p>
-        <p><strong>Payment Status:</strong> ${escapeHtml(order.paymentStatus)}</p>
-        <p><strong>Order Status:</strong> ${escapeHtml(order.orderStatus)}</p>
-        <script>window.print();<\/script></body></html>`);
-      w.document.close();
-    }
+function money(value){
+ return "₦"+Number(value||0).toLocaleString("en-NG");
+}
 
-    window.printLatestReceipt = function () {
-      if (latestSavedOrder) openReceiptWindow(latestSavedOrder);
-    };
+async function postToServer(payload){
+ const response=await fetch(APPS_SCRIPT_URL,{
+  method:"POST",
+  headers:{"Content-Type":"text/plain;charset=utf-8"},
+  body:JSON.stringify(payload)
+ });
+ const data=await response.json();
+ if(!response.ok||!data.success){
+  throw new Error(data.error||"Server request failed.");
+ }
+ return data;
+}
 
-    window.printCustomerReceipt = function (orderId) {
-      const found = customerOrders.find((o) => o.orderId === orderId);
-      if (found) openReceiptWindow(found);
-    };
+window.toggleTheme=function(){
+ const html=document.documentElement;
+ html.dataset.theme=html.dataset.theme==="dark"?"light":"dark";
+};
 
-    document.getElementById("orderForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!currentUser) {
-        return showStatus("statusBox", "error", "You must be logged in to place an order.");
-      }
+window.switchTab=function(tab){
+ ["order","customer","features","admin"].forEach(name=>{
+  document.getElementById(name+"Section").classList.toggle("hidden",name!==tab);
+  document.getElementById("tab"+name.charAt(0).toUpperCase()+name.slice(1)+"Btn")
+   .classList.toggle("active",name===tab);
+ });
+};
 
-      const btn = document.getElementById("submitBtn");
-      const waContainer = document.getElementById("whatsappContainer");
-      waContainer.classList.add("hidden");
+function renderServiceCards(){
+ document.getElementById("servicesGrid").innerHTML=SERVICES.map(s=>`
+  <button type="button" class="service-card ${s.name===selectedService?"active":""}"
+   onclick="selectService('${s.name}')">
+   <span class="icon">${s.icon}</span>${s.name}
+  </button>`).join("");
+}
 
-      const customerName = document.getElementById("customerName").value.trim();
-      const customerPhone = document.getElementById("customerPhone").value.trim().replace(/\s+/g, "");
-      const provider = document.getElementById("provider")?.value.trim() || "-";
-      const plan = document.getElementById("plan")?.value.trim() || "-";
-      const accountDetails = document.getElementById("accountDetails")?.value.trim() || customerPhone;
-      const amount = Number(document.getElementById("amount")?.value || 0);
+window.selectService=function(name){
+ selectedService=name;
+ currentRequestId=generateRequestId();
+ document.getElementById("formTitle").textContent=name+" Order";
+ document.getElementById("statusBox").className="status-box";
+ document.getElementById("whatsappContainer").classList.add("hidden");
+ renderServiceCards();
+ renderDynamicFields();
+};
 
-      if (!customerName || customerName.length < 2) return showStatus("statusBox", "error", "Please enter a valid customer name.");
-      if (!/^0[789][01]\d{8}$/.test(customerPhone) && !/^\+?234[789][01]\d{8}$/.test(customerPhone)) {
-        return showStatus("statusBox", "error", "Invalid Nigerian phone number (e.g. 08012345678).");
-      }
-      if (!amount || amount <= 0) return showStatus("statusBox", "error", "Please enter a valid amount in Naira.");
+function renderDynamicFields(){
+ const box=document.getElementById("dynamicFields");
+ const network=`<option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option>`;
+ const amount=`<div class="field"><label>Amount (₦) *</label><input id="amount" type="number" min="1" required></div>`;
+ const provider=`<div class="field"><label>Network / Provider *</label><select id="provider">${network}</select></div>`;
 
-      btn.disabled = true;
-      btn.textContent = "Saving...";
-      showStatus("statusBox", "info", "Saving your order to Google Sheets...");
+ if(selectedService==="Data Subscription"){
+  box.innerHTML=provider+`
+   <div class="field"><label>Data Plan *</label><select id="plan">
+   <option>500MB SME</option><option>1GB SME</option><option>2GB SME</option>
+   <option>5GB Weekly</option><option>10GB Monthly</option></select></div>`+amount;
+ }else if(selectedService==="Airtime Top-up"){
+  box.innerHTML=provider+amount;
+ }else if(selectedService==="Cable TV Subscription"){
+  box.innerHTML=`
+   <div class="field"><label>Provider *</label><select id="provider"><option>DStv</option><option>GOtv</option><option>Startimes</option></select></div>
+   <div class="field"><label>Smartcard / IUC Number *</label><input id="accountDetails" required></div>
+   <div class="field"><label>Package *</label><input id="plan" required></div>`+amount;
+ }else if(selectedService==="Electricity Bills"){
+  box.innerHTML=`
+   <div class="field"><label>DisCo *</label><select id="provider"><option>IKEDC</option><option>EKEDC</option><option>AEDC</option><option>KEDCO</option><option>YEDC</option><option>IBEDC</option></select></div>
+   <div class="field"><label>Meter Type *</label><select id="plan"><option>Prepaid</option><option>Postpaid</option></select></div>
+   <div class="field"><label>Meter Number *</label><input id="accountDetails" required></div>`+amount;
+ }else if(selectedService==="Educational PINs"){
+  box.innerHTML=`
+   <div class="field"><label>Exam Type *</label><select id="provider"><option>WAEC</option><option>NECO</option><option>NABTEB</option></select></div>
+   <div class="field"><label>Quantity *</label><input id="plan" type="number" min="1" value="1" required></div>
+   <div class="field"><label>Email / Delivery Note *</label><input id="accountDetails" required></div>`+amount;
+ }else if(selectedService==="Bulk SMS"){
+  box.innerHTML=`
+   <div class="field"><label>Sender ID *</label><input id="provider" maxlength="11" required></div>
+   <div class="field"><label>Units *</label><input id="plan" required></div>
+   <div class="field"><label>Recipient Notes *</label><input id="accountDetails" required></div>`+amount;
+ }else if(selectedService==="Recharge PIN"){
+  box.innerHTML=provider+`
+   <div class="field"><label>Denomination & Quantity *</label><input id="plan" placeholder="₦100 x 10" required></div>`+amount;
+ }else{
+  box.innerHTML=provider+`
+   <div class="field"><label>Bank Account Details *</label><input id="accountDetails" required></div>`+amount;
+ }
+}
 
-      try {
-        const res = await fetch(APPS_SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "createOrder",
-            requestId: currentRequestId,
-            customerUid: currentUser.uid,
-            customerEmail: currentUser.email || "",
-            customerName,
-            customerPhone,
-            service: selectedService,
-            provider,
-            plan,
-            accountDetails,
-            amount
-          })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.success) throw new Error(data.error || "Failed to save order.");
+function openReceiptWindow(order){
+ const w=window.open("","_blank","width=480,height=640");
+ if(!w){alert("Please allow pop-ups to print receipt.");return;}
+ const fields={
+  orderId:order.orderId,dateTime:order.dateTime,customerName:order.customerName,
+  customerPhone:order.customerPhone,service:order.service,
+  provider:order.provider,plan:order.plan,accountDetails:order.accountDetails,
+  paymentStatus:order.paymentStatus,orderStatus:order.orderStatus
+ };
+ const safe=key=>escapeHTML(fields[key]||"-");
+ w.document.write(`
+ <html><head><title>Order Receipt</title>
+ <style>body{font-family:Arial;padding:24px;color:#111}h2{border-bottom:2px solid #D4AF37;padding-bottom:10px}p{margin:12px 0}</style>
+ </head><body>
+ <h2>Xerckson Global Service</h2>
+ <p><b>Order ID:</b> ${safe("orderId")}</p>
+ <p><b>Date:</b> ${safe("dateTime")}</p>
+ <p><b>Customer:</b> ${safe("customerName")}</p>
+ <p><b>Phone:</b> ${safe("customerPhone")}</p>
+ <p><b>Service:</b> ${safe("service")}</p>
+ <p><b>Provider / Plan:</b> ${safe("provider")} / ${safe("plan")}</p>
+ <p><b>Account:</b> ${safe("accountDetails")}</p>
+ <p><b>Amount:</b> ${money(order.amount)}</p>
+ <p><b>Payment:</b> ${safe("paymentStatus")}</p>
+ <p><b>Order Status:</b> ${safe("orderStatus")}</p>
+ <script>window.onload=()=>window.print();<\/script>
+ </body></html>`);
+ w.document.close();
+}
 
-        latestSavedOrder = {
-          orderId: data.orderId,
-          dateTime: data.timestamp || new Date().toISOString(),
-          customerName,
-          customerPhone,
-          service: selectedService,
-          provider,
-          plan,
-          accountDetails,
-          amount,
-          paymentStatus: "Pending",
-          orderStatus: "New"
-        };
+window.printLatestReceipt=function(){
+ if(latestSavedOrder)openReceiptWindow(latestSavedOrder);
+};
 
-        await window.loadCustomerOrders();
+window.printCustomerReceipt=function(orderId){
+ const found=customerOrders.find(o=>o.orderId===orderId);
+ if(found)openReceiptWindow(found);
+};
 
-        const msg = [
-          "Hello Xerckson Global Service,",
-          "New Order Saved:",
-          "Order ID: " + data.orderId,
-          "Name: " + customerName,
-          "Phone: " + customerPhone,
-          "Service: " + selectedService,
-          "Provider: " + provider,
-          "Plan: " + plan,
-          "Account: " + accountDetails,
-          "Amount: ₦" + amount.toLocaleString("en-NG"),
-          "Payment Status: Pending"
-        ].join("\n");
+// CUSTOMER ORDER SUBMISSION
+document.getElementById("orderForm").addEventListener("submit",async e=>{
+ e.preventDefault();
 
-        document.getElementById("whatsappLink").href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
-        waContainer.classList.remove("hidden");
-        showStatus("statusBox", "success", `Order saved! Order ID: ${data.orderId}. Payment Status: Pending.`);
-        currentRequestId = generateRequestId();
-      } catch (err) {
-        showStatus("statusBox", "error", "Order NOT saved: " + (err.message || err));
-      } finally {
-        btn.disabled = false;
-        btn.textContent = I18N[currentLang].btn_submit;
-      }
-    });
+ const btn=document.getElementById("submitBtn");
+ document.getElementById("whatsappContainer").classList.add("hidden");
 
-    window.setAuthMode = function (mode) {
-      authMode = mode;
-      document.getElementById("authLoginTab").classList.toggle("active", mode === "login");
-      document.getElementById("authRegisterTab").classList.toggle("active", mode === "register");
-      document.getElementById("authResetTab").classList.toggle("active", mode === "reset");
-      document.querySelectorAll(".auth-reg-only").forEach((el) => el.classList.toggle("hidden", mode !== "register"));
-      document.getElementById("authPasswordWrap").classList.toggle("hidden", mode === "reset");
-      document.getElementById("authSubmitBtn").textContent =
-        mode === "login" ? "Login" : mode === "register" ? "Create Account" : "Send Reset Link";
-      document.getElementById("authStatus").className = "status-box";
-    };
+ if(!currentUser){
+  showStatus("statusBox","error","Please register or login to your customer account before placing an order.");
+  switchTab("customer");
+  return;
+ }
 
-    document.getElementById("authForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = document.getElementById("authEmail").value.trim();
-      const password = document.getElementById("authPassword").value;
-      const name = document.getElementById("authName").value.trim();
-      const phone = document.getElementById("authPhone").value.trim();
+ const customerName=document.getElementById("customerName").value.trim();
+ const customerPhone=document.getElementById("customerPhone").value.trim().replace(/\s+/g,"");
+ const provider=document.getElementById("provider")?.value.trim()||"-";
+ const plan=document.getElementById("plan")?.value.trim()||"-";
+ const accountDetails=document.getElementById("accountDetails")?.value.trim()||customerPhone;
+ const amount=Number(document.getElementById("amount")?.value||0);
 
-      if (!email) return showStatus("authStatus", "error", "Please enter your email address.");
+ if(customerName.length<2)return showStatus("statusBox","error","Enter a valid customer name.");
+ if(!/^0[789][01]\d{8}$/.test(customerPhone)&&!/^\+?234[789][01]\d{8}$/.test(customerPhone)){
+  return showStatus("statusBox","error","Enter a valid Nigerian phone number.");
+ }
+ if(!amount||amount<=0)return showStatus("statusBox","error","Enter a valid amount.");
 
-      try {
-        if (authMode === "reset") {
-          await sendPasswordResetEmail(auth, email);
-          return showStatus("authStatus", "success", "Password reset email sent. Check your inbox.");
-        }
-        if (password.length < 6) return showStatus("authStatus", "error", "Password must be at least 6 characters.");
+ btn.disabled=true;
+ btn.textContent="Saving...";
+ showStatus("statusBox","info","Verifying account and saving your order...");
 
-        if (authMode === "register") {
-          if (!name || !phone) return showStatus("authStatus", "error", "Please enter your name and phone number.");
-          const cred = await createUserWithEmailAndPassword(auth, email, password);
-          await setDoc(doc(db, "customers", cred.user.uid), {
-            uid: cred.user.uid,
-            name,
-            email,
-            phone,
-            createdAt: new Date().toISOString()
-          });
-          showStatus("authStatus", "success", "Account created successfully.");
-        } else {
-          await signInWithEmailAndPassword(auth, email, password);
-          showStatus("authStatus", "success", "Logged in successfully.");
-        }
-      } catch (err) {
-        showStatus("authStatus", "error", err.message || "Authentication failed.");
-      }
-    });
+ try{
+  const idToken=await currentUser.getIdToken(true);
 
-    window.handleLogout = async function () {
-      customerOrders = [];
-      currentProfile = null;
-      await signOut(auth);
-    };
+  const data=await postToServer({
+   action:"createOrder",
+   requestId:currentRequestId,
+   idToken,
+   customerName,
+   customerPhone,
+   service:selectedService,
+   provider,
+   plan,
+   accountDetails,
+   amount
+  });
 
-    async function loadCustomerProfile(user) {
-      const snap = await getDoc(doc(db, "customers", user.uid));
-      currentProfile = snap.exists() ? snap.data() : { name: user.email, email: user.email, phone: "" };
-      document.getElementById("dashName").textContent = currentProfile.name || "Customer";
-      document.getElementById("dashEmail").textContent = currentProfile.email || user.email;
-      document.getElementById("profName").value = currentProfile.name || "";
-      document.getElementById("profPhone").value = currentProfile.phone || "";
-      document.getElementById("customerName").value = currentProfile.name || "";
-      document.getElementById("customerPhone").value = currentProfile.phone || "";
-    }
+  latestSavedOrder={
+   orderId:data.orderId,
+   dateTime:data.timestamp||new Date().toISOString(),
+   customerName,customerPhone,service:selectedService,
+   provider,plan,accountDetails,amount,
+   paymentStatus:"Pending",orderStatus:"New"
+  };
 
-    window.loadCustomerOrders = async function () {
-      if (!currentUser) return;
-      showStatus("cOrdersStatus", "info", "Loading your orders from Google Sheets...");
-      try {
-        const res = await fetch(APPS_SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "customerGetOrders",
-            customerUid: currentUser.uid,
-            customerEmail: currentUser.email || ""
-          })
-        });
-        const data = await res.json();
-        if (!data.success) {
-          throw new Error(data.error || "Could not load orders.");
-        }
-        customerOrders = data.orders || [];
-        showStatus("cOrdersStatus", "success", `Synced ${customerOrders.length} orders.`);
-      } catch (err) {
-        customerOrders = [];
-        showStatus("cOrdersStatus", "error", "Could not sync orders: " + (err.message || err));
-      }
+  const message=[
+   "Hello Xerckson Global Service,",
+   "New Order Saved:",
+   "Order ID: "+data.orderId,
+   "Name: "+customerName,
+   "Phone: "+customerPhone,
+   "Service: "+selectedService,
+   "Provider: "+provider,
+   "Plan: "+plan,
+   "Account: "+accountDetails,
+   "Amount: "+money(amount),
+   "Payment Status: Pending"
+  ].join("\n");
 
-      document.getElementById("cKpiTotal").textContent = customerOrders.length;
-      document.getElementById("cKpiPending").textContent = customerOrders.filter((o) => o.orderStatus === "New" || o.orderStatus === "Processing").length;
-      document.getElementById("cKpiCompleted").textContent = customerOrders.filter((o) => o.orderStatus === "Completed").length;
-      document.getElementById("cKpiCancelled").textContent = customerOrders.filter((o) => o.orderStatus === "Cancelled").length;
-      window.renderCustomerOrders();
-    };
+  document.getElementById("whatsappLink").href=
+   "https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
 
-    window.renderCustomerOrders = function () {
-      const term = document.getElementById("cTrackInput").value.trim().toLowerCase();
-      const rows = customerOrders.filter((o) => !term || String(o.orderId).toLowerCase().includes(term));
-      const body = document.getElementById("customerOrdersBody");
-      if (!rows.length) {
-        body.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);">No orders found.</td></tr>';
-        return;
-      }
-      body.innerHTML = rows.map((o) => `
-        <tr>
-          <td><strong>${escapeHtml(o.orderId)}</strong></td>
-          <td>${escapeHtml(o.dateTime)}</td>
-          <td>${escapeHtml(o.service)}</td>
-          <td>${escapeHtml(o.provider)} / ${escapeHtml(o.plan)}</td>
-          <td>₦${Number(o.amount || 0).toLocaleString("en-NG")}</td>
-          <td>${escapeHtml(o.paymentStatus)}</td>
-          <td>${escapeHtml(o.orderStatus)}</td>
-          <td><button class="util-btn" onclick="window.printCustomerReceipt('${escapeHtml(o.orderId)}')">Receipt</button></td>
-        </tr>`).join("");
-    };
+  document.getElementById("whatsappContainer").classList.remove("hidden");
+  showStatus("statusBox","success","Order saved successfully! Your Order ID is "+data.orderId);
+  currentRequestId=generateRequestId();
 
-    document.getElementById("profileForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!currentUser) return;
-      const name = document.getElementById("profName").value.trim();
-      const phone = document.getElementById("profPhone").value.trim();
-      try {
-        await setDoc(doc(db, "customers", currentUser.uid), {
-          uid: currentUser.uid,
-          name,
-          email: currentUser.email,
-          phone,
-          updatedAt: new Date().toISOString()
-        }, { merge: true });
-        document.getElementById("dashName").textContent = name;
-        showStatus("profStatus", "success", "Profile updated.");
-      } catch (err) {
-        showStatus("profStatus", "error", err.message);
-      }
-    });
+  await loadCustomerOrders();
+ }catch(err){
+  showStatus("statusBox","error","Order NOT saved: "+(err.message||err));
+ }finally{
+  btn.disabled=false;
+  btn.textContent="Save & Submit Order";
+ }
+});
 
-    document.getElementById("passwordForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!currentUser) return;
-      const pwd = document.getElementById("newPassword").value;
-      try {
-        await updatePassword(currentUser, pwd);
-        document.getElementById("newPassword").value = "";
-        showStatus("pwdStatus", "success", "Password changed successfully.");
-      } catch (err) {
-        showStatus("pwdStatus", "error", err.message + " (If required, log out and log back in first.)");
-      }
-    });
+// AUTH MODE
+window.setAuthMode=function(mode){
+ authMode=mode;
+ document.getElementById("authLoginTab").classList.toggle("active",mode==="login");
+ document.getElementById("authRegisterTab").classList.toggle("active",mode==="register");
+ document.getElementById("authResetTab").classList.toggle("active",mode==="reset");
+ document.querySelectorAll(".auth-reg-only").forEach(el=>{
+  el.classList.toggle("hidden",mode!=="register");
+ });
+ document.getElementById("authPasswordWrap").classList.toggle("hidden",mode==="reset");
+ document.getElementById("authPassword").required=mode!=="reset";
+ document.getElementById("authSubmitBtn").textContent=
+  mode==="login"?"Login":mode==="register"?"Create Account":"Send Reset Link";
+ document.getElementById("authStatus").className="status-box";
+};
 
-    onAuthStateChanged(auth, async (user) => {
-      currentUser = user;
-      document.getElementById("authChecking").classList.add("hidden");
+document.getElementById("authForm").addEventListener("submit",async e=>{
+ e.preventDefault();
 
-      if (!user) {
-        document.getElementById("authGate").classList.remove("hidden");
-        document.getElementById("appShell").classList.add("hidden");
-        document.getElementById("mainNav").classList.add("hidden");
-      } else {
-        document.getElementById("authGate").classList.add("hidden");
-        document.getElementById("appShell").classList.remove("hidden");
-        document.getElementById("mainNav").classList.remove("hidden");
-        await loadCustomerProfile(user);
-        await window.loadCustomerOrders();
-        window.switchTab("order");
-      }
-    });
+ const email=document.getElementById("authEmail").value.trim();
+ const password=document.getElementById("authPassword").value;
+ const name=document.getElementById("authName").value.trim();
+ const phone=document.getElementById("authPhone").value.trim();
+ const btn=document.getElementById("authSubmitBtn");
 
-    renderServiceCards();
-    renderDynamicFields();
-  </script>
+ if(!email)return showStatus("authStatus","error","Enter your email address.");
+
+ btn.disabled=true;
+ try{
+  if(authMode==="reset"){
+   await sendPasswordResetEmail(auth,email);
+   showStatus("authStatus","success","Password reset link sent. Check your email.");
+   return;
+  }
+
+  if(password.length<6)return showStatus("authStatus","error","Password must be at least 6 characters.");
+
+  if(authMode==="register"){
+   if(!name||!phone)return showStatus("authStatus","error","Enter your name and phone number.");
+   if(!/^0[789][01]\d{8}$/.test(phone))return showStatus("authStatus","error","Enter a valid Nigerian phone number.");
+
+   const cred=await createUserWithEmailAndPassword(auth,email,password);
+   await setDoc(doc(db,"customers",cred.user.uid),{
+    name,email,phone,createdAt:new Date().toISOString()
+   });
+   showStatus("authStatus","success","Account created successfully.");
+  }else{
+   await signInWithEmailAndPassword(auth,email,password);
+   showStatus("authStatus","success","Login successful.");
+  }
+ }catch(err){
+  showStatus("authStatus","error",err.message||"Authentication failed.");
+ }finally{
+  btn.disabled=false;
+ }
+});
+
+window.handleLogout=async function(){
+ await signOut(auth);
+};
+
+// CUSTOMER PROFILE
+async function loadCustomerProfile(user){
+ const snap=await getDoc(doc(db,"customers",user.uid));
+ currentProfile=snap.exists()?snap.data():{
+  name:user.email,email:user.email,phone:""
+ };
+
+ document.getElementById("dashName").textContent=currentProfile.name||"Customer";
+ document.getElementById("dashEmail").textContent=user.email||"";
+ document.getElementById("profName").value=currentProfile.name||"";
+ document.getElementById("profPhone").value=currentProfile.phone||"";
+
+ if(!document.getElementById("customerName").value){
+  document.getElementById("customerName").value=currentProfile.name||"";
+ }
+ if(!document.getElementById("customerPhone").value){
+  document.getElementById("customerPhone").value=currentProfile.phone||"";
+ }
+}
+
+// CUSTOMER ORDERS: GOOGLE SHEETS THROUGH APPS SCRIPT
+window.loadCustomerOrders=async function(){
+ if(!currentUser)return;
+
+ showStatus("customerOrderStatus","info","Loading your order history...");
+
+ try{
+  const idToken=await currentUser.getIdToken();
+  const data=await postToServer({
+   action:"customerGetOrders",
+   idToken
+  });
+
+  customerOrders=Array.isArray(data.orders)?data.orders:[];
+  updateCustomerKPIs();
+  renderCustomerOrders();
+
+  document.getElementById("customerOrderStatus").className="status-box";
+ }catch(err){
+  customerOrders=[];
+  updateCustomerKPIs();
+  renderCustomerOrders();
+  showStatus("customerOrderStatus","error","Could not load orders: "+err.message);
+ }
+};
+
+function updateCustomerKPIs(){
+ document.getElementById("cKpiTotal").textContent=customerOrders.length;
+ document.getElementById("cKpiPending").textContent=
+  customerOrders.filter(o=>o.orderStatus==="New"||o.orderStatus==="Processing").length;
+ document.getElementById("cKpiCompleted").textContent=
+  customerOrders.filter(o=>o.orderStatus==="Completed").length;
+ document.getElementById("cKpiCancelled").textContent=
+  customerOrders.filter(o=>o.orderStatus==="Cancelled").length;
+}
+
+window.renderCustomerOrders=function(){
+ const term=document.getElementById("cTrackInput").value.trim().toLowerCase();
+ const rows=customerOrders.filter(o=>!term||String(o.orderId).toLowerCase().includes(term));
+ const body=document.getElementById("customerOrdersBody");
+
+ if(!rows.length){
+  body.innerHTML='<tr><td colspan="8">No orders found.</td></tr>';
+  return;
+ }
+
+ body.innerHTML=rows.map(o=>`
+ <tr>
+  <td><strong>${escapeHTML(o.orderId)}</strong></td>
+  <td>${escapeHTML(o.dateTime)}</td>
+  <td>${escapeHTML(o.service)}</td>
+  <td>${escapeHTML(o.provider)} / ${escapeHTML(o.plan)}</td>
+  <td>${money(o.amount)}</td>
+  <td>${escapeHTML(o.paymentStatus)}</td>
+  <td>${escapeHTML(o.orderStatus)}</td>
+  <td><button class="util-btn" onclick="printCustomerReceipt('${escapeHTML(o.orderId)}')">Receipt</button></td>
+ </tr>`).join("");
+};
+
+// SAVE PROFILE
+document.getElementById("profileForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!currentUser)return;
+
+ const name=document.getElementById("profName").value.trim();
+ const phone=document.getElementById("profPhone").value.trim();
+
+ if(!name||!phone)return showStatus("profStatus","error","Enter your name and phone number.");
+
+ try{
+  await setDoc(doc(db,"customers",currentUser.uid),{
+   name,
+   email:currentUser.email,
+   phone,
+   updatedAt:new Date().toISOString()
+  },{merge:true});
+
+  currentProfile={...currentProfile,name,phone};
+  document.getElementById("dashName").textContent=name;
+  showStatus("profStatus","success","Profile updated successfully.");
+ }catch(err){
+  showStatus("profStatus","error",err.message);
+ }
+});
+
+// CHANGE PASSWORD
+document.getElementById("passwordForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!currentUser)return;
+
+ const password=document.getElementById("newPassword").value;
+ if(password.length<6)return showStatus("pwdStatus","error","Password must be at least 6 characters.");
+
+ try{
+  await updatePassword(currentUser,password);
+  document.getElementById("newPassword").value="";
+  showStatus("pwdStatus","success","Password changed successfully.");
+ }catch(err){
+  showStatus("pwdStatus","error",err.message+" Please login again if required.");
+ }
+});
+
+// AUTH STATE
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;
+
+ document.getElementById("authPanel").classList.toggle("hidden",!!user);
+ document.getElementById("customerDashboard").classList.toggle("hidden",!user);
+
+ if(user){
+  try{
+   await loadCustomerProfile(user);
+   await loadCustomerOrders();
+  }catch(err){
+   showStatus("customerOrderStatus","error","Could not load account data: "+err.message);
+  }
+ }else{
+  currentProfile=null;
+  customerOrders=[];
+  updateCustomerKPIs();
+  document.getElementById("customerOrdersBody").innerHTML="";
+ }
+});
+
+// ADMIN
+window.loadAdminOrders=async function(){
+ const entered=document.getElementById("adminPasscode").value;
+ if(entered)adminPasscodeMemory=entered;
+ if(!adminPasscodeMemory)return showStatus("adminLoginStatus","error","Enter your admin passcode.");
+
+ showStatus("adminLoginStatus","info","Verifying admin access...");
+
+ try{
+  const data=await postToServer({
+   action:"adminGetOrders",
+   passcode:adminPasscodeMemory
+  });
+
+  allAdminOrders=data.orders||[];
+  document.getElementById("adminLoginPanel").classList.add("hidden");
+  document.getElementById("adminContent").classList.remove("hidden");
+  updateAdminKPIs();
+  renderAdminTable();
+  showStatus("adminStatus","success","Loaded "+allAdminOrders.length+" orders.");
+ }catch(err){
+  adminPasscodeMemory="";
+  showStatus("adminLoginStatus","error",err.message);
+ }
+};
+
+window.adminLogout=function(){
+ adminPasscodeMemory="";
+ allAdminOrders=[];
+ document.getElementById("adminPasscode").value="";
+ document.getElementById("adminContent").classList.add("hidden");
+ document.getElementById("adminLoginPanel").classList.remove("hidden");
+};
+
+function updateAdminKPIs(){
+ document.getElementById("kpiTotal").textContent=allAdminOrders.length;
+ document.getElementById("kpiPending").textContent=
+  allAdminOrders.filter(o=>o.paymentStatus==="Pending").length;
+ document.getElementById("kpiCompleted").textContent=
+  allAdminOrders.filter(o=>o.orderStatus==="Completed").length;
+
+ const sales=allAdminOrders.filter(o=>o.paymentStatus==="Paid")
+  .reduce((sum,o)=>sum+Number(o.amount||0),0);
+ document.getElementById("kpiSales").textContent=money(sales);
+}
+
+window.renderAdminTable=function(){
+ const term=document.getElementById("searchInput").value.trim().toLowerCase();
+ const service=document.getElementById("serviceFilter").value;
+ const status=document.getElementById("statusFilter").value;
+
+ const filtered=allAdminOrders.filter(o=>
+  (!term||String(o.orderId).toLowerCase().includes(term)||
+   String(o.customerPhone).toLowerCase().includes(term)||
+   String(o.customerName).toLowerCase().includes(term))&&
+  (!service||o.service===service)&&
+  (!status||o.orderStatus===status)
+ );
+
+ const body=document.getElementById("adminTableBody");
+
+ if(!filtered.length){
+  body.innerHTML='<tr><td colspan="11">No matching orders.</td></tr>';
+  return;
+ }
+
+ body.innerHTML=filtered.map(o=>{
+  const id=escapeHTML(o.orderId);
+  const payment=["Pending","Paid","Refunded"].includes(o.paymentStatus)?o.paymentStatus:"Pending";
+  const orderStatus=["New","Processing","Completed","Cancelled"].includes(o.orderStatus)?o.orderStatus:"New";
+
+  return `<tr>
+   <td><strong>${id}</strong></td>
+   <td>${escapeHTML(o.dateTime)}</td>
+   <td>${escapeHTML(o.customerName)}</td>
+   <td>${escapeHTML(o.customerPhone)}</td>
+   <td>${escapeHTML(o.service)}</td>
+   <td>${escapeHTML(o.provider)} / ${escapeHTML(o.plan)}</td>
+   <td>${escapeHTML(o.accountDetails)}</td>
+   <td>${money(o.amount)}</td>
+   <td><select id="pay-${id}">
+    <option ${payment==="Pending"?"selected":""}>Pending</option>
+    <option ${payment==="Paid"?"selected":""}>Paid</option>
+    <option ${payment==="Refunded"?"selected":""}>Refunded</option>
+   </select></td>
+   <td><select id="ord-${id}">
+    <option ${orderStatus==="New"?"selected":""}>New</option>
+    <option ${orderStatus==="Processing"?"selected":""}>Processing</option>
+    <option ${orderStatus==="Completed"?"selected":""}>Completed</option>
+    <option ${orderStatus==="Cancelled"?"selected":""}>Cancelled</option>
+   </select></td>
+   <td><button class="util-btn" onclick="updateOrderStatus('${id}')">Save</button></td>
+  </tr>`;
+ }).join("");
+};
+
+window.updateOrderStatus=async function(orderId){
+ const paymentStatus=document.getElementById("pay-"+orderId).value;
+ const orderStatus=document.getElementById("ord-"+orderId).value;
+
+ showStatus("adminStatus","info","Updating "+orderId+"...");
+
+ try{
+  await postToServer({
+   action:"adminUpdateOrder",
+   passcode:adminPasscodeMemory,
+   orderId,paymentStatus,orderStatus
+  });
+
+  const found=allAdminOrders.find(o=>o.orderId===orderId);
+  if(found){
+   found.paymentStatus=paymentStatus;
+   found.orderStatus=orderStatus;
+  }
+
+  updateAdminKPIs();
+  showStatus("adminStatus","success","Order "+orderId+" updated.");
+ }catch(err){
+  showStatus("adminStatus","error",err.message);
+ }
+};
+
+renderServiceCards();
+renderDynamicFields();
+setAuthMode("login");
+</script>
 </body>
 </html>
