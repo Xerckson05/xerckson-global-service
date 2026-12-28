@@ -39,8 +39,16 @@ input,select{width:100%;padding:13px;border-radius:12px;border:1px solid rgba(21
 .tabs{display:flex;gap:8px;margin-bottom:8px}.tabs button{flex:1;padding:11px;border-radius:10px;border:1px solid rgba(212,175,55,.4);background:transparent;color:#fff;font-weight:700}
 .tabs button.active{background:#D4AF37;color:#07162C}
 .tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:680px;font-size:13px}th,td{padding:9px;border-bottom:1px solid #ffffff20;text-align:left}th{color:#D4AF37}
-.wa{position:fixed;right:16px;bottom:92px;background:#25D366;color:#fff;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:26px;text-decoration:none;z-index:21}
-@media(max-width:480px){.grid{grid-template-columns:repeat(4,1fr)}.service{font-size:11px}.wallet h2{font-size:29px}}
+.wa{position:fixed;right:16px;bottom:92px;background:#25D366;color:#fff;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:26px;text-decoration:none;z-index:21;border:0}
+.chatbtn{position:fixed;right:16px;bottom:156px;background:#D4AF37;color:#07162C;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:24px;z-index:21;border:0}
+.chatbox{height:52vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:6px 2px}
+.msg{max-width:82%;padding:10px 13px;border-radius:16px;line-height:1.4;white-space:pre-wrap;word-break:break-word}
+.msg.me{align-self:flex-end;background:#D4AF37;color:#07162C;border-bottom-right-radius:4px}
+.msg.them{align-self:flex-start;background:#1E3A5F;color:#fff;border-bottom-left-radius:4px}
+.msg small{display:block;opacity:.7;font-size:11px;margin-top:4px}
+.chatrow{display:flex;gap:8px}.chatrow input{flex:1}.chatrow button{width:auto;padding:0 20px}
+.listitem{width:100%;text-align:left;background:#061224;color:#fff;border:1px solid rgba(212,175,55,.3);border-radius:14px;padding:13px;margin-bottom:9px}
+@media(max-width:480px){.service{font-size:11px}.wallet h2{font-size:29px}}
 </style></head><body>
 <div class="wrap">
 <header class="top"><div class="brand"><div class="logo">X</div><div><b>Xerckson Global Service</b><br><small id="welcomeText">Welcome back</small></div></div><button class="iconbtn" onclick="showView('account')">👤</button></header>
@@ -71,6 +79,12 @@ input,select{width:100%;padding:13px;border-radius:12px;border:1px solid rgba(21
 
 <section id="view-wallet" class="hidden"><h3>Wallet History</h3><div class="wallet"><small class="muted">Wallet Balance</small><h2>₦0.00</h2><p class="muted">Automated wallet is not activated yet.</p></div><div class="card"><p>To fund your wallet, contact us on WhatsApp. Your payment will be confirmed manually.</p><div style="height:12px"></div><a class="btn" target="_blank" href="https://wa.me/2348061217720?text=Hello%20Xerckson%20Global%20Service%2C%20I%20want%20to%20fund%20my%20wallet.">Fund Wallet on WhatsApp</a></div></section>
 
+<section id="view-chat" class="hidden"><button class="btn2" style="width:auto" onclick="showView('dashboard')">← Back</button>
+<h3>Live Chat</h3><div class="card"><p class="muted">Chat with Xerckson Global Service support.</p>
+<div class="chatbox" id="chatBox"><p class="muted">No messages yet. Send us a message.</p></div>
+<form id="chatForm" class="chatrow"><input id="chatInput" placeholder="Type your message..." maxlength="1000" required><button class="btn">Send</button></form>
+<div id="chatMsg" class="status"></div></div></section>
+
 <section id="view-account">
 <div class="card" id="authPanel"><div style="text-align:center"><div class="logo" style="margin:auto">X</div><h3>Welcome Back 👋</h3><p class="muted">Sign in to your account</p></div>
 <div class="tabs"><button id="authLoginTab" class="active" onclick="setAuthMode('login')">Login</button><button id="authRegisterTab" onclick="setAuthMode('register')">Sign Up</button><button id="authResetTab" onclick="setAuthMode('reset')">Forgot</button></div>
@@ -86,10 +100,17 @@ input,select{width:100%;padding:13px;border-radius:12px;border:1px solid rgba(21
 <div class="card"><h3>KYC Verification</h3><p class="muted">Status: <b class="gold" id="kycStatus">Not Submitted</b></p><form id="kycForm"><label>Full Name (as on NIN) *</label><input id="kycName" required><label>Date of Birth *</label><input id="kycDob" type="date" required><label>Home Address *</label><input id="kycAddress" required><label>State *</label><input id="kycState" required><label>NIN Number (11 digits) *</label><input id="kycNin" inputmode="numeric" maxlength="11" placeholder="12345678901" required><div style="height:12px"></div><button class="btn">Submit KYC</button></form><div id="kycMsg" class="status"></div></div></div>
 
 <div class="card hidden" id="adminCard"><h3>Admin</h3><label>Admin Passcode</label><input id="adminPasscode" type="password" autocomplete="off"><div style="height:12px"></div><button class="btn2" onclick="loadAdminOrders()">Admin Dashboard</button><div id="adminLoginStatus" class="status"></div>
-<div id="adminContent" class="hidden"><p id="adminSummary" style="margin:12px 0"></p><input id="searchInput" placeholder="Search order, phone or name..." oninput="renderAdminTable()"><div class="tablewrap"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Service</th><th>Amount</th><th>Payment</th><th>Status</th><th>Save</th></tr></thead><tbody id="adminTableBody"></tbody></table></div><div id="adminStatus" class="status"></div></div></div>
+<div id="adminContent" class="hidden"><p id="adminSummary" style="margin:12px 0"></p><input id="searchInput" placeholder="Search order, phone or name..." oninput="renderAdminTable()"><div class="tablewrap"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Service</th><th>Amount</th><th>Payment</th><th>Status</th><th>Save</th></tr></thead><tbody id="adminTableBody"></tbody></table></div><div id="adminStatus" class="status"></div></div>
+<div id="adminTools" class="hidden">
+<h3>Customer KYC</h3><div id="adminKycList"><p class="muted">Loading...</p></div>
+<h3>Live Chat Inbox</h3><div id="adminChatList"><p class="muted">Loading...</p></div>
+<div id="adminChatPanel" class="hidden"><h3 id="adminChatTitle">Chat</h3><div class="chatbox" id="adminChatBox"></div>
+<form id="adminChatForm" class="chatrow"><input id="adminChatInput" placeholder="Reply to customer..." maxlength="1000" required><button class="btn">Reply</button></form></div>
+<div id="adminToolsMsg" class="status"></div></div></div>
 </section>
 </div>
-<a class="wa hidden" id="waBtn" target="_blank" href="https://wa.me/2348061217720">💬</a>
+<button class="chatbtn hidden" id="chatBtn" onclick="openChat()">💬</button>
+<a class="wa hidden" id="waBtn" target="_blank" href="https://wa.me/2348061217720">🟢</a>
 <nav class="bottom hidden" id="bottomNav">
 <button id="nav-dashboard" class="active" onclick="showView('dashboard')"><span>⌂</span>Dashboard</button>
 <button id="nav-transaction" onclick="showView('transaction')"><span>◷</span>Transaction</button>
@@ -99,21 +120,23 @@ input,select{width:100%;padding:13px;border-radius:12px;border:1px solid rgba(21
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import{getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,signOut}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import{getFirestore,doc,setDoc,getDoc}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import{getFirestore,doc,setDoc,getDoc,updateDoc,collection,addDoc,query,orderBy,onSnapshot,getDocs}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyDakYFb2TXWb-Qp4wTwEy0vq69eHYOANZ0",authDomain:"xerckson-global-service.firebaseapp.com",projectId:"xerckson-global-service",storageBucket:"xerckson-global-service.firebasestorage.app",messagingSenderId:"372139979585",appId:"1:372139979585:web:69762377fbf519eb81e7c0",measurementId:"G-QJC5XH88QS"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const APPS_SCRIPT_URL="https://script.google.com/macros/s/AKfycbx8DXqE91QsczaYiAuqxNioJoEjpEsnr7fPW-Jo01PnuifcSj_4pqjB-0lPL4YsPzIv/exec";
-const WHATSAPP_NUMBER="2348061217720";
+const WHATSAPP_NUMBER="2348061217720",ADMIN_EMAIL="xerckson05@gmail.com";
 const SERVICES=[["Data Subscription","Data","📶"],["Airtime Top-up","Airtime","📱"],["Cable TV Subscription","Cable","📺"],["Electricity Bills","Electricity","💡"],["Educational PINs","Edu Pins","🎓"],["Bulk SMS","Bulk SMS","💬"],["Recharge PIN","Recharge Pin","🎟️"],["Airtime Swap","Airtime Swap","🔄"]];
 const DATA_PLANS=[["200MB SME",150],["500MB SME",270],["1GB SME",450],["2GB SME",900],["5GB Weekly",2250],["10GB Monthly",4500]];
 let selectedService="Data Subscription",selectedProvider="MTN",selectedPlan="1GB SME",currentUser=null,currentProfile=null,customerOrders=[],authMode="login",adminPasscodeMemory="",allAdminOrders=[];
+let chatUnsub=null,adminChatUnsub=null,selectedChatUid=null,selectedChatName="";
 let currentRequestId="REQ-"+Date.now()+"-"+Math.random().toString(36).slice(2,8).toUpperCase();
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=v=>"₦"+Number(v||0).toLocaleString("en-NG");
+const isAdmin=()=>currentUser&&currentUser.email===ADMIN_EMAIL;
 function status(id,type,msg){const e=$(id);e.className="status "+type;e.textContent=msg}
 async function post(payload){const r=await fetch(APPS_SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||"Server request failed.");return d}
-window.showView=v=>{["dashboard","order","transaction","wallet","account"].forEach(x=>$("view-"+x).classList.toggle("hidden",x!==v));["dashboard","transaction","wallet","account"].forEach(x=>$("nav-"+x).classList.toggle("active",x===v||(v==="order"&&x==="dashboard")));window.scrollTo(0,0)};
+window.showView=v=>{["dashboard","order","transaction","wallet","account","chat"].forEach(x=>$("view-"+x).classList.toggle("hidden",x!==v));["dashboard","transaction","wallet","account"].forEach(x=>$("nav-"+x).classList.toggle("active",x===v||(["order","chat"].includes(v)&&x==="dashboard")));window.scrollTo(0,0)};
 window.shareReferral=async()=>{const text="Join Xerckson Global Service for Data, Airtime and Digital Services: https://xerckson05.github.io/xerckson-global-service/";if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);alert("Referral link copied.")}};
 function renderServices(){$("servicesGrid").innerHTML=SERVICES.map(s=>`<button class="service" onclick="selectService('${s[0]}')"><span>${s[2]}</span>${s[1]}</button>`).join("")}
 window.selectService=name=>{selectedService=name;currentRequestId="REQ-"+Date.now()+"-"+Math.random().toString(36).slice(2,8).toUpperCase();$("formTitle").textContent=name;$("statusBox").className="status";$("whatsappContainer").classList.add("hidden");renderProvider();renderFields();if(name==="Data Subscription")setPlan(selectedPlan);showView("order")};
@@ -122,7 +145,7 @@ function renderProvider(){
   const nets=[["MTN","mtn"],["Glo","glo"],["Airtel","airtel"],["9mobile","mobile9"]];
   $("providerArea").innerHTML=`<div class="networks">${nets.map(n=>`<button type="button" class="net ${n[1]} ${selectedProvider===n[0]?"active":""}" onclick="setProvider('${n[0]}')">${n[0]}</button>`).join("")}</div>`;
  }else{
-  const opts={"Cable TV Subscription":["DStv","GOtv","Startimes"],"Electricity Bills":["IKEDC","EKEDC","AEDC","KEDCO","YEDC","IBEDC"],"Educational PINs":["WAEC","NECO","NABTEB","JAMB"],"Bulk SMS":[]}[selectedService]||[];
+  const opts={"Cable TV Subscription":["【entity-DStv¦canonical_name=DStv】","GOtv","Startimes"],"Electricity Bills":["IKEDC","EKEDC","AEDC","KEDCO","YEDC","IBEDC"],"Educational PINs":["WAEC","NECO","NABTEB","JAMB"],"Bulk SMS":[]}[selectedService]||[];
   $("providerArea").innerHTML=opts.length?`<select id="providerSelect" onchange="selectedProvider=this.value">${opts.map(o=>`<option>${o}</option>`).join("")}</select>`:`<input id="providerSelect" placeholder="Sender ID" maxlength="11">`;
   selectedProvider=opts[0]||"";
  }
@@ -185,12 +208,39 @@ $("kycForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentU
  if(!/^\d{11}$/.test(nin))return status("kycMsg","error","NIN must be exactly 11 digits.");
  const kyc={fullName:$("kycName").value.trim(),dob:$("kycDob").value,address:$("kycAddress").value.trim(),state:$("kycState").value.trim(),nin,status:"Pending",submittedAt:new Date().toISOString()};
  try{await setDoc(doc(db,"customers",currentUser.uid),{kyc,updatedAt:new Date().toISOString()},{merge:true});$("kycStatus").textContent="Pending";status("kycMsg","success","KYC submitted. Status: Pending review.")}catch(err){status("kycMsg","error",err.message)}});
-onAuthStateChanged(auth,async user=>{currentUser=user;$("authPanel").classList.toggle("hidden",!!user);$("customerDashboard").classList.toggle("hidden",!user);$("bottomNav").classList.toggle("hidden",!user);$("waBtn").classList.toggle("hidden",!user);$("adminCard").classList.toggle("hidden",!user);
- if(user){showView("dashboard");try{await loadProfile(user);await loadCustomerOrders()}catch(err){status("customerOrderStatus","error",err.message)}}else{customerOrders=[];renderCustomerOrders();$("welcomeText").textContent="Welcome back";$("authEmail").value="";$("authPassword").value="";$("adminPasscode").value="";$("authStatus").className="status";showView("account")}});
+function renderMessages(boxId,docs,mySender){const box=$(boxId);
+ box.innerHTML=docs.length?docs.map(d=>{const m=d.data();return `<div class="msg ${m.sender===mySender?"me":"them"}">${esc(m.text)}<small>${m.sender==="admin"?"Support":"Customer"} • ${esc(String(m.createdAt||"").slice(0,16).replace("T"," "))}</small></div>`}).join(""):'<p class="muted">No messages yet.</p>';
+ box.scrollTop=box.scrollHeight;}
+window.openChat=()=>{if(!currentUser)return showView("account");showView("chat");
+ if(chatUnsub)chatUnsub();
+ const q=query(collection(db,"chats",currentUser.uid,"messages"),orderBy("createdAt","asc"));
+ chatUnsub=onSnapshot(q,snap=>renderMessages("chatBox",snap.docs,"customer"),err=>status("chatMsg","error",err.message));};
+$("chatForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentUser)return;const text=$("chatInput").value.trim();if(!text)return;
+ try{await setDoc(doc(db,"chats",currentUser.uid),{customerName:currentProfile?.name||"",email:currentUser.email,phone:currentProfile?.phone||"",lastMessage:text,updatedAt:new Date().toISOString()},{merge:true});
+  await addDoc(collection(db,"chats",currentUser.uid,"messages"),{text,sender:"customer",createdAt:new Date().toISOString()});
+  $("chatInput").value="";}catch(err){status("chatMsg","error",err.message)}});
+async function loadAdminTools(){if(!isAdmin())return;$("adminTools").classList.remove("hidden");
+ try{const cust=await getDocs(collection(db,"customers"));
+  const withKyc=cust.docs.filter(d=>d.data().kyc);
+  $("adminKycList").innerHTML=withKyc.length?withKyc.map(d=>{const c=d.data(),k=c.kyc;return `<div class="listitem"><b>${esc(k.fullName||c.name)}</b> <span class="badge">${esc(k.status)}</span><br><small class="muted">${esc(c.email)} • ${esc(c.phone)}<br>DOB: ${esc(k.dob)} • ${esc(k.address)}, ${esc(k.state)}<br>NIN: ${esc(k.nin)}</small><div class="row" style="margin-top:10px"><button class="btn" onclick="setKycStatus('${d.id}','Approved')">Approve</button><button class="btn2" onclick="setKycStatus('${d.id}','Rejected')">Reject</button></div></div>`}).join(""):'<p class="muted">No KYC submitted yet.</p>';
+  const chats=await getDocs(collection(db,"chats"));
+  $("adminChatList").innerHTML=chats.docs.length?chats.docs.map(d=>{const c=d.data();return `<button class="listitem" onclick="selectAdminChat('${d.id}','${esc(c.customerName||c.email||"Customer")}')"><b>${esc(c.customerName||"Customer")}</b><br><small class="muted">${esc(c.email||"")} • ${esc(c.phone||"")}<br>${esc(c.lastMessage||"")}</small></button>`}).join(""):'<p class="muted">No chats yet.</p>';
+ }catch(err){status("adminToolsMsg","error",err.message)}}
+window.setKycStatus=async(uid,st)=>{try{await updateDoc(doc(db,"customers",uid),{"kyc.status":st});status("adminToolsMsg","success","KYC "+st+".");loadAdminTools()}catch(err){status("adminToolsMsg","error",err.message)}};
+window.selectAdminChat=(uid,name)=>{selectedChatUid=uid;selectedChatName=name;$("adminChatPanel").classList.remove("hidden");$("adminChatTitle").textContent="Chat: "+name;
+ if(adminChatUnsub)adminChatUnsub();
+ const q=query(collection(db,"chats",uid,"messages"),orderBy("createdAt","asc"));
+ adminChatUnsub=onSnapshot(q,snap=>renderMessages("adminChatBox",snap.docs,"admin"),err=>status("adminToolsMsg","error",err.message));};
+$("adminChatForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin()||!selectedChatUid)return;const text=$("adminChatInput").value.trim();if(!text)return;
+ try{await addDoc(collection(db,"chats",selectedChatUid,"messages"),{text,sender:"admin",createdAt:new Date().toISOString()});
+  await setDoc(doc(db,"chats",selectedChatUid),{lastMessage:text,updatedAt:new Date().toISOString()},{merge:true});
+  $("adminChatInput").value="";}catch(err){status("adminToolsMsg","error",err.message)}});
+onAuthStateChanged(auth,async user=>{currentUser=user;$("authPanel").classList.toggle("hidden",!!user);$("customerDashboard").classList.toggle("hidden",!user);$("bottomNav").classList.toggle("hidden",!user);$("waBtn").classList.toggle("hidden",!user);$("chatBtn").classList.toggle("hidden",!user);$("adminCard").classList.toggle("hidden",!user);
+ if(user){showView("dashboard");try{await loadProfile(user);await loadCustomerOrders();await loadAdminTools()}catch(err){status("customerOrderStatus","error",err.message)}}else{if(chatUnsub)chatUnsub();if(adminChatUnsub)adminChatUnsub();customerOrders=[];renderCustomerOrders();$("welcomeText").textContent="Welcome back";$("authEmail").value="";$("authPassword").value="";$("adminPasscode").value="";$("authStatus").className="status";showView("account")}});
 window.loadAdminOrders=async()=>{const entered=$("adminPasscode").value;if(entered)adminPasscodeMemory=entered;if(!adminPasscodeMemory)return status("adminLoginStatus","error","Enter admin passcode.");
  try{const data=await post({action:"adminGetOrders",passcode:adminPasscodeMemory});allAdminOrders=data.orders||[];$("adminContent").classList.remove("hidden");
   $("adminSummary").textContent="Total Orders: "+allAdminOrders.length+" • Pending Payments: "+allAdminOrders.filter(o=>o.paymentStatus==="Pending").length+" • Completed: "+allAdminOrders.filter(o=>o.orderStatus==="Completed").length;
-  renderAdminTable()}catch(err){adminPasscodeMemory="";status("adminLoginStatus","error",err.message)}};
+  renderAdminTable();loadAdminTools()}catch(err){adminPasscodeMemory="";status("adminLoginStatus","error",err.message)}};
 window.renderAdminTable=()=>{const term=$("searchInput").value.toLowerCase();const rows=allAdminOrders.filter(o=>!term||JSON.stringify(o).toLowerCase().includes(term));
  $("adminTableBody").innerHTML=rows.map(o=>{const id=esc(o.orderId);return `<tr><td><b>${id}</b></td><td>${esc(o.customerName)}<br>${esc(o.customerPhone)}</td><td>${esc(o.service)}<br>${esc(o.provider)} / ${esc(o.plan)}</td><td>${money(o.amount)}</td><td><select id="pay-${id}">${["Pending","Paid","Refunded"].map(x=>`<option ${o.paymentStatus===x?"selected":""}>${x}</option>`).join("")}</select></td><td><select id="ord-${id}">${["New","Processing","Completed","Cancelled"].map(x=>`<option ${o.orderStatus===x?"selected":""}>${x}</option>`).join("")}</select></td><td><button class="btn2" onclick="updateOrderStatus('${id}')">Save</button></td></tr>`}).join("")||'<tr><td colspan="7">No orders.</td></tr>'};
 window.updateOrderStatus=async id=>{try{await post({action:"adminUpdateOrder",passcode:adminPasscodeMemory,orderId:id,paymentStatus:$("pay-"+id).value,orderStatus:$("ord-"+id).value});status("adminStatus","success","Order "+id+" updated.")}catch(err){status("adminStatus","error",err.message)}};
