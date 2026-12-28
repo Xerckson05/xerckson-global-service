@@ -4,346 +4,451 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102747">
-<title>Xerckson Global Service</title>
-
+<title>Xerckson Global Service | Nigerian VTU & Data Services</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172437}
-header{background:#102747;color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.logo{font-size:19px;font-weight:bold;color:#e0b958}
-.logo small{display:block;color:white;font-size:10px;letter-spacing:2px}
-.wallet{background:#1c3d66;padding:10px 14px;border-radius:10px;font-size:12px}
-.hero{background:linear-gradient(130deg,#102747,#28598b);color:white;padding:35px 6%}
-.hero h1{font-size:29px;margin:10px 0}
-.hero p{font-size:14px;color:#e0e9f5}
-.container{max-width:760px;margin:auto;padding:20px}
-.heading{font-size:19px;font-weight:bold;color:#102747;margin:12px 0 16px}
-.services{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
-.service{background:white;border:1px solid #e0e7f0;border-radius:13px;padding:16px 5px;text-align:center;cursor:pointer}
-.service.active{border:2px solid #d5ad50;background:#fffaf0}
-.service .icon{font-size:26px}
-.service p{font-size:11px;font-weight:bold;margin:8px 0 0}
-.panel{background:white;border-radius:15px;padding:20px;margin-top:22px;box-shadow:0 5px 20px #10274710}
-.panel h2{font-size:19px;color:#102747;margin:0 0 12px}
-label{display:block;font-size:13px;font-weight:bold;margin:15px 0 7px}
-input,select{width:100%;padding:14px;border:1px solid #d7dfeb;border-radius:9px;background:white;font-size:15px;outline:none}
-input:focus,select:focus{border-color:#d5ad50}
-.price{display:flex;justify-content:space-between;background:#f2f5f9;padding:15px;border-radius:10px;margin-top:18px;font-weight:bold}
-.price strong{color:#a77b18}
-.buy{width:100%;padding:15px;background:#d5ad50;color:#102747;border:0;border-radius:9px;font-weight:bold;font-size:15px;margin-top:18px;cursor:pointer}
-.buy:disabled{opacity:.6}
-.note{font-size:11px;color:#718096;line-height:1.6}
-.features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.feature{background:white;padding:15px;border-radius:12px;border:1px solid #e2e8f0;font-size:13px}
-footer{background:#102747;color:white;text-align:center;padding:25px;font-size:12px;margin-top:25px}
-footer a{color:#e0b958}
-@media(max-width:430px){.services{grid-template-columns:repeat(2,1fr)}}
+:root {
+--navy:#07162C;--navy-light:#0F2547;--navy-card:#0D1F3C;
+--gold:#D4AF37;--gold-bright:#F5C518;--text:#F8FAFC;
+--muted:#B6C2D1;--border:rgba(212,175,55,.28);
+--success:#16A34A;--danger:#DC2626;--radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:linear-gradient(160deg,var(--navy),#0B203F);color:var(--text);min-height:100vh;line-height:1.5}
+header{background:rgba(7,22,44,.96);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;padding:14px 16px}
+.header-inner{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand h1{font-size:1.15rem;color:var(--gold-bright)}
+.brand span{font-size:.78rem;color:var(--muted)}
+nav{display:flex;gap:8px}
+.nav-btn{background:transparent;color:var(--text);border:1px solid var(--border);padding:8px 14px;border-radius:8px;font-weight:600;cursor:pointer}
+.nav-btn.active{background:var(--gold);color:var(--navy)}
+main{max-width:1100px;margin:auto;padding:20px 16px 60px}
+.hero,.panel{background:var(--navy-card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:20px}
+.hero h2,.panel h3{color:var(--gold-bright);margin-bottom:10px}
+.hero p{color:var(--muted);font-size:.92rem}
+.notice{margin-top:12px;padding:10px 12px;border-radius:8px;background:rgba(212,175,55,.12);border-left:3px solid var(--gold);font-size:.83rem;color:#FDE68A}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:20px}
+.service-card{background:var(--navy-light);border:1px solid var(--border);border-radius:var(--radius);padding:14px 12px;text-align:center;cursor:pointer;color:var(--text);font-weight:600}
+.service-card.active{background:var(--gold);color:var(--navy)}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.85rem;color:var(--muted);font-weight:600}
+.field input,.field select,.field textarea{width:100%;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:#061224;color:var(--text);font-size:.96rem}
+.field input:focus,.field select:focus{outline:none;border-color:var(--gold-bright)}
+.actions{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+.btn-primary{background:var(--gold);color:var(--navy);border:0;padding:13px 22px;border-radius:8px;font-weight:700;cursor:pointer;min-width:180px}
+.btn-primary:disabled{opacity:.6;cursor:not-allowed}
+.btn-whatsapp{display:inline-block;background:#25D366;color:#052E16;text-decoration:none;padding:13px 20px;border-radius:8px;font-weight:700}
+.status-box{margin-top:16px;padding:14px;border-radius:8px;font-size:.92rem;display:none}
+.status-box.success{display:block;background:rgba(22,163,74,.18);border:1px solid var(--success);color:#DCFCE7}
+.status-box.error{display:block;background:rgba(220,38,38,.18);border:1px solid var(--danger);color:#FEE2E2}
+.status-box.info{display:block;background:rgba(212,175,55,.16);border:1px solid var(--gold);color:#FEF3C7}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.kpi-card{background:var(--navy-light);border:1px solid var(--border);border-radius:10px;padding:14px}
+.kpi-card .label{font-size:.8rem;color:var(--muted)}
+.kpi-card .value{font-size:1.35rem;font-weight:700;color:var(--gold-bright);margin-top:4px}
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.filter-bar input,.filter-bar select{padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:#061224;color:var(--text);flex:1;min-width:150px}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px}
+table{width:100%;border-collapse:collapse;min-width:760px;font-size:.85rem}
+th,td{padding:10px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:middle}
+th{background:var(--navy);color:var(--gold-bright)}
+td select{padding:6px;border-radius:6px;background:#061224;color:var(--text);border:1px solid var(--border)}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px 16px;border-top:1px solid var(--border);margin-top:30px}
+@media(max-width:600px){.btn-primary,.btn-whatsapp{width:100%;text-align:center}}
 </style>
 </head>
-
 <body>
-
 <header>
- <div class="logo">XERCKSON<small>GLOBAL SERVICE</small></div>
- <div class="wallet">CUSTOMER SERVICE<br><b>Online Orders</b></div>
+<div class="header-inner">
+<div class="brand">
+<h1>Xerckson Global Service</h1>
+<span>Data, Airtime & Utility Payments — Nigeria</span>
+</div>
+<nav>
+<button class="nav-btn active" id="tabOrderBtn" onclick="switchTab('order')">Order Services</button>
+<button class="nav-btn" id="tabAdminBtn" onclick="switchTab('admin')">Admin Dashboard</button>
+</nav>
+</div>
 </header>
 
+<main>
+<section id="orderSection">
 <div class="hero">
- <small>WELCOME TO XERCKSON GLOBAL</small>
- <h1>All Digital Services<br>In One Place</h1>
- <p>Buy data, airtime and pay your bills conveniently.</p>
+<h2>Place Your Order Securely</h2>
+<p>Select a service below. Your order is saved to our Google Sheets order log before WhatsApp opens.</p>
+<div class="notice"><strong>Manual Processing Notice:</strong> Orders are fulfilled after payment confirmation. This website does not automatically charge cards or provide instant API delivery.</div>
+</div>
+<div class="services-grid" id="servicesGrid"></div>
+<div class="panel">
+<h3 id="formTitle">Data Subscription Order</h3>
+<form id="orderForm" novalidate>
+<div class="form-grid">
+<div class="field">
+<label for="customerName">Customer Name *</label>
+<input id="customerName" type="text" placeholder="Enter your full name" required>
+</div>
+<div class="field">
+<label for="customerPhone">Customer Phone Number *</label>
+<input id="customerPhone" type="tel" placeholder="e.g. 08012345678" maxlength="14" required>
+</div>
+</div>
+<div class="form-grid" id="dynamicFields" style="margin-top:14px"></div>
+<div class="actions">
+<button type="submit" class="btn-primary" id="submitBtn">Save & Submit Order</button>
+</div>
+</form>
+<div id="statusBox" class="status-box"></div>
+<div id="whatsappContainer" class="actions hidden">
+<a id="whatsappLink" class="btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">Open Order Summary on WhatsApp</a>
+</div>
+</div>
+</section>
+
+<section id="adminSection" class="hidden">
+<div class="panel" id="adminLoginPanel">
+<h3>Admin Dashboard Login</h3>
+<p style="color:var(--muted);font-size:.88rem;margin-bottom:14px">Enter your Apps Script Admin Passcode.</p>
+<div class="form-grid">
+<div class="field">
+<label for="adminPasscode">Admin Passcode</label>
+<input id="adminPasscode" type="password" placeholder="Enter admin passcode">
+</div>
+</div>
+<div class="actions">
+<button class="btn-primary" onclick="loadAdminOrders()">Sign In & Load Orders</button>
+</div>
+<div id="adminLoginStatus" class="status-box"></div>
 </div>
 
-<main class="container">
-
- <div class="heading">Choose a Service</div>
-
- <div class="services">
-  <div class="service active" onclick="chooseService('Data',this)">
-   <div class="icon">📶</div><p>Data</p>
-  </div>
-  <div class="service" onclick="chooseService('Airtime',this)">
-   <div class="icon">📱</div><p>Airtime</p>
-  </div>
-  <div class="service" onclick="chooseService('Cable TV',this)">
-   <div class="icon">📺</div><p>Cable TV</p>
-  </div>
-  <div class="service" onclick="chooseService('Electricity',this)">
-   <div class="icon">⚡</div><p>Electricity</p>
-  </div>
-  <div class="service" onclick="chooseService('Edu Pins',this)">
-   <div class="icon">🎓</div><p>Edu Pins</p>
-  </div>
-  <div class="service" onclick="chooseService('Bulk SMS',this)">
-   <div class="icon">✉️</div><p>Bulk SMS</p>
-  </div>
-  <div class="service" onclick="chooseService('Recharge PIN',this)">
-   <div class="icon">🎫</div><p>Recharge PIN</p>
-  </div>
-  <div class="service" onclick="chooseService('Airtime Swap',this)">
-   <div class="icon">🔄</div><p>Airtime Swap</p>
-  </div>
- </div>
-
- <div class="panel">
-  <h2 id="formTitle">Buy Data</h2>
-
-  <div id="providerField">
-   <label id="providerLabel">Select Network</label>
-   <select id="provider" onchange="updatePrice()">
-    <option value="MTN">MTN</option>
-    <option value="Airtel">Airtel</option>
-    <option value="Glo">Glo</option>
-    <option value="9mobile">9mobile</option>
-   </select>
-  </div>
-
-  <label id="numberLabel">Phone Number</label>
-  <input id="phone" type="tel" maxlength="11" placeholder="Enter phone number">
-
-  <div id="extraFields">
-   <label>Select Data Plan</label>
-   <select id="plan" onchange="updatePrice()">
-    <option value="500MB">500MB</option>
-    <option value="1GB">1GB</option>
-    <option value="2GB">2GB</option>
-    <option value="5GB">5GB</option>
-   </select>
-  </div>
-
-  <div class="price">
-   <span>Estimated Price</span>
-   <strong id="price">₦400</strong>
-  </div>
-
-  <button class="buy" id="buyButton" onclick="placeOrder()">CONTINUE ORDER</button>
-
-  <p class="note">
-   Prices are estimates and may change. Orders are subject to confirmation of payment and service availability. No automatic delivery or payment is enabled yet.
-  </p>
- </div>
-
- <div class="heading">Why Choose Xerckson?</div>
- <div class="features">
-  <div class="feature">📲 Easy ordering</div>
-  <div class="feature">⚡ Quick order processing</div>
-  <div class="feature">🔒 Customer support</div>
-  <div class="feature">💬 WhatsApp assistance</div>
- </div>
-
+<div id="adminContent" class="hidden">
+<div class="kpi-grid">
+<div class="kpi-card"><div class="label">Total Orders</div><div class="value" id="kpiTotal">0</div></div>
+<div class="kpi-card"><div class="label">Pending Payments</div><div class="value" id="kpiPending">0</div></div>
+<div class="kpi-card"><div class="label">Completed Orders</div><div class="value" id="kpiCompleted">0</div></div>
+<div class="kpi-card"><div class="label">Total Sales (Paid)</div><div class="value" id="kpiSales">₦0</div></div>
+</div>
+<div class="panel">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+<h3 style="margin:0">Recorded Orders</h3>
+<div style="display:flex;gap:8px">
+<button class="nav-btn" onclick="loadAdminOrders()">Refresh</button>
+<button class="nav-btn" onclick="adminLogout()">Lock</button>
+</div>
+</div>
+<div class="filter-bar">
+<input id="searchInput" type="text" placeholder="Search Order ID or phone..." oninput="renderAdminTable()">
+<select id="serviceFilter" onchange="renderAdminTable()">
+<option value="">All Services</option>
+<option>Data Subscription</option><option>Airtime Top-up</option>
+<option>Cable TV Subscription</option><option>Electricity Bills</option>
+<option>Educational PINs</option><option>Bulk SMS</option>
+<option>Recharge PIN</option><option>Airtime Swap</option>
+</select>
+<select id="statusFilter" onchange="renderAdminTable()">
+<option value="">All Order Statuses</option>
+<option>New</option><option>Processing</option><option>Completed</option><option>Cancelled</option>
+</select>
+</div>
+<div id="adminStatus" class="status-box"></div>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Order ID</th><th>Date</th><th>Customer</th><th>Phone</th><th>Service</th><th>Provider / Plan</th><th>Account Details</th><th>Amount</th><th>Payment</th><th>Order Status</th><th>Action</th>
+</tr></thead>
+<tbody id="adminTableBody"></tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
 </main>
 
-<footer>
- <b>XERCKSON GLOBAL SERVICE</b>
- <p>Reliable Digital Services</p>
- <p>WhatsApp: <a href="https://wa.me/2348061217720">08061217720</a></p>
- <p>Email: Xerckson05@gmail.com</p>
- <p>© 2026 Xerckson Global Service</p>
-</footer>
+<footer>Xerckson Global Service • WhatsApp: +2348061217720 • Email: Xerckson05@gmail.com</footer>
 
 <script>
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw9kPMRhwwgv-J28NrV_DvvSQsZK7vKMHOl2z5gaWPtwBQPNDAkh3Vc0wBpXEVb1zaE/exec";
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw6ZlpF26lxBFq2S8uTND9VhpL4LBssyAlCsK_EmNFS-pIurTEJwphwTKCQxasp4l94/exec';
+const WHATSAPP_NUMBER = '2348061217720';
 
-let currentService = "Data";
+const SERVICES = [
+'Data Subscription','Airtime Top-up','Cable TV Subscription',
+'Electricity Bills','Educational PINs','Bulk SMS','Recharge PIN','Airtime Swap'
+];
 
-const prices = {
- MTN: {"500MB":400,"1GB":800,"2GB":1500,"5GB":3500},
- Airtel: {"500MB":400,"1GB":800,"2GB":1500,"5GB":3500},
- Glo: {"500MB":350,"1GB":700,"2GB":1300,"5GB":3200},
- "9mobile": {"500MB":400,"1GB":800,"2GB":1500,"5GB":3500}
-};
+let selectedService = 'Data Subscription';
+let currentRequestId = generateRequestId();
+let adminPasscodeMemory = '';
+let allOrders = [];
 
-function chooseService(service, element){
- currentService = service;
-
- document.querySelectorAll(".service").forEach(item=>{
-  item.classList.remove("active");
- });
- element.classList.add("active");
-
- document.getElementById("formTitle").innerText =
-  "Order " + service;
-
- const provider = document.getElementById("provider");
- const extra = document.getElementById("extraFields");
- const numberLabel = document.getElementById("numberLabel");
- const providerLabel = document.getElementById("providerLabel");
-
- document.getElementById("phone").value = "";
- extra.innerHTML = "";
-
- if(service === "Data"){
-  providerLabel.innerText = "Select Network";
-  provider.innerHTML = `
-   <option>MTN</option><option>Airtel</option>
-   <option>Glo</option><option>9mobile</option>`;
-  numberLabel.innerText = "Phone Number";
-  extra.innerHTML = `
-   <label>Select Data Plan</label>
-   <select id="plan" onchange="updatePrice()">
-    <option>500MB</option><option>1GB</option>
-    <option>2GB</option><option>5GB</option>
-   </select>`;
-  updatePrice();
-
- }else if(service === "Airtime"){
-  providerLabel.innerText = "Select Network";
-  provider.innerHTML = `
-   <option>MTN</option><option>Airtel</option>
-   <option>Glo</option><option>9mobile</option>`;
-  numberLabel.innerText = "Phone Number";
-  extra.innerHTML = `
-   <label>Amount (₦)</label>
-   <input id="amount" type="number" min="50" placeholder="Enter amount">`;
-  showPrice("Enter amount");
-
- }else if(service === "Cable TV"){
-  providerLabel.innerText = "Select Cable Provider";
-  provider.innerHTML = `
-   <option>DStv</option><option>GOtv</option><option>StarTimes</option>`;
-  numberLabel.innerText = "Smart Card / IUC Number";
-  extra.innerHTML = `
-   <label>Subscription Package</label>
-   <input id="amount" placeholder="e.g. Compact, Jolli, Nova">`;
-  showPrice("Confirm package price");
-
- }else if(service === "Electricity"){
-  providerLabel.innerText = "Select Electricity Provider";
-  provider.innerHTML = `
-   <option>Abuja Electricity</option>
-   <option>Jos Electricity</option>
-   <option>Kano Electricity</option>
-   <option>Yola Electricity</option>
-   <option>Other</option>`;
-  numberLabel.innerText = "Meter Number";
-  extra.innerHTML = `
-   <label>Amount (₦)</label>
-   <input id="amount" type="number" min="100" placeholder="Enter amount">`;
-  showPrice("Enter amount");
-
- }else if(service === "Edu Pins"){
-  providerLabel.innerText = "Select Examination";
-  provider.innerHTML = `
-   <option>WAEC</option><option>NECO</option>
-   <option>JAMB</option><option>NABTEB</option>`;
-  numberLabel.innerText = "Customer Phone Number";
-  extra.innerHTML = `
-   <label>Quantity</label>
-   <input id="amount" type="number" min="1" placeholder="Enter quantity">`;
-  showPrice("Confirm price");
-
- }else if(service === "Bulk SMS"){
-  providerLabel.innerText = "Service";
-  provider.innerHTML = `<option>Bulk SMS</option>`;
-  numberLabel.innerText = "Contact Phone Number";
-  extra.innerHTML = `
-   <label>Number of SMS Units</label>
-   <input id="amount" type="number" min="1" placeholder="Enter SMS units">`;
-  showPrice("Confirm price");
-
- }else if(service === "Recharge PIN"){
-  providerLabel.innerText = "Select Network";
-  provider.innerHTML = `
-   <option>MTN</option><option>Airtel</option>
-   <option>Glo</option><option>9mobile</option>`;
-  numberLabel.innerText = "Customer Phone Number";
-  extra.innerHTML = `
-   <label>Recharge Amount</label>
-   <input id="amount" type="number" min="50" placeholder="Enter amount">`;
-  showPrice("Confirm price");
-
- }else{
-  providerLabel.innerText = "Select Network";
-  provider.innerHTML = `
-   <option>MTN</option><option>Airtel</option>
-   <option>Glo</option><option>9mobile</option>`;
-  numberLabel.innerText = "Customer Phone Number";
-  extra.innerHTML = `
-   <label>Amount (₦)</label>
-   <input id="amount" type="number" min="50" placeholder="Enter amount">`;
-  showPrice("Confirm price");
- }
+function generateRequestId(){
+return 'REQ-'+Date.now()+'-'+Math.random().toString(36).slice(2,8).toUpperCase();
 }
 
-function showPrice(value){
- document.getElementById("price").innerText = value;
+function switchTab(tab){
+document.getElementById('orderSection').classList.toggle('hidden',tab!=='order');
+document.getElementById('adminSection').classList.toggle('hidden',tab!=='admin');
+document.getElementById('tabOrderBtn').classList.toggle('active',tab==='order');
+document.getElementById('tabAdminBtn').classList.toggle('active',tab==='admin');
 }
 
-function updatePrice(){
- if(currentService !== "Data") return;
-
- const network = document.getElementById("provider").value;
- const plan = document.getElementById("plan").value;
-
- document.getElementById("price").innerText =
-  "₦" + prices[network][plan].toLocaleString();
+function renderServiceCards(){
+const grid=document.getElementById('servicesGrid');
+grid.innerHTML=SERVICES.map(srv=>{
+const cls=srv===selectedService?'service-card active':'service-card';
+return `<button type="button" class="${cls}" onclick="selectService('${srv}')">${srv}</button>`;
+}).join('');
 }
 
-function placeOrder(){
- const phone = document.getElementById("phone").value.trim();
- const provider = document.getElementById("provider").value;
-
- if(!/^[0-9]{11}$/.test(phone)){
-  alert("Please enter a valid 11-digit phone number or customer number.");
-  return;
- }
-
- let details = "";
- let amount = "";
-
- if(currentService === "Data"){
-  details = document.getElementById("plan").value;
-  amount = prices[provider][details];
-
- }else{
-  const field = document.getElementById("amount");
-
-  if(!field || !field.value.trim()){
-   alert("Please complete the order details.");
-   return;
-  }
-
-  details = field.value.trim();
-  amount = field.value;
- }
-
- const order = {
-  service: currentService,
-  phone: phone,
-  provider: provider,
-  plan: currentService === "Data" ? details : "",
-  details: currentService === "Data" ? "" : currentService + ": " + details,
-  amount: amount
- };
-
- const message =
-  "NEW ORDER - XERCKSON GLOBAL SERVICE\n\n" +
-  "Service: " + currentService + "\n" +
-  "Provider: " + provider + "\n" +
-  "Customer Number: " + phone + "\n" +
-  "Details: " + details + "\n" +
-  "Estimated Amount: " + amount + "\n\n" +
-  "Please confirm my order.";
-
- const whatsappURL =
-  "https://wa.me/2348061217720?text=" +
-  encodeURIComponent(message);
-
- window.open(whatsappURL, "_blank");
-
- fetch(SCRIPT_URL,{
-  method:"POST",
-  mode:"no-cors",
-  headers:{"Content-Type":"text/plain;charset=utf-8"},
-  body:JSON.stringify(order)
- }).catch(error=>{
-  console.error("Order submission error:",error);
- });
-
- alert("Your order request has been sent. Please send the WhatsApp message to complete your request.");
+function selectService(srv){
+selectedService=srv;
+currentRequestId=generateRequestId();
+document.getElementById('formTitle').textContent=srv+' Order';
+document.getElementById('statusBox').className='status-box';
+document.getElementById('whatsappContainer').classList.add('hidden');
+renderServiceCards();
+renderDynamicFields();
 }
+
+function renderDynamicFields(){
+const box=document.getElementById('dynamicFields');
+if(selectedService==='Data Subscription'){
+box.innerHTML=`
+<div class="field"><label for="provider">Network *</label><select id="provider" required><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select></div>
+<div class="field"><label for="plan">Data Plan *</label><select id="plan" required><option>500MB SME</option><option>1GB SME</option><option>2GB SME</option><option>5GB Weekly</option><option>10GB Monthly</option></select></div>
+<div class="field"><label for="amount">Amount (₦) *</label><input id="amount" type="number" min="50" placeholder="e.g. 600" required></div>`;
+}else if(selectedService==='Airtime Top-up'){
+box.innerHTML=`
+<div class="field"><label for="provider">Network *</label><select id="provider" required><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select></div>
+<div class="field"><label for="amount">Amount (₦) *</label><input id="amount" type="number" min="50" placeholder="e.g. 1000" required></div>`;
+}else if(selectedService==='Cable TV Subscription'){
+box.innerHTML=`
+<div class="field"><label for="provider">Provider *</label><select id="provider" required><option>DStv</option><option>GOtv</option><option>Startimes</option></select></div>
+<div class="field"><label for="accountDetails">Smartcard / IUC Number *</label><input id="accountDetails" required></div>
+<div class="field"><label for="plan">Package *</label><input id="plan" placeholder="e.g. GOtv Jolli" required></div>
+<div class="field"><label for="amount">Amount (₦) *</label><input id="amount" type="number" min="100" required></div>`;
+}else if(selectedService==='Electricity Bills'){
+box.innerHTML=`
+<div class="field"><label for="provider">Distribution Company *</label><select id="provider" required><option>IKEDC</option><option>EKEDC</option><option>AEDC</option><option>KEDCO</option><option>YEDC</option><option>IBEDC</option></select></div>
+<div class="field"><label for="plan">Meter Type *</label><select id="plan" required><option>Prepaid</option><option>Postpaid</option></select></div>
+<div class="field"><label for="accountDetails">Meter Number *</label><input id="accountDetails" required></div>
+<div class="field"><label for="amount">Amount (₦) *</label><input id="amount" type="number" min="500" required></div>`;
+}else if(selectedService==='Educational PINs'){
+box.innerHTML=`
+<div class="field"><label for="provider">Examination Type *</label><select id="provider" required><option>WAEC</option><option>NECO</option><option>NABTEB</option></select></div>
+<div class="field"><label for="plan">Quantity *</label><input id="plan" type="number" min="1" value="1" required></div>
+<div class="field"><label for="accountDetails">Customer Email / Delivery Details *</label><input id="accountDetails" required></div>
+<div class="field"><label for="amount">Total Amount (₦) *</label><input id="amount" type="number" min="500" required></div>`;
+}else if(selectedService==='Bulk SMS'){
+box.innerHTML=`
+<div class="field"><label for="provider">Sender ID *</label><input id="provider" maxlength="11" required></div>
+<div class="field"><label for="plan">Message Count / Units *</label><input id="plan" placeholder="e.g. 500 SMS units" required></div>
+<div class="field"><label for="accountDetails">Recipient Notes *</label><input id="accountDetails" required></div>
+<div class="field"><label for="amount">Amount (₦) *</label><input id="amount" type="number" min="200" required></div>`;
+}else if(selectedService==='Recharge PIN'){
+box.innerHTML=`
+<div class="field"><label for="provider">Network *</label><select id="provider" required><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select></div>
+<div class="field"><label for="plan">Denomination & Quantity *</label><input id="plan" placeholder="e.g. ₦100 x 10 cards" required></div>
+<div class="field"><label for="amount">Total Amount (₦) *</label><input id="amount" type="number" min="100" required></div>`;
+}else{
+box.innerHTML=`
+<div class="field"><label for="provider">Network *</label><select id="provider" required><option>MTN</option><option>Airtel</option><option>Glo</option><option>9mobile</option></select></div>
+<div class="field"><label for="accountDetails">Bank Account Details *</label><input id="accountDetails" placeholder="Bank name & account number" required></div>
+<div class="field"><label for="amount">Airtime Amount to Swap (₦) *</label><input id="amount" type="number" min="500" required></div>`;
+}
+}
+
+function showStatus(elId,type,message){
+const el=document.getElementById(elId);
+el.className='status-box '+type;
+el.textContent=message;
+}
+
+document.getElementById('orderForm').addEventListener('submit',async function(e){
+e.preventDefault();
+const submitBtn=document.getElementById('submitBtn');
+const waContainer=document.getElementById('whatsappContainer');
+waContainer.classList.add('hidden');
+
+const customerName=document.getElementById('customerName').value.trim();
+const customerPhone=document.getElementById('customerPhone').value.trim().replace(/\s+/g,'');
+const providerEl=document.getElementById('provider');
+const planEl=document.getElementById('plan');
+const accountEl=document.getElementById('accountDetails');
+const amountEl=document.getElementById('amount');
+
+const provider=providerEl?providerEl.value.trim():'-';
+const plan=planEl?planEl.value.trim():'-';
+const accountDetails=accountEl?accountEl.value.trim():customerPhone;
+const amount=amountEl?Number(amountEl.value):0;
+
+if(!customerName||customerName.length<2)return showStatus('statusBox','error','Please enter a valid customer name.');
+if(!/^0[789][01]\d{8}$/.test(customerPhone)&&! /^\+?234[789][01]\d{8}$/.test(customerPhone))return showStatus('statusBox','error','Invalid Nigerian phone number. Enter 11 digits.');
+if(!amount||amount<=0)return showStatus('statusBox','error','Please enter a valid amount in Naira.');
+
+submitBtn.disabled=true;
+submitBtn.textContent='Saving to Google Sheets...';
+showStatus('statusBox','info','Sending your order to Google Sheets. Please wait...');
+
+try{
+const res=await fetch(APPS_SCRIPT_URL,{
+method:'POST',
+headers:{'Content-Type':'text/plain;charset=utf-8'},
+body:JSON.stringify({
+action:'createOrder',
+requestId:currentRequestId,
+customerName:customerName,
+customerPhone:customerPhone,
+service:selectedService,
+provider:provider,
+plan:plan,
+accountDetails:accountDetails,
+amount:amount
+})
+});
+const result=await res.json();
+if(!res.ok||!result.success)throw new Error(result.error||'Server failed to save order.');
+
+const msg=[
+'Hello Xerckson Global Service,',
+'New Order Saved in Google Sheets:',
+'Order ID: '+result.orderId,
+'Name: '+customerName,
+'Phone: '+customerPhone,
+'Service: '+selectedService,
+'Provider: '+provider,
+'Plan/Details: '+plan,
+'Account: '+accountDetails,
+'Amount: ₦'+amount.toLocaleString('en-NG'),
+'Payment Status: Pending'
+].join('\n');
+
+document.getElementById('whatsappLink').href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg);
+waContainer.classList.remove('hidden');
+showStatus('statusBox','success','Order saved! Your Order ID is '+result.orderId+'. You can now open WhatsApp to send the summary.');
+currentRequestId=generateRequestId();
+}catch(err){
+showStatus('statusBox','error','Order NOT saved to Google Sheets: '+(err.message||err)+' — Please try again.');
+}finally{
+submitBtn.disabled=false;
+submitBtn.textContent='Save & Submit Order';
+}
+});
+
+async function loadAdminOrders(){
+const inputPass=document.getElementById('adminPasscode').value;
+if(inputPass)adminPasscodeMemory=inputPass;
+if(!adminPasscodeMemory)return showStatus('adminLoginStatus','error','Please enter your admin passcode.');
+showStatus('adminLoginStatus','info','Verifying passcode...');
+try{
+const res=await fetch(APPS_SCRIPT_URL,{
+method:'POST',
+headers:{'Content-Type':'text/plain;charset=utf-8'},
+body:JSON.stringify({action:'adminGetOrders',passcode:adminPasscodeMemory})
+});
+const data=await res.json();
+if(!data.success){adminPasscodeMemory='';throw new Error(data.error||'Access denied.');}
+allOrders=data.orders||[];
+document.getElementById('adminLoginPanel').classList.add('hidden');
+document.getElementById('adminContent').classList.remove('hidden');
+renderAdminTable();
+updateAdminKPIs();
+showStatus('adminStatus','success','Loaded '+allOrders.length+' recorded orders.');
+}catch(err){
+showStatus('adminLoginStatus','error',err.message||'Could not load orders.');
+}
+}
+
+function adminLogout(){
+adminPasscodeMemory='';
+allOrders=[];
+document.getElementById('adminPasscode').value='';
+document.getElementById('adminContent').classList.add('hidden');
+document.getElementById('adminLoginPanel').classList.remove('hidden');
+document.getElementById('adminLoginStatus').className='status-box';
+}
+
+function updateAdminKPIs(){
+const total=allOrders.length;
+const pending=allOrders.filter(o=>o.paymentStatus==='Pending').length;
+const completed=allOrders.filter(o=>o.orderStatus==='Completed').length;
+const sales=allOrders.filter(o=>o.paymentStatus==='Paid').reduce((sum,o)=>sum+Number(o.amount||0),0);
+document.getElementById('kpiTotal').textContent=total;
+document.getElementById('kpiPending').textContent=pending;
+document.getElementById('kpiCompleted').textContent=completed;
+document.getElementById('kpiSales').textContent='₦'+sales.toLocaleString('en-NG');
+}
+
+function renderAdminTable(){
+const q=document.getElementById('searchInput').value.trim().toLowerCase();
+const srv=document.getElementById('serviceFilter').value;
+const st=document.getElementById('statusFilter').value;
+const filtered=allOrders.filter(o=>{
+const matchQ=!q||String(o.orderId||'').toLowerCase().includes(q)||String(o.customerPhone||'').toLowerCase().includes(q)||String(o.customerName||'').toLowerCase().includes(q);
+return matchQ&&(!srv||o.service===srv)&&(!st||o.orderStatus===st);
+});
+const tbody=document.getElementById('adminTableBody');
+if(!filtered.length){
+tbody.innerHTML='<tr><td colspan="11" style="text-align:center">No matching orders found.</td></tr>';
+return;
+}
+tbody.innerHTML=filtered.map(o=>`
+<tr>
+<td><strong>${escapeHTML(o.orderId)}</strong></td>
+<td>${escapeHTML(o.dateTime)}</td>
+<td>${escapeHTML(o.customerName)}</td>
+<td>${escapeHTML(o.customerPhone)}</td>
+<td>${escapeHTML(o.service)}</td>
+<td>${escapeHTML(o.provider)} / ${escapeHTML(o.plan)}</td>
+<td>${escapeHTML(o.accountDetails)}</td>
+<td>₦${Number(o.amount||0).toLocaleString('en-NG')}</td>
+<td><select id="pay-${escapeHTML(o.orderId)}">
+<option ${o.paymentStatus==='Pending'?'selected':''}>Pending</option>
+<option ${o.paymentStatus==='Paid'?'selected':''}>Paid</option>
+<option ${o.paymentStatus==='Refunded'?'selected':''}>Refunded</option>
+</select></td>
+<td><select id="ord-${escapeHTML(o.orderId)}">
+<option ${o.orderStatus==='New'?'selected':''}>New</option>
+<option ${o.orderStatus==='Processing'?'selected':''}>Processing</option>
+<option ${o.orderStatus==='Completed'?'selected':''}>Completed</option>
+<option ${o.orderStatus==='Cancelled'?'selected':''}>Cancelled</option>
+</select></td>
+<td><button class="nav-btn" onclick="updateOrderStatus('${escapeHTML(o.orderId)}')">Save</button></td>
+</tr>`).join('');
+}
+
+function escapeHTML(value){
+return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+}
+
+async function updateOrderStatus(orderId){
+const paymentStatus=document.getElementById('pay-'+orderId).value;
+const orderStatus=document.getElementById('ord-'+orderId).value;
+showStatus('adminStatus','info','Updating '+orderId+'...');
+try{
+const res=await fetch(APPS_SCRIPT_URL,{
+method:'POST',
+headers:{'Content-Type':'text/plain;charset=utf-8'},
+body:JSON.stringify({
+action:'adminUpdateOrder',
+passcode:adminPasscodeMemory,
+orderId:orderId,
+paymentStatus:paymentStatus,
+orderStatus:orderStatus
+})
+});
+const data=await res.json();
+if(!data.success)throw new Error(data.error||'Update failed.');
+const target=allOrders.find(o=>o.orderId===orderId);
+if(target){target.paymentStatus=paymentStatus;target.orderStatus=orderStatus;}
+updateAdminKPIs();
+showStatus('adminStatus','success','Updated '+orderId+' successfully.');
+}catch(err){
+showStatus('adminStatus','error','Failed to update '+orderId+': '+err.message);
+}
+}
+
+renderServiceCards();
+renderDynamicFields();
 </script>
-
 </body>
 </html>
