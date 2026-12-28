@@ -228,20 +228,4 @@ import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-ap
 import{getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,EmailAuthProvider,reauthenticateWithCredential}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import{getFirestore,doc,setDoc,getDoc,updateDoc,collection,addDoc,query,orderBy,onSnapshot,getDocs}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-const LOGIN_PHOTO="data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D2B57"/><stop offset="1" stop-color="#07162C"/></linearGradient></defs><rect width="400" height="400" fill="url(#g)"/><circle cx="200" cy="165" r="105" fill="none" stroke="#D4AF37" stroke-width="10"/><text x="200" y="225" font-family="Arial" font-size="150" font-weight="900" fill="#D4AF37" text-anchor="middle">X</text><text x="200" y="325" font-family="Arial" font-size="34" font-weight="900" fill="#FFFFFF" text-anchor="middle">XERCKSON</text><text x="200" y="360" font-family="Arial" font-size="22" fill="#D4AF37" text-anchor="middle">GLOBAL SERVICE</text></svg>`);
-["lockPhoto","topPhoto","splashPhoto","authPhoto"].forEach(id=>document.getElementById(id).src=LOGIN_PHOTO);
-
-const firebaseConfig={apiKey:"AIzaSyDakYFb2TXWb-Qp4wTwEy0vq69eHYOANZ0",authDomain:"xerckson-global-service.firebaseapp.com",projectId:"xerckson-global-service",storageBucket:"xerckson-global-service.firebasestorage.app",messagingSenderId:"372139979585",appId:"1:372139979585:web:69762377fbf519eb81e7c0"};
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-const APPS_SCRIPT_URL="https://script.google.com/macros/s/AKfycbx8DXqE91QsczaYiAuqxNioJoEjpEsnr7fPW-Jo01PnuifcSj_4pqjB-0lPL4YsPzIv/exec";
-const ADMIN_EMAIL="xerckson05@gmail.com",WHATSAPP="2348061217720";
-const SERVICES=[["Data Subscription","Data","📶"],["Airtime Top-up","Airtime","📱"],["Cable TV Subscription","Cable","📺"],["Electricity Bills","Electricity","💡"],["Educational PINs","Edu Pins","🎓"],["Bulk SMS","Bulk SMS","💬"],["Recharge PIN","Recharge Pin","🎟️"],["Airtime Swap","Airtime Swap","🔄"]];
-const PLANS={MTN:[["200MB SME",150],["500MB SME",270],["1GB SME",450],["2GB SME",900],["5GB Weekly",2250],["10GB Monthly",4500]],Airtel:[["200MB",150],["500MB",270],["1GB",450],["2GB",900],["5GB",2250],["10GB",4500]],Glo:[["200MB",150],["500MB",270],["1GB",450],["2GB",900],["5GB",2250],["10GB",4500]],"9mobile":[["200MB",150],["500MB",270],["1GB",450],["2GB",900],["5GB",2250],["10GB",4500]]};
-let selectedService="Data Subscription",selectedProvider="MTN",selectedPlan="1GB SME";
-let currentUser=null,currentProfile=null,customerOrders=[],authMode="login";
-let adminPass="",allAdminOrders=[],allUsers=[],lastReceipt="",chatUnsub=null,adminChatUnsub=null,selectedChatUid=null;
-let requestId="REQ-"+Date.now();
-const $=id=>document.getElementById(id);
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const money=v=>"₦"+Number(v||0).toLocaleString("en-NG");
-const isAdmin=()=>currentUser&&currentUser.email===
+const LOGIN_PHOTO="data:image/svg+xml,[STRIPPED]
