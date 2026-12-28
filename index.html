@@ -37,7 +37,7 @@
 <div style="display:flex;gap:8px"><button class="iconbtn" onclick="showView('account')">👤</button><button class="iconbtn hidden" id="gearBtn" onclick="showView('settings')">⚙️</button></div></header>
 
 <section id="view-dashboard" class="hidden">
-<div class="wallet"><small class="muted">Wallet Balance</small><h2>₦0.00</h2><p class="muted" style="margin-bottom:14px">Manual wallet funding via OPay / WhatsApp</p>
+<div class="wallet"><small class="muted">Wallet Balance</small><h2 class="walletBal">₦0.00</h2><p class="muted" style="margin-bottom:14px">Automatic funding with Paystack (Test Mode)</p>
 <div class="row"><button class="btn" onclick="showView('wallet')">＋ Fund Wallet</button><button class="btn2" onclick="shareReferral()">👥 Referral</button></div></div>
 <h3>Quick Actions</h3><div class="grid" id="servicesGrid"></div>
 <h3>Recent Transactions</h3><div class="card" id="recentTx"><p class="muted">No transactions yet.</p></div></section>
@@ -56,7 +56,7 @@
 <section id="view-transaction" class="hidden"><h3>Transaction History</h3><div class="card">
 <input id="cTrackInput" placeholder="Track by Order ID..." oninput="renderCustomerOrders()"><div id="customerOrders"></div><div id="customerOrderStatus" class="status"></div></div></section>
 
-<section id="view-wallet" class="hidden"><h3>Wallet History</h3><div class="wallet"><small class="muted">Wallet Balance</small><h2>₦0.00</h2></div>
+<section id="view-wallet" class="hidden"><h3>Wallet History</h3><div class="wallet"><small class="muted">Wallet Balance</small><h2 class="walletBal">₦0.00</h2></div><div class="card"><h3>Automatic Funding</h3><label>Amount (₦) *</label><input id="fundAmount" type="number" min="100" placeholder="Enter amount, e.g. 1000"><div style="height:12px"></div><button class="btn" id="paystackBtn" onclick="fundWithPaystack()">Pay with Paystack</button><div id="fundStatus" class="status"></div><p class="muted" style="margin-top:10px">Test Mode: no real money will be charged yet.</p></div>
 <div class="card"><h3>Fund Wallet</h3><p style="line-height:1.8">Transfer to:<br><b style="color:#D4AF37;font-size:20px">OPay — 9126175143</b><br>Zakari Abubakar</p>
 <button class="btn2" onclick="copyAccount()">Copy Account Number</button><div style="height:10px"></div>
 <a class="btn" target="_blank" href="https://wa.me/2348061217720?text=I%20have%20paid%20to%20OPay%209126175143">I Have Paid — WhatsApp</a></div></section>
@@ -144,6 +144,7 @@ document.getElementById("authSubmitBtn").textContent=m==="login"?"Sign In":m==="
 document.getElementById("authTitle").textContent=m==="register"?"Create Account":m==="reset"?"Forgot Password":"Welcome Back 👋"};
 </script>
 
+<script src="https://js.paystack.co/v1/inline.js"></script>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import{getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,sendEmailVerification,signOut,EmailAuthProvider,reauthenticateWithCredential}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -151,6 +152,8 @@ import{getFirestore,doc,setDoc,getDoc,updateDoc,collection,addDoc,query,orderBy,
 const app=initializeApp({apiKey:"AIzaSyDakYFb2TXWb-Qp4wTwEy0vq69eHYOANZ0",authDomain:"xerckson-global-service.firebaseapp.com",projectId:"xerckson-global-service",storageBucket:"xerckson-global-service.firebasestorage.app",messagingSenderId:"372139979585",appId:"1:372139979585:web:69762377fbf519eb81e7c0"});
 const auth=getAuth(app),db=getFirestore(app);
 const SCRIPT_URL="https://script.google.com/macros/s/AKfycbx8DXqE91QsczaYiAuqxNioJoEjpEsnr7fPW-Jo01PnuifcSj_4pqjB-0lPL4YsPzIv/exec";
+const PAYSTACK_PUBLIC_KEY="pk_test_85412102ef52f694ab68c90d3bd692f5673c7c11";
+const WALLET_URL="https://script.google.com/macros/s/AKfycbw5VpsUXvLfM61x7Ob891RDjo8SpzHUtMPn0Q8W_qVDkj2UtYqLax--wRlCj9J_E6qp/exec";
 const ADMIN_EMAIL="xerckson05@gmail.com",WA="2348061217720";
 const SERVICES=[["Data Subscription","Data","📶"],["Airtime Top-up","Airtime","📱"],["Cable TV Subscription","Cable","📺"],["Electricity Bills","Electricity","💡"],["Educational PINs","Edu Pins","🎓"],["Bulk SMS","Bulk SMS","💬"],["Recharge PIN","Recharge Pin","🎟️"],["Airtime Swap","Airtime Swap","🔄"]];
 const PLANS=[["200MB",150],["500MB",270],["1GB",450],["2GB",900],["5GB",2250],["10GB",4500]];
@@ -237,6 +240,10 @@ $("profName").value=validName(profile.name)?profile.name:"Not set";$("profEmail"
 $("nameFixCard").classList.toggle("hidden",isAdmin()||validName(profile.name));
 $("kycCard").classList.toggle("hidden",isAdmin());$("profileCard").classList.toggle("hidden",isAdmin());
 if(!isAdmin())renderKyc(profile.kyc||{});else $("setKycStatus").textContent="Admin"}
+async function walletPost(p){const r=await fetch(WALLET_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)});const d=await r.json();if(!d.success)throw new Error(d.error||"Wallet failed");return d}
+function setBalance(b){document.querySelectorAll(".walletBal").forEach(e=>e.textContent="₦"+Number(b||0).toLocaleString("en-NG",{minimumFractionDigits:2}))}
+async function loadWallet(){if(!user)return;try{const d=await walletPost({action:"getWallet",idToken:await user.getIdToken()});setBalance(d.balance)}catch(e){}}
+window.fundWithPaystack=()=>{const amount=Number($("fundAmount").value);if(!user)return st("fundStatus","error","Login first");if(!amount||amount<100)return st("fundStatus","error","Enter amount from ₦100 above");if(!window.PaystackPop)return st("fundStatus","error","Paystack is still loading. Try again.");const ref="XERFUND-"+Date.now()+"-"+Math.random().toString(36).slice(2,8).toUpperCase();const handler=PaystackPop.setup({key:PAYSTACK_PUBLIC_KEY,email:user.email,amount:Math.round(amount*100),currency:"NGN",ref:ref,metadata:{uid:user.uid},callback:function(response){st("fundStatus","info","Payment received. Confirming wallet...");(async()=>{try{const d=await walletPost({action:"verifyFunding",idToken:await user.getIdToken(true),reference:response.reference});setBalance(d.balance);st("fundStatus","success","Wallet funded successfully. New balance: ₦"+Number(d.balance).toLocaleString("en-NG"))}catch(e){st("fundStatus","error","Payment done but wallet confirmation failed: "+e.message+" Reference: "+response.reference)}})()},onClose:function(){st("fundStatus","error","Payment window closed")}});handler.openIframe()};
 async function loadOrders(){try{const d=await post({action:"customerGetOrders",idToken:await user.getIdToken()});orders=d.orders||[];renderCustomerOrders()}catch(e){st("customerOrderStatus","error",e.message)}}
 window.renderCustomerOrders=()=>{const t=($("cTrackInput")?.value||"").toLowerCase();
 const rows=orders.filter(o=>!t||String(o.orderId).toLowerCase().includes(t));
@@ -272,7 +279,7 @@ $("adminSummary").textContent="Total Orders: "+adminOrders.length;renderAdminTab
 window.renderAdminTable=()=>{const t=$("searchInput").value.toLowerCase();const rows=adminOrders.filter(o=>!t||JSON.stringify(o).toLowerCase().includes(t));$("adminTableBody").innerHTML=rows.length?rows.map(o=>`<div class="card" style="margin-bottom:12px;word-break:break-word"><div style="display:flex;justify-content:space-between;gap:10px"><b style="color:#D4AF37">${esc(o.orderId)}</b><b>${money(o.amount)}</b></div><p style="margin-top:8px"><b>${esc(o.customerName)}</b><br><span class="muted">${esc(o.customerPhone)}</span></p><p style="margin-top:6px">${esc(o.service)}<br><span class="muted">${esc(o.provider)}/${esc(o.plan)}</span></p><label>Payment</label><select id="pay-${esc(o.orderId)}">${["Pending","Paid","Refunded"].map(x=>`<option ${o.paymentStatus===x?"selected":""}>${x}</option>`).join("")}</select><label>Status</label><select id="ord-${esc(o.orderId)}">${["New","Processing","Completed","Cancelled"].map(x=>`<option ${o.orderStatus===x?"selected":""}>${x}</option>`).join("")}</select><div style="height:10px"></div><button class="btn" onclick="updateOrder('${esc(o.orderId)}')">Save</button></div>`).join(""):'<p class="muted">No orders found.</p>'}; window.updateOrder=async id=>{try{await post({action:"adminUpdateOrder",passcode:adminPass,orderId:id,paymentStatus:$("pay-"+id).value,orderStatus:$("ord-"+id).value});st("adminStatus","success","Order "+id+" updated")}catch(e){st("adminStatus","error",e.message)}};
 onAuthStateChanged(auth,async u=>{if(u){try{await u.reload();u=auth.currentUser;await u.getIdToken(true)}catch(e){}}user=u;$("authPanel").classList.toggle("hidden",!!u);$("customerDashboard").classList.toggle("hidden",!u);
 $("bottomNav").classList.toggle("hidden",!u);$("gearBtn").classList.toggle("hidden",!u);$("adminCard").classList.toggle("hidden",!isAdmin());
-if(u){showView(isAdmin()?"account":"dashboard");try{await loadProfile();await loadOrders();await loadAdminTools();if(localStorage.getItem("xerckson_locked"))showLock()}catch(e){}}
+if(u){showView(isAdmin()?"account":"dashboard");try{await loadProfile();await loadWallet();await loadOrders();await loadAdminTools();if(localStorage.getItem("xerckson_locked"))showLock()}catch(e){}}
 else{$("authEmail").value="";$("authPassword").value="";$("adminPasscode").value="";adminPass="";backSplash();showView("account")}});
 renderProvider();renderFields();
 </script><script>
