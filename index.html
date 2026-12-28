@@ -146,7 +146,7 @@ document.getElementById("authTitle").textContent=m==="register"?"Create Account"
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import{getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,EmailAuthProvider,reauthenticateWithCredential}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import{getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,sendEmailVerification,signOut,EmailAuthProvider,reauthenticateWithCredential}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import{getFirestore,doc,setDoc,getDoc,updateDoc,collection,addDoc,query,orderBy,onSnapshot,getDocs}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyDakYFb2TXWb-Qp4wTwEy0vq69eHYOANZ0",authDomain:"xerckson-global-service.firebaseapp.com",projectId:"xerckson-global-service",storageBucket:"xerckson-global-service.firebasestorage.app",messagingSenderId:"372139979585",appId:"1:372139979585:web:69762377fbf519eb81e7c0"});
 const auth=getAuth(app),db=getFirestore(app);
@@ -249,7 +249,9 @@ if(chatUnsub)chatUnsub();chatUnsub=onSnapshot(query(collection(db,"chats",user.u
 $("chatForm").onsubmit=async e=>{e.preventDefault();const text=$("chatInput").value.trim();if(!text)return;
 try{await setDoc(doc(db,"chats",user.uid),{customerName:validName(profile?.name)?profile.name:"Customer",email:user.email,phone:profile?.phone||"",lastMessage:text,updatedAt:new Date().toISOString()},{merge:true});
 await addDoc(collection(db,"chats",user.uid,"messages"),{text,sender:"customer",createdAt:new Date().toISOString()});$("chatInput").value=""}catch(err){st("chatMsg","error",err.message)}};
+window.verifyAdminEmail=async()=>{try{await sendEmailVerification(user);st("adminToolsMsg","success","Verification link sent to "+user.email+". Open Gmail, click the link, then Logout and Login again.")}catch(e){st("adminToolsMsg","error",e.message)}};
 async function loadAdminTools(){if(!isAdmin())return;$("adminTools").classList.remove("hidden");
+if(!user.emailVerified){$("adminUsersList").innerHTML='<div class="card"><b>Email not verified</b><br><small class="muted">Admin email must be verified before users and chats can load.</small><div style="margin-top:10px"><button class="btn" onclick="verifyAdminEmail()">Send Verification Email</button></div></div>';$("adminChatList").innerHTML="";return}
 try{const cs=await getDocs(collection(db,"customers"));
 $("adminUsersList").innerHTML=cs.docs.filter(d=>d.data().email!==ADMIN_EMAIL).map(d=>{const u=d.data(),k=u.kyc||{};return `<div class="card"><b>${esc(validName(u.name)?u.name:"Customer")}</b> <span class="badge">${esc(u.accountStatus||"Active")}</span> <span class="badge">KYC: ${esc(k.status||"Not Submitted")}</span><br><small class="muted">${esc(u.email)} • ${esc(u.phone||"")}</small>
 <div class="row" style="margin-top:10px"><button class="btn2" onclick="toggleSuspend('${d.id}','${u.accountStatus||"Active"}')">${u.accountStatus==="Suspended"?"Activate":"Suspend"}</button>
