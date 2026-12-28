@@ -210,7 +210,7 @@ function renderProvider(){
   const nets=[["MTN","mtn"],["Glo","glo"],["Airtel","airtel"],["9mobile","mobile9"]];
   $("providerArea").innerHTML=`<div class="networks">${nets.map(n=>`<button type="button" class="net ${n[1]} ${selectedProvider===n[0]?"active":""}" onclick="setProvider('${n[0]}')">${n[0]}</button>`).join("")}</div>`;
  }else{
-  const opts={"Cable TV Subscription":["DStv","GOtv","Startimes"],"Electricity Bills":["IKEDC","EKEDC","AEDC","KEDCO","YEDC","IBEDC"],"Educational PINs":["WAEC","NECO","NABTEB","JAMB"],"Bulk SMS":[]}[selectedService]||[];
+  const opts={"Cable TV Subscription":["【entity-DStv¦canonical_name=DStv】","GOtv","Startimes"],"Electricity Bills":["IKEDC","EKEDC","AEDC","KEDCO","YEDC","IBEDC"],"Educational PINs":["WAEC","NECO","NABTEB","JAMB"],"Bulk SMS":[]}[selectedService]||[];
   $("providerArea").innerHTML=opts.length?`<select id="providerSelect" onchange="selectedProvider=this.value">${opts.map(o=>`<option>${o}</option>`).join("")}</select>`:`<input id="providerSelect" placeholder="Sender ID" maxlength="11">`;
   selectedProvider=opts[0]||"";
  }
@@ -225,4 +225,124 @@ function renderFields(){
  else if(selectedService==="Electricity Bills")box.innerHTML=`<label>Meter Type *</label><select id="planInput"><option>Prepaid</option><option>Postpaid</option></select><label>Meter Number *</label><input id="accountDetails" required>`;
  else if(selectedService==="Educational PINs")box.innerHTML=`<label>Quantity *</label><input id="planInput" type="number" min="1" value="1" required><label>Email / Delivery Note *</label><input id="accountDetails" required>`;
  else if(selectedService==="Bulk SMS")box.innerHTML=`<label>Units *</label><input id="planInput" required><label>Recipient Notes *</label><input id="accountDetails" required>`;
- else if(selectedService==="Recharge PIN")box.innerHTML=`<label>Denomination &
+ else if(selectedService==="Recharge PIN")box.innerHTML=`<label>Denomination & Quantity *</label><input id="planInput" placeholder="₦100 x 10" required><label>Name on Card</label><input id="accountDetails">`;
+ else box.innerHTML=`<label>Bank Account Details *</label><input id="accountDetails" required>`;
+}
+$("orderForm").addEventListener("submit",async e=>{e.preventDefault();
+ if(!currentUser){status("statusBox","error","Please login before placing an order.");showView("account");return}
+ if(isSuspended())return status("statusBox","error","Your account is suspended. Contact support.");
+ const customerName=$("customerName").value.trim(),customerPhone=$("customerPhone").value.trim().replace(/\s+/g,"");
+ const provider=($("providerSelect")?.value||selectedProvider).trim();
+ const plan=selectedService==="Data Subscription"?selectedPlan:($("planInput")?.value.trim()||"-");
+ const accountDetails=$("accountDetails")?.value.trim()||customerPhone,amount=Number($("amount").value||0);
+ if(!validName(customerName))return status("statusBox","error","Enter your real full name, not email.");
+ if(!/^0[789][01]\d{8}$/.test(customerPhone)&&!/^\+?234[789][01]\d{8}$/.test(customerPhone))return status("statusBox","error","Enter a valid Nigerian phone number.");
+ if(!provider||!amount)return status("statusBox","error","Complete provider and amount.");
+ const btn=$("submitBtn");btn.disabled=true;btn.textContent="Saving...";status("statusBox","info","Saving your order...");
+ try{const idToken=await currentUser.getIdToken(true);
+  const data=await post({action:"createOrder",requestId:currentRequestId,idToken,customerName,customerPhone,service:selectedService,provider,plan,accountDetails,amount});
+  lastReceipt=["🧾 XERCKSON GLOBAL SERVICE","Receipt","--------------------------","Order ID: "+data.orderId,"Date: "+new Date().toLocaleString("en-NG"),"Name: "+customerName,"Phone: "+customerPhone,"Service: "+selectedService,"Provider: "+provider,"Plan: "+plan,"Account: "+accountDetails,"Amount: "+money(amount),"Payment Status: Pending","Order Status: New","--------------------------","Pay to: OPay "+BANK.number,"Account Name: "+BANK.accountName].join("\n");
+  $("receiptText").textContent=lastReceipt;$("receiptBox").classList.remove("hidden");
+  $("whatsappLink").href="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("Hello Xerckson Global Service,\n"+lastReceipt);
+  status("statusBox","success","Order saved successfully! Order ID: "+data.orderId);
+  currentRequestId="REQ-"+Date.now()+"-"+Math.random().toString(36).slice(2,8).toUpperCase();await loadCustomerOrders();
+ }catch(err){status("statusBox","error","Order NOT saved: "+err.message)}finally{btn.disabled=false;btn.textContent="Buy Now"}
+});
+window.setAuthMode=m=>{authMode=m;["login","register","reset"].forEach(x=>$("auth"+x[0].toUpperCase()+x.slice(1)+"Tab").classList.toggle("active",x===m));document.querySelectorAll(".auth-reg-only").forEach(e=>e.classList.toggle("hidden",m!=="register"));$("authPasswordWrap").classList.toggle("hidden",m==="reset");$("authSubmitBtn").textContent=m==="login"?"Sign In":m==="register"?"Create Account":"Send Reset Link"};
+$("authForm").addEventListener("submit",async e=>{e.preventDefault();const email=$("authEmail").value.trim(),password=$("authPassword").value,name=$("authName").value.trim(),phone=$("authPhone").value.trim();
+ try{if(authMode==="reset"){await sendPasswordResetEmail(auth,email);return status("authStatus","success","Password reset link sent.")}
+  if(password.length<6)return status("authStatus","error","Password must be at least 6 characters.");
+  if(authMode==="register"){if(!validName(name)||!/^0[789][01]\d{8}$/.test(phone))return status("authStatus","error","Enter real full name and valid Nigerian phone number.");
+   const cred=await createUserWithEmailAndPassword(auth,email,password);
+   await setDoc(doc(db,"customers",cred.user.uid),{name,email,phone,createdAt:new Date().toISOString()});
+  }else await signInWithEmailAndPassword(auth,email,password);
+  status("authStatus","success","Successful.");showView("dashboard");
+ }catch(err){status("authStatus","error",err.message)}});
+window.handleLogout=()=>signOut(auth);
+$("nameFixForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentUser)return;const name=$("fixName").value.trim(),phone=$("fixPhone").value.trim();
+ if(!validName(name))return status("nameFixMsg","error","Enter your real full name, not email.");
+ if(!/^0[789][01]\d{8}$/.test(phone))return status("nameFixMsg","error","Enter a valid Nigerian phone number.");
+ try{await setDoc(doc(db,"customers",currentUser.uid),{name,phone,email:currentUser.email,updatedAt:new Date().toISOString()},{merge:true});await loadProfile(currentUser);status("nameFixMsg","success","Profile saved and locked.")}catch(err){status("nameFixMsg","error",err.message)}});
+function renderKyc(k){
+ $("kycStatus").textContent=k.status||"Not Submitted";$("setKycStatus").textContent=k.status||"Not Submitted";
+ const locked=["Pending","Approved"].includes(k.status);
+ $("kycForm").classList.toggle("hidden",locked);$("kycLocked").classList.toggle("hidden",!locked);
+ if(locked){$("kycLockedText").textContent=k.status==="Approved"?"🔒 KYC Approved. Your details are locked.":"🔒 KYC submitted. Waiting for admin review.";$("kycLockedNin").textContent=k.nin?"NIN: *******"+String(k.nin).slice(-4):"";$("kycNin").value=""}
+ else{$("kycName").value=validName(k.fullName)?k.fullName:(validName(currentProfile.name)?currentProfile.name:"");$("kycDob").value=k.dob||"";$("kycAddress").value=k.address||"";$("kycState").value=k.state||"";$("kycNin").value=""}
+}
+async function loadProfile(user){const snap=await getDoc(doc(db,"customers",user.uid));currentProfile=snap.exists()?snap.data():{name:"",email:user.email,phone:""};
+ const name=validName(currentProfile.name)?currentProfile.name:"Customer";
+ $("welcomeText").textContent="Welcome back, "+name.split(" ")[0];
+ $("dashName").textContent=name;$("dashEmail").textContent=user.email;
+ $("profName").value=validName(currentProfile.name)?currentProfile.name:"Not set";
+ $("profEmail").value=user.email;$("profPhone").value=currentProfile.phone||"Not set";
+ $("nameFixCard").classList.toggle("hidden",isAdmin()||validName(currentProfile.name));
+ if(!validName(currentProfile.name))$("fixPhone").value=currentProfile.phone||"";
+ $("suspendedNotice").classList.toggle("hidden",!isSuspended());
+ $("kycCard").classList.toggle("hidden",isAdmin());$("settingsCard").classList.toggle("hidden",isAdmin());
+ if(!isAdmin())renderKyc(currentProfile.kyc||{});else $("setKycStatus").textContent="Admin";
+ $("customerName").value=validName(currentProfile.name)?currentProfile.name:"";
+ if(!$("customerPhone").value)$("customerPhone").value=currentProfile.phone||"";}
+window.loadCustomerOrders=async()=>{if(!currentUser)return;try{const idToken=await currentUser.getIdToken();const data=await post({action:"customerGetOrders",idToken});customerOrders=data.orders||[];renderCustomerOrders()}catch(err){status("customerOrderStatus","error","Could not load orders: "+err.message)}};
+window.renderCustomerOrders=()=>{const term=($("cTrackInput")?.value||"").toLowerCase();const rows=customerOrders.filter(o=>!term||String(o.orderId).toLowerCase().includes(term));
+ const rowHtml=o=>`<div class="tx"><div><b>${esc(o.service)}</b><br><small class="muted">${esc(o.orderId)} • ${esc(o.provider)} / ${esc(o.plan)}</small></div><div style="text-align:right"><b>${money(o.amount)}</b><br><span class="badge">${esc(o.orderStatus)}</span></div></div>`;
+ $("customerOrders").innerHTML=rows.length?rows.map(rowHtml).join(""):'<p class="muted">No transactions yet.</p>';
+ $("recentTx").innerHTML=customerOrders.length?customerOrders.slice(0,5).map(rowHtml).join(""):'<p class="muted">No transactions yet.</p>';};
+$("kycForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentUser||isAdmin())return;const nin=$("kycNin").value.trim();
+ if(!/^\d{11}$/.test(nin))return status("kycMsg","error","NIN must be exactly 11 digits.");
+ const kyc={fullName:$("kycName").value.trim(),dob:$("kycDob").value,address:$("kycAddress").value.trim(),state:$("kycState").value.trim(),nin,status:"Pending",submittedAt:new Date().toISOString()};
+ try{await setDoc(doc(db,"customers",currentUser.uid),{kyc,updatedAt:new Date().toISOString()},{merge:true});currentProfile.kyc=kyc;renderKyc(kyc);status("kycMsg","success","KYC submitted and locked. Status: Pending review.")}catch(err){status("kycMsg","error",err.message)}});
+function renderMessages(boxId,docs,mySender){const box=$(boxId);
+ box.innerHTML=docs.length?docs.map(d=>{const m=d.data();return `<div class="msg ${m.sender===mySender?"me":"them"}">${esc(m.text)}<small>${m.sender==="admin"?"Support":"Customer"} • ${esc(String(m.createdAt||"").slice(0,16).replace("T"," "))}</small></div>`}).join(""):'<p class="muted">No messages yet.</p>';
+ box.scrollTop=box.scrollHeight;}
+window.openChat=()=>{if(!currentUser)return showView("account");if(isAdmin())return showView("account");showView("chat");
+ if(chatUnsub)chatUnsub();
+ const q=query(collection(db,"chats",currentUser.uid,"messages"),orderBy("createdAt","asc"));
+ chatUnsub=onSnapshot(q,snap=>renderMessages("chatBox",snap.docs,"customer"),err=>status("chatMsg","error",err.message));};
+$("chatForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentUser||isAdmin())return;const text=$("chatInput").value.trim();if(!text)return;
+ try{await setDoc(doc(db,"chats",currentUser.uid),{customerName:validName(currentProfile?.name)?currentProfile.name:"Customer",email:currentUser.email,phone:currentProfile?.phone||"",lastMessage:text,updatedAt:new Date().toISOString()},{merge:true});
+  await addDoc(collection(db,"chats",currentUser.uid,"messages"),{text,sender:"customer",createdAt:new Date().toISOString()});
+  $("chatInput").value="";}catch(err){status("chatMsg","error",err.message)}});
+async function loadAdminTools(){if(!isAdmin())return;$("adminTools").classList.remove("hidden");
+ try{const cust=await getDocs(collection(db,"customers"));
+  allUsers=cust.docs.filter(d=>d.data().email!==ADMIN_EMAIL).map(d=>({id:d.id,...d.data()}));
+  renderAdminUsers();
+  const chats=await getDocs(collection(db,"chats"));
+  $("adminChatList").innerHTML=chats.docs.length?chats.docs.map(d=>{const c=d.data();return `<button class="listitem" onclick="selectAdminChat('${d.id}','${esc(validName(c.customerName)?c.customerName:(c.email||"Customer"))}')"><b>${esc(validName(c.customerName)?c.customerName:"Customer")}</b><br><small class="muted">${esc(c.email||"")} • ${esc(c.phone||"")}<br>${esc(c.lastMessage||"")}</small></button>`}).join(""):'<p class="muted">No chats yet.</p>';
+ }catch(err){status("adminToolsMsg","error",err.message)}}
+window.renderAdminUsers=()=>{const term=($("userSearch")?.value||"").toLowerCase();
+ const rows=allUsers.filter(u=>!term||JSON.stringify(u).toLowerCase().includes(term));
+ $("adminUsersList").innerHTML=rows.length?rows.map(u=>{const k=u.kyc||{};const st=u.accountStatus||"Active";return `<div class="listitem">
+ <b>${esc(validName(u.name)?u.name:"Customer")}</b> <span class="badge">${esc(st)}</span> <span class="badge">KYC: ${esc(k.status||"Not Submitted")}</span><br>
+ <small class="muted">${esc(u.email||"")}</small>
+ <label>Name</label><input id="uname-${u.id}" value="${esc(validName(u.name)?u.name:"")}">
+ <label>Phone</label><input id="uphone-${u.id}" value="${esc(u.phone||"")}">
+ ${k.status?`<small class="muted">DOB: ${esc(k.dob)} • ${esc(k.address)}, ${esc(k.state)}<br>NIN: ${esc(k.nin)}</small>`:""}
+ <div class="row" style="margin-top:10px"><button class="btn" onclick="saveUser('${u.id}')">Save User</button>
+ <button class="btn2" onclick="toggleSuspend('${u.id}','${st}')">${st==="Suspended"?"Activate":"Suspend"}</button></div>
+ ${k.status?`<div class="row" style="margin-top:8px"><button class="btn" onclick="setKycStatus('${u.id}','Approved')">Approve KYC</button><button class="btn2" onclick="setKycStatus('${u.id}','Rejected')">Reject KYC</button></div>`:""}
+ <div style="margin-top:8px"><button class="btn2" onclick="selectAdminChat('${u.id}','${esc(validName(u.name)?u.name:(u.email||"Customer"))}')">💬 Chat User</button></div>
+ </div>`}).join(""):'<p class="muted">No users yet.</p>';};
+window.saveUser=async uid=>{try{await updateDoc(doc(db,"customers",uid),{name:$("uname-"+uid).value.trim(),phone:$("uphone-"+uid).value.trim(),updatedAt:new Date().toISOString()});status("adminToolsMsg","success","User updated.");loadAdminTools()}catch(err){status("adminToolsMsg","error",err.message)}};
+window.toggleSuspend=async(uid,st)=>{try{await updateDoc(doc(db,"customers",uid),{accountStatus:st==="Suspended"?"Active":"Suspended"});status("adminToolsMsg","success","Account "+(st==="Suspended"?"Activated":"Suspended")+".");loadAdminTools()}catch(err){status("adminToolsMsg","error",err.message)}};
+window.setKycStatus=async(uid,st)=>{try{await updateDoc(doc(db,"customers",uid),{"kyc.status":st});status("adminToolsMsg","success","KYC "+st+".");loadAdminTools()}catch(err){status("adminToolsMsg","error",err.message)}};
+window.selectAdminChat=(uid,name)=>{selectedChatUid=uid;$("adminChatPanel").classList.remove("hidden");$("adminChatTitle").textContent="Chat: "+name;
+ if(adminChatUnsub)adminChatUnsub();
+ const q=query(collection(db,"chats",uid,"messages"),orderBy("createdAt","asc"));
+ adminChatUnsub=onSnapshot(q,snap=>renderMessages("adminChatBox",snap.docs,"admin"),err=>status("adminToolsMsg","error",err.message));
+ $("adminChatPanel").scrollIntoView({behavior:"smooth"});};
+$("adminChatForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin()||!selectedChatUid)return;const text=$("adminChatInput").value.trim();if(!text)return;
+ try{await addDoc(collection(db,"chats",selectedChatUid,"messages"),{text,sender:"admin",createdAt:new Date().toISOString()});
+  await setDoc(doc(db,"chats",selectedChatUid),{lastMessage:text,updatedAt:new Date().toISOString()},{merge:true});
+  $("adminChatInput").value="";}catch(err){status("adminToolsMsg","error",err.message)}});
+onAuthStateChanged(auth,async user=>{currentUser=user;$("authPanel").classList.toggle("hidden",!!user);$("customerDashboard").classList.toggle("hidden",!user);$("bottomNav").classList.toggle("hidden",!user);$("waBtn").classList.toggle("hidden",!user);$("chatBtn").classList.toggle("hidden",!user||isAdmin());$("adminCard").classList.toggle("hidden",!isAdmin());$("gearBtn").classList.toggle("hidden",!user);
+ if(user){showView(isAdmin()?"account":"dashboard");try{await loadProfile(user);await loadCustomerOrders();await loadAdminTools()}catch(err){status("customerOrderStatus","error",err.message)}}else{if(chatUnsub)chatUnsub();if(adminChatUnsub)adminChatUnsub();customerOrders=[];renderCustomerOrders();$("welcomeText").textContent="Welcome back";$("authEmail").value="";$("authPassword").value="";$("adminPasscode").value="";adminPasscodeMemory="";$("authStatus").className="status";showView("account")}});
+window.loadAdminOrders=async()=>{if(!isAdmin())return;const entered=$("adminPasscode").value;if(entered)adminPasscodeMemory=entered;if(!adminPasscodeMemory)return status("adminLoginStatus","error","Enter admin passcode.");
+ try{const data=await post({action:"adminGetOrders",passcode:adminPasscodeMemory});allAdminOrders=data.orders||[];$("adminContent").classList.remove("hidden");
+  $("adminSummary").textContent="Total Orders: "+allAdminOrders.length+" • Pending Payments: "+allAdminOrders.filter(o=>o.paymentStatus==="Pending").length+" • Completed: "+allAdminOrders.filter(o=>o.orderStatus==="Completed").length;
+  renderAdminTable();loadAdminTools()}catch(err){adminPasscodeMemory="";status("adminLoginStatus","error",err.message)}};
+window.renderAdminTable=()=>{const term=$("searchInput").value.toLowerCase();const rows=allAdminOrders.filter(o=>!term||JSON.stringify(o).toLowerCase().includes(term));
+ $("adminTableBody").innerHTML=rows.map(o=>{const id=esc(o.orderId);return `<tr><td><b>${id}</b></td><td>${esc(o.customerName)}<br>${esc(o.customerPhone)}</td><td>${esc(o.service)}<br>${esc(o.provider)} / ${esc(o.plan)}</td><td>${money(o.amount)}</td><td><select id="pay-${id}">${["Pending","Paid","Refunded"].map(x=>`<option ${o.paymentStatus===x?"selected":""}>${x}</option>`).join("")}</select></td><td><select id="ord-${id}">${["New","Processing","Completed","Cancelled"].map(x=>`<option ${o.orderStatus===x?"selected":""}>${x}</option>`).join("")}</select></td><td><button class="btn2" onclick="updateOrderStatus('${id}')">Save</button></td></tr>`}).join("")||'<tr><td colspan="7">No orders.</td></tr>'};
+window.updateOrderStatus=async id=>{try{await post({action:"adminUpdateOrder",passcode:adminPasscodeMemory,orderId:id,paymentStatus:$("pay-"+id).value,orderStatus:$("ord-"+id).value});status("adminStatus","success","Order "+id+" updated.")}catch(err){status("adminStatus","error",err.message)}};
+renderServices();renderProvider();renderFields();
+</script></body></html>
