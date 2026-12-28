@@ -96,10 +96,12 @@ input,select{width:100%;padding:13px;border-radius:12px;border:1px solid rgba(21
 <div id="authStatus" class="status"></div><p class="muted" style="text-align:center;margin-top:14px">Contact Us: +2348061217720</p></div>
 
 <div id="customerDashboard" class="hidden"><div class="card"><h3 id="dashName">Customer</h3><p class="muted" id="dashEmail"></p><div style="height:12px"></div><button class="btn2" onclick="handleLogout()">Logout</button></div>
-<div class="card"><h3>Account Settings</h3><form id="profileForm"><label>Full Name</label><input id="profName" required><label>Phone Number</label><input id="profPhone" required><div style="height:12px"></div><button class="btn">Save Profile</button></form><div id="profStatus" class="status"></div></div>
-<div class="card"><h3>KYC Verification</h3><p class="muted">Status: <b class="gold" id="kycStatus">Not Submitted</b></p><form id="kycForm"><label>Full Name (as on NIN) *</label><input id="kycName" required><label>Date of Birth *</label><input id="kycDob" type="date" required><label>Home Address *</label><input id="kycAddress" required><label>State *</label><input id="kycState" required><label>NIN Number (11 digits) *</label><input id="kycNin" inputmode="numeric" maxlength="11" placeholder="12345678901" required><div style="height:12px"></div><button class="btn">Submit KYC</button></form><div id="kycMsg" class="status"></div></div></div>
+<div class="card" id="settingsCard"><h3>Account Settings</h3><form id="profileForm"><label>Full Name</label><input id="profName" required><label>Phone Number</label><input id="profPhone" required><div style="height:12px"></div><button class="btn">Save Profile</button></form><div id="profStatus" class="status"></div></div>
+<div class="card" id="kycCard"><h3>KYC Verification</h3><p class="muted">Status: <b class="gold" id="kycStatus">Not Submitted</b></p>
+<div id="kycLocked" class="hidden"><p style="margin-top:12px" id="kycLockedText"></p><p class="muted" id="kycLockedNin" style="margin-top:8px"></p></div>
+<form id="kycForm"><label>Full Name (as on NIN) *</label><input id="kycName" required><label>Date of Birth *</label><input id="kycDob" type="date" required><label>Home Address *</label><input id="kycAddress" required><label>State *</label><input id="kycState" required><label>NIN Number (11 digits) *</label><input id="kycNin" inputmode="numeric" maxlength="11" placeholder="12345678901" required><div style="height:12px"></div><button class="btn">Submit KYC</button></form><div id="kycMsg" class="status"></div></div></div>
 
-<div class="card hidden" id="adminCard"><h3>Admin</h3><label>Admin Passcode</label><input id="adminPasscode" type="password" autocomplete="off"><div style="height:12px"></div><button class="btn2" onclick="loadAdminOrders()">Admin Dashboard</button><div id="adminLoginStatus" class="status"></div>
+<div class="card hidden" id="adminCard"><h3>Admin Dashboard</h3><label>Admin Passcode</label><input id="adminPasscode" type="password" autocomplete="off"><div style="height:12px"></div><button class="btn2" onclick="loadAdminOrders()">Load Orders</button><div id="adminLoginStatus" class="status"></div>
 <div id="adminContent" class="hidden"><p id="adminSummary" style="margin:12px 0"></p><input id="searchInput" placeholder="Search order, phone or name..." oninput="renderAdminTable()"><div class="tablewrap"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Service</th><th>Amount</th><th>Payment</th><th>Status</th><th>Save</th></tr></thead><tbody id="adminTableBody"></tbody></table></div><div id="adminStatus" class="status"></div></div>
 <div id="adminTools" class="hidden">
 <h3>Customer KYC</h3><div id="adminKycList"><p class="muted">Loading...</p></div>
@@ -128,12 +130,12 @@ const WHATSAPP_NUMBER="2348061217720",ADMIN_EMAIL="xerckson05@gmail.com";
 const SERVICES=[["Data Subscription","Data","📶"],["Airtime Top-up","Airtime","📱"],["Cable TV Subscription","Cable","📺"],["Electricity Bills","Electricity","💡"],["Educational PINs","Edu Pins","🎓"],["Bulk SMS","Bulk SMS","💬"],["Recharge PIN","Recharge Pin","🎟️"],["Airtime Swap","Airtime Swap","🔄"]];
 const DATA_PLANS=[["200MB SME",150],["500MB SME",270],["1GB SME",450],["2GB SME",900],["5GB Weekly",2250],["10GB Monthly",4500]];
 let selectedService="Data Subscription",selectedProvider="MTN",selectedPlan="1GB SME",currentUser=null,currentProfile=null,customerOrders=[],authMode="login",adminPasscodeMemory="",allAdminOrders=[];
-let chatUnsub=null,adminChatUnsub=null,selectedChatUid=null,selectedChatName="";
+let chatUnsub=null,adminChatUnsub=null,selectedChatUid=null;
 let currentRequestId="REQ-"+Date.now()+"-"+Math.random().toString(36).slice(2,8).toUpperCase();
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=v=>"₦"+Number(v||0).toLocaleString("en-NG");
-const isAdmin=()=>currentUser&&currentUser.email===ADMIN_EMAIL;
+const isAdmin=()=>!!currentUser&&currentUser.email===ADMIN_EMAIL;
 function status(id,type,msg){const e=$(id);e.className="status "+type;e.textContent=msg}
 async function post(payload){const r=await fetch(APPS_SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok||!d.success)throw new Error(d.error||"Server request failed.");return d}
 window.showView=v=>{["dashboard","order","transaction","wallet","account","chat"].forEach(x=>$("view-"+x).classList.toggle("hidden",x!==v));["dashboard","transaction","wallet","account"].forEach(x=>$("nav-"+x).classList.toggle("active",x===v||(["order","chat"].includes(v)&&x==="dashboard")));window.scrollTo(0,0)};
@@ -192,10 +194,25 @@ $("authForm").addEventListener("submit",async e=>{e.preventDefault();const email
   status("authStatus","success","Successful.");showView("dashboard");
  }catch(err){status("authStatus","error",err.message)}});
 window.handleLogout=()=>signOut(auth);
+function renderKyc(k){
+ $("kycStatus").textContent=k.status||"Not Submitted";
+ const locked=["Pending","Approved"].includes(k.status);
+ $("kycForm").classList.toggle("hidden",locked);
+ $("kycLocked").classList.toggle("hidden",!locked);
+ if(locked){
+  $("kycLockedText").textContent=k.status==="Approved"?"🔒 KYC Approved. Your details are locked.":"🔒 KYC submitted. Waiting for admin review.";
+  $("kycLockedNin").textContent=k.nin?"NIN: *******"+String(k.nin).slice(-4):"";
+  $("kycNin").value="";
+ }else{
+  $("kycName").value=k.fullName||currentProfile.name||"";$("kycDob").value=k.dob||"";$("kycAddress").value=k.address||"";$("kycState").value=k.state||"";$("kycNin").value="";
+ }
+}
 async function loadProfile(user){const snap=await getDoc(doc(db,"customers",user.uid));currentProfile=snap.exists()?snap.data():{name:user.email,email:user.email,phone:""};
  $("welcomeText").textContent="Welcome back, "+(currentProfile.name||"Customer");$("dashName").textContent=currentProfile.name||"Customer";$("dashEmail").textContent=user.email;
  $("profName").value=currentProfile.name||"";$("profPhone").value=currentProfile.phone||"";
- const k=currentProfile.kyc||{};$("kycStatus").textContent=k.status||"Not Submitted";$("kycName").value=k.fullName||currentProfile.name||"";$("kycDob").value=k.dob||"";$("kycAddress").value=k.address||"";$("kycState").value=k.state||"";$("kycNin").value=k.nin||"";
+ $("kycCard").classList.toggle("hidden",isAdmin());
+ $("settingsCard").classList.toggle("hidden",isAdmin());
+ if(!isAdmin())renderKyc(currentProfile.kyc||{});
  if(!$("customerName").value)$("customerName").value=currentProfile.name||"";
  if(!$("customerPhone").value)$("customerPhone").value=currentProfile.phone||"";}
 window.loadCustomerOrders=async()=>{if(!currentUser)return;try{const idToken=await currentUser.getIdToken();const data=await post({action:"customerGetOrders",idToken});customerOrders=data.orders||[];renderCustomerOrders()}catch(err){status("customerOrderStatus","error","Could not load orders: "+err.message)}};
@@ -204,30 +221,30 @@ window.renderCustomerOrders=()=>{const term=($("cTrackInput")?.value||"").toLowe
  $("customerOrders").innerHTML=html;$("recentTx").innerHTML=customerOrders.slice(0,5).length?customerOrders.slice(0,5).map(o=>`<div class="tx"><div><b>${esc(o.service)}</b><br><small class="muted">${esc(o.orderId)}</small></div><div style="text-align:right"><b>${money(o.amount)}</b><br><span class="badge">${esc(o.orderStatus)}</span></div></div>`).join(""):'<p class="muted">No transactions yet.</p>';};
 $("profileForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentUser)return;const name=$("profName").value.trim(),phone=$("profPhone").value.trim();
  try{await setDoc(doc(db,"customers",currentUser.uid),{name,email:currentUser.email,phone,updatedAt:new Date().toISOString()},{merge:true});status("profStatus","success","Profile updated.")}catch(err){status("profStatus","error",err.message)}});
-$("kycForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentUser)return;const nin=$("kycNin").value.trim();
+$("kycForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentUser||isAdmin())return;const nin=$("kycNin").value.trim();
  if(!/^\d{11}$/.test(nin))return status("kycMsg","error","NIN must be exactly 11 digits.");
  const kyc={fullName:$("kycName").value.trim(),dob:$("kycDob").value,address:$("kycAddress").value.trim(),state:$("kycState").value.trim(),nin,status:"Pending",submittedAt:new Date().toISOString()};
- try{await setDoc(doc(db,"customers",currentUser.uid),{kyc,updatedAt:new Date().toISOString()},{merge:true});$("kycStatus").textContent="Pending";status("kycMsg","success","KYC submitted. Status: Pending review.")}catch(err){status("kycMsg","error",err.message)}});
+ try{await setDoc(doc(db,"customers",currentUser.uid),{kyc,updatedAt:new Date().toISOString()},{merge:true});currentProfile.kyc=kyc;renderKyc(kyc);status("kycMsg","success","KYC submitted and locked. Status: Pending review.")}catch(err){status("kycMsg","error",err.message)}});
 function renderMessages(boxId,docs,mySender){const box=$(boxId);
  box.innerHTML=docs.length?docs.map(d=>{const m=d.data();return `<div class="msg ${m.sender===mySender?"me":"them"}">${esc(m.text)}<small>${m.sender==="admin"?"Support":"Customer"} • ${esc(String(m.createdAt||"").slice(0,16).replace("T"," "))}</small></div>`}).join(""):'<p class="muted">No messages yet.</p>';
  box.scrollTop=box.scrollHeight;}
-window.openChat=()=>{if(!currentUser)return showView("account");showView("chat");
+window.openChat=()=>{if(!currentUser)return showView("account");if(isAdmin())return showView("account");showView("chat");
  if(chatUnsub)chatUnsub();
  const q=query(collection(db,"chats",currentUser.uid,"messages"),orderBy("createdAt","asc"));
  chatUnsub=onSnapshot(q,snap=>renderMessages("chatBox",snap.docs,"customer"),err=>status("chatMsg","error",err.message));};
-$("chatForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentUser)return;const text=$("chatInput").value.trim();if(!text)return;
+$("chatForm").addEventListener("submit",async e=>{e.preventDefault();if(!currentUser||isAdmin())return;const text=$("chatInput").value.trim();if(!text)return;
  try{await setDoc(doc(db,"chats",currentUser.uid),{customerName:currentProfile?.name||"",email:currentUser.email,phone:currentProfile?.phone||"",lastMessage:text,updatedAt:new Date().toISOString()},{merge:true});
   await addDoc(collection(db,"chats",currentUser.uid,"messages"),{text,sender:"customer",createdAt:new Date().toISOString()});
   $("chatInput").value="";}catch(err){status("chatMsg","error",err.message)}});
 async function loadAdminTools(){if(!isAdmin())return;$("adminTools").classList.remove("hidden");
  try{const cust=await getDocs(collection(db,"customers"));
-  const withKyc=cust.docs.filter(d=>d.data().kyc);
+  const withKyc=cust.docs.filter(d=>d.data().kyc&&d.data().email!==ADMIN_EMAIL);
   $("adminKycList").innerHTML=withKyc.length?withKyc.map(d=>{const c=d.data(),k=c.kyc;return `<div class="listitem"><b>${esc(k.fullName||c.name)}</b> <span class="badge">${esc(k.status)}</span><br><small class="muted">${esc(c.email)} • ${esc(c.phone)}<br>DOB: ${esc(k.dob)} • ${esc(k.address)}, ${esc(k.state)}<br>NIN: ${esc(k.nin)}</small><div class="row" style="margin-top:10px"><button class="btn" onclick="setKycStatus('${d.id}','Approved')">Approve</button><button class="btn2" onclick="setKycStatus('${d.id}','Rejected')">Reject</button></div></div>`}).join(""):'<p class="muted">No KYC submitted yet.</p>';
   const chats=await getDocs(collection(db,"chats"));
   $("adminChatList").innerHTML=chats.docs.length?chats.docs.map(d=>{const c=d.data();return `<button class="listitem" onclick="selectAdminChat('${d.id}','${esc(c.customerName||c.email||"Customer")}')"><b>${esc(c.customerName||"Customer")}</b><br><small class="muted">${esc(c.email||"")} • ${esc(c.phone||"")}<br>${esc(c.lastMessage||"")}</small></button>`}).join(""):'<p class="muted">No chats yet.</p>';
  }catch(err){status("adminToolsMsg","error",err.message)}}
 window.setKycStatus=async(uid,st)=>{try{await updateDoc(doc(db,"customers",uid),{"kyc.status":st});status("adminToolsMsg","success","KYC "+st+".");loadAdminTools()}catch(err){status("adminToolsMsg","error",err.message)}};
-window.selectAdminChat=(uid,name)=>{selectedChatUid=uid;selectedChatName=name;$("adminChatPanel").classList.remove("hidden");$("adminChatTitle").textContent="Chat: "+name;
+window.selectAdminChat=(uid,name)=>{selectedChatUid=uid;$("adminChatPanel").classList.remove("hidden");$("adminChatTitle").textContent="Chat: "+name;
  if(adminChatUnsub)adminChatUnsub();
  const q=query(collection(db,"chats",uid,"messages"),orderBy("createdAt","asc"));
  adminChatUnsub=onSnapshot(q,snap=>renderMessages("adminChatBox",snap.docs,"admin"),err=>status("adminToolsMsg","error",err.message));};
@@ -235,9 +252,9 @@ $("adminChatForm").addEventListener("submit",async e=>{e.preventDefault();if(!is
  try{await addDoc(collection(db,"chats",selectedChatUid,"messages"),{text,sender:"admin",createdAt:new Date().toISOString()});
   await setDoc(doc(db,"chats",selectedChatUid),{lastMessage:text,updatedAt:new Date().toISOString()},{merge:true});
   $("adminChatInput").value="";}catch(err){status("adminToolsMsg","error",err.message)}});
-onAuthStateChanged(auth,async user=>{currentUser=user;$("authPanel").classList.toggle("hidden",!!user);$("customerDashboard").classList.toggle("hidden",!user);$("bottomNav").classList.toggle("hidden",!user);$("waBtn").classList.toggle("hidden",!user);$("chatBtn").classList.toggle("hidden",!user);$("adminCard").classList.toggle("hidden",!user);
- if(user){showView("dashboard");try{await loadProfile(user);await loadCustomerOrders();await loadAdminTools()}catch(err){status("customerOrderStatus","error",err.message)}}else{if(chatUnsub)chatUnsub();if(adminChatUnsub)adminChatUnsub();customerOrders=[];renderCustomerOrders();$("welcomeText").textContent="Welcome back";$("authEmail").value="";$("authPassword").value="";$("adminPasscode").value="";$("authStatus").className="status";showView("account")}});
-window.loadAdminOrders=async()=>{const entered=$("adminPasscode").value;if(entered)adminPasscodeMemory=entered;if(!adminPasscodeMemory)return status("adminLoginStatus","error","Enter admin passcode.");
+onAuthStateChanged(auth,async user=>{currentUser=user;$("authPanel").classList.toggle("hidden",!!user);$("customerDashboard").classList.toggle("hidden",!user);$("bottomNav").classList.toggle("hidden",!user);$("waBtn").classList.toggle("hidden",!user);$("chatBtn").classList.toggle("hidden",!user||isAdmin());$("adminCard").classList.toggle("hidden",!isAdmin());
+ if(user){showView(isAdmin()?"account":"dashboard");try{await loadProfile(user);await loadCustomerOrders();await loadAdminTools()}catch(err){status("customerOrderStatus","error",err.message)}}else{if(chatUnsub)chatUnsub();if(adminChatUnsub)adminChatUnsub();customerOrders=[];renderCustomerOrders();$("welcomeText").textContent="Welcome back";$("authEmail").value="";$("authPassword").value="";$("adminPasscode").value="";adminPasscodeMemory="";$("authStatus").className="status";showView("account")}});
+window.loadAdminOrders=async()=>{if(!isAdmin())return;const entered=$("adminPasscode").value;if(entered)adminPasscodeMemory=entered;if(!adminPasscodeMemory)return status("adminLoginStatus","error","Enter admin passcode.");
  try{const data=await post({action:"adminGetOrders",passcode:adminPasscodeMemory});allAdminOrders=data.orders||[];$("adminContent").classList.remove("hidden");
   $("adminSummary").textContent="Total Orders: "+allAdminOrders.length+" • Pending Payments: "+allAdminOrders.filter(o=>o.paymentStatus==="Pending").length+" • Completed: "+allAdminOrders.filter(o=>o.orderStatus==="Completed").length;
   renderAdminTable();loadAdminTools()}catch(err){adminPasscodeMemory="";status("adminLoginStatus","error",err.message)}};
