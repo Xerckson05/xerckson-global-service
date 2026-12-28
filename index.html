@@ -183,7 +183,7 @@ const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRando
 localStorage.setItem("bio_"+user.uid,b64(c.rawId));$("bioStatus").textContent="ON";st("settingsMsg","success","Fingerprint / Face ID enabled")}catch(e){st("settingsMsg","error","Could not enable: "+e.name+" - "+e.message)}};
 window.unlockBiometric=async()=>{try{await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:"public-key",id:unb64(localStorage.getItem("bio_"+user.uid))}],userVerification:"preferred",timeout:120000}});hideLock()}catch(e){st("lockMsg","error","Fingerprint failed. Use password")}};
 $("servicesGrid").innerHTML=SERVICES.map(s=>`<button class="service" onclick="selectService('${s[0]}')"><span>${s[2]}</span>${s[1]}</button>`).join("");
-window.selectService=n=>{service=n;reqId="REQ-"+Date.now();$("formTitle").textContent=n;$("customerPhone").value="";$("receiptBox").classList.add("hidden");renderProvider();renderFields();showView("order")};
+window.selectService=n=>{service=n;reqId="REQ-"+Date.now();$("formTitle").textContent=n;$("customerPhone").value="";$("receiptBox").classList.add("hidden");showView("order");try{renderProvider()}catch(e){}try{renderFields()}catch(e){$("dynamicFields").innerHTML="<p class=muted>"+e.message+"</p>"}};
 function renderProvider(){
 if(["Data Subscription","Airtime Top-up","Recharge PIN","Airtime Swap"].includes(service)){
 $("providerArea").innerHTML=`<div class="networks">${[["MTN","mtn"],["Glo","glo"],["Airtel","airtel"],["9mobile","m9"]].map(n=>`<button type="button" class="net ${n[1]} ${provider===n[0]?"active":""}" onclick="setProvider('${n[0]}')">${n[0]}</button>`).join("")}</div>`;
