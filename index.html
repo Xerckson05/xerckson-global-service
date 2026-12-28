@@ -47,8 +47,7 @@
 <label>Select Network / Provider *</label><div id="providerArea"></div>
 <label>Phone Number *</label><input id="customerPhone" type="tel" placeholder="Enter phone number" autocomplete="off" required>
 <div id="dynamicFields"></div><label>Amount (₦) *</label><input id="amount" type="number" min="1" required>
-<div class="card" style="margin-top:14px">💳 Pay to:<br><b>OPay — 9126175143</b><br>Zakari Abubakar
-<button type="button" class="btn2" style="margin-top:8px" onclick="copyAccount()">Copy Account Number</button></div>
+<div class="card" style="margin-top:14px">👛 Wallet Balance <b class="walletBal" style="float:right">₦0.00</b><br><small class="muted">Payment will be deducted from your wallet.</small></div>
 <button class="btn" id="submitBtn">Buy Now</button></form><div id="statusBox" class="status"></div>
 <div id="receiptBox" class="hidden"><div class="receipt" id="receiptText"></div>
 <div class="row" style="margin-top:10px"><button class="btn2" onclick="copyReceipt()">Copy Receipt</button><a id="whatsappLink" class="btn" target="_blank">Send to WhatsApp</a></div></div></div></section>
@@ -204,12 +203,17 @@ const name=validName(profile?.name)?profile.name:"Customer",phone=$("customerPho
 const prov=($("providerSelect")?.value||provider).trim(),pl=service==="Data Subscription"?plan:($("planInput")?.value||"-");
 const acc=$("acc")?.value||phone,amt=Number($("amount").value);
 if(!/^0[789][01]\d{8}$/.test(phone))return st("statusBox","error","Enter a valid Nigerian phone number");
-$("submitBtn").disabled=true;st("statusBox","info","Saving your order...");
-try{const d=await post({action:"createOrder",requestId:reqId,idToken:await user.getIdToken(true),customerName:name,customerPhone:phone,service,provider:prov,plan:pl,accountDetails:acc,amount:amt});
-receipt=["🧾 XERCKSON GLOBAL SERVICE","Order ID: "+d.orderId,"Date: "+new Date().toLocaleString("en-NG"),"Name: "+name,"Phone: "+phone,"Service: "+service,"Provider: "+prov,"Plan: "+pl,"Amount: "+money(amt),"Payment Status: Pending","Pay to: OPay 9126175143","Account Name: Zakari Abubakar"].join("\n");
+$("submitBtn").disabled=true;st("statusBox","info","Checking wallet balance...");
+try{const idToken=await user.getIdToken(true);const w=await walletPost({action:"getWallet",idToken});setBalance(w.balance);
+if(Number(w.balance)<amt)throw new Error("Insufficient wallet balance. Your balance is ₦"+Number(w.balance).toLocaleString("en-NG")+". Please fund your wallet first.");
+st("statusBox","info","Saving your order...");
+const d=await post({action:"createOrder",requestId:reqId,idToken,customerName:name,customerPhone:phone,service,provider:prov,plan:pl,accountDetails:acc,amount:amt});
+st("statusBox","info","Deducting from wallet...");
+const debit=await walletPost({action:"debitWallet",idToken:await user.getIdToken(true),orderId:d.orderId,amount:amt});setBalance(debit.balance);
+receipt=["🧾 XERCKSON GLOBAL SERVICE","Order ID: "+d.orderId,"Date: "+new Date().toLocaleString("en-NG"),"Name: "+name,"Phone: "+phone,"Service: "+service,"Provider: "+prov,"Plan: "+pl,"Amount: "+money(amt),"Payment Status: Paid from Wallet","Wallet Balance: ₦"+Number(debit.balance).toLocaleString("en-NG",{minimumFractionDigits:2})].join("\n");
 $("receiptText").textContent=receipt;$("receiptBox").classList.remove("hidden");
 $("whatsappLink").href="https://wa.me/"+WA+"?text="+encodeURIComponent(receipt);
-st("statusBox","success","Order saved! Order ID: "+d.orderId);reqId="REQ-"+Date.now();loadOrders();
+st("statusBox","success","Order successful! Paid from wallet. Order ID: "+d.orderId);reqId="REQ-"+Date.now();loadOrders();
 }catch(err){st("statusBox","error","Order NOT saved: "+err.message)}$("submitBtn").disabled=false};
 $("authForm").onsubmit=async e=>{e.preventDefault();const email=$("authEmail").value.trim(),pass=$("authPassword").value;
 try{if(window.authMode==="reset"){await sendPasswordResetEmail(auth,email);return st("authStatus","success","Password reset link sent")}
