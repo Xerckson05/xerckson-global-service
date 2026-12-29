@@ -2,230 +2,246 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Xerckson TEST v4.4</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xerckson Global Service - TEST v4.5</title>
 
 <style>
 *{box-sizing:border-box}
 body{
   font-family:Arial,sans-serif;
-  background:#071633;
+  background:#0a1f44;
   color:#fff;
   margin:0;
   padding:16px;
 }
-.container{max-width:520px;margin:auto}
-h1{
-  color:#f2c94c;
-  font-size:22px;
-  text-align:center;
-}
-.subtitle{text-align:center;color:#b9c7e8;font-size:13px}
 .card{
-  background:#0d2150;
-  border:1px solid #c9a227;
+  background:#10295c;
+  border:1px solid #d4af37;
   border-radius:14px;
   padding:16px;
-  margin:14px 0;
+  margin:0 auto 16px;
+  max-width:640px;
 }
-input,button{
-  width:100%;
-  padding:13px;
-  margin:7px 0;
-  border-radius:9px;
-  font-size:15px;
-}
+h1,h2{color:#d4af37}
+h1{text-align:center;font-size:22px}
+h2{font-size:18px}
 input{
-  background:#071633;
-  color:white;
-  border:1px solid #52658e;
+  width:100%;
+  padding:12px;
+  margin:7px 0;
+  border-radius:8px;
+  border:1px solid #ccc;
+  font-size:16px;
 }
 button{
-  background:#c9a227;
-  color:#071633;
+  background:#d4af37;
+  color:#0a1f44;
   border:0;
+  padding:12px 15px;
+  border-radius:8px;
   font-weight:bold;
+  margin:6px 4px 6px 0;
   cursor:pointer;
 }
 button:disabled{opacity:.5;cursor:not-allowed}
-.secondary{background:#263d6b;color:white}
-.danger{background:#9e3434;color:white}
-pre{
-  white-space:pre-wrap;
-  word-break:break-word;
-  background:#071633;
-  padding:13px;
-  border-radius:9px;
-  font-size:13px;
+.muted{color:#c9d4ee}
+.hidden{display:none!important}
+.balance{
+  font-size:28px;
+  font-weight:bold;
+  color:#d4af37;
+}
+.result{
+  background:#091a39;
+  border:1px solid #38517f;
+  border-radius:8px;
+  padding:12px;
+  margin-top:10px;
   overflow-wrap:anywhere;
 }
-.status{
+.status-title{font-weight:bold;color:#d4af37}
+.small{font-size:13px;color:#c9d4ee}
+#status,#healthResult,#walletResult,#orderResult,#buyResult{
+  white-space:pre-wrap;
+}
+.warning{
+  border:1px solid #d4af37;
   padding:10px;
   border-radius:8px;
-  background:#071633;
-  color:#f2c94c;
-  font-size:13px;
-  margin-top:10px;
+  color:#ffe7a0;
 }
-.hidden{display:none}
-small{color:#b9c7e8}
 </style>
 </head>
 
 <body>
-<div class="container">
-
-<h1>XERCKSON GLOBAL SERVICE</h1>
-<p class="subtitle">TEST BACKEND v4.4 — STRICT READ-ONLY</p>
 
 <div class="card">
-  <h3>Backend Connection</h3>
-  <input
-    id="backendUrl"
-    type="url"
-    value="https://script.google.com/macros/s/AKfycbwyyyEMZusZwXfJStLd7pxewrtYvydIecODjWrduHL7bYo3O0WBnDNgCfgsC_bHBXzI/exec"
-    placeholder="TEST Backend URL">
+  <h1>XERCKSON GLOBAL SERVICE<br>TEST ONLY v4.5</h1>
 
-  <button id="healthBtn">1. Health Check</button>
+  <p class="muted" style="text-align:center">
+    Strict read-only testing. No real purchases, funding,
+    wallet debit or refunds.
+  </p>
+
+  <div class="warning">
+    TEST MODE ONLY. Do not use this page for customer transactions.
+  </div>
+
+  <div id="loginBox">
+    <h2>Login</h2>
+    <input id="email" type="email" placeholder="Email"
+      autocomplete="email">
+    <input id="password" type="password" placeholder="Password"
+      autocomplete="current-password">
+    <button id="loginBtn">Login</button>
+  </div>
+
+  <div id="userBox" class="hidden">
+    <p id="userEmail" class="muted"></p>
+    <p class="muted">TEST Wallet Balance</p>
+    <div class="balance" id="balance">₦0.00</div>
+    <button id="refreshBtn">Refresh Wallet</button>
+    <button id="logoutBtn">Logout</button>
+  </div>
+
+  <p id="status"></p>
+  <div id="walletResult" class="result hidden"></div>
 </div>
 
-<div class="card" id="authCard">
-  <h3>Customer Login</h3>
 
-  <input id="email" type="email" placeholder="Email address"
-    autocomplete="username">
-
-  <input id="password" type="password" placeholder="Password"
-    autocomplete="current-password">
-
-  <button id="loginBtn">2. Login</button>
+<div class="card">
+  <h2>Backend Health Check</h2>
+  <p class="muted">
+    Checks the TEST backend mode and its read-only protections.
+  </p>
+  <button id="healthBtn">Check Backend Health</button>
+  <div id="healthResult" class="result hidden"></div>
 </div>
 
-<div class="card hidden" id="appCard">
-  <h3>TEST Dashboard</h3>
 
-  <button id="walletBtn">3. Get Wallet Balance</button>
+<div class="card">
+  <h2>Order Status</h2>
+  <p class="muted">
+    Enter an existing TEST DataOrders Request ID.
+  </p>
 
   <input id="requestId" type="text"
-    placeholder="Existing TEST RequestID">
+    placeholder="Enter Request ID"
+    autocomplete="off">
 
-  <button id="statusBtn">4. Check Local Order</button>
-
-  <button id="blockedBtn" class="secondary">
-    5. Test Blocked buyData
-  </button>
-
-  <button id="logoutBtn" class="danger">Logout</button>
+  <button id="orderBtn">Check Order Status</button>
+  <div id="orderResult" class="result hidden"></div>
 </div>
+
 
 <div class="card">
-  <h3>Result</h3>
-  <div id="statusMessage" class="status">Ready.</div>
-  <pre id="out">Waiting for test...</pre>
+  <h2>Blocked Buy Data Test</h2>
+  <p class="muted">
+    This test only checks that the backend blocks purchases.
+    It must not send a purchase to any provider.
+  </p>
+
+  <button id="buyTestBtn">Run Blocked Buy Test</button>
+  <div id="buyResult" class="result hidden"></div>
 </div>
 
-<div class="card">
-  <small>
-    TEST ONLY. No real purchase, funding, debit, refund,
-    Paystack or ClubKonnect connection.
-  </small>
-</div>
-
-</div>
 
 <script type="module">
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
 import {
   getAuth,
+  onAuthStateChanged,
   signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
-/* FIREBASE CONFIG */
-const firebaseConfig = {
+
+/* =====================================================
+   TEST BACKEND CONFIGURATION
+   This is the deployed v4.4 TEST endpoint.
+   Do not replace it with a LIVE endpoint.
+===================================================== */
+
+const TEST_URL =
+"https://script.google.com/macros/s/AKfycbwyyyEMZusZwXfJStLd7pxewrtYvydIecODjWrduHL7bYo3O0WBnDNgCfgsC_bHBXzI/exec";
+
+
+/* =====================================================
+   FIREBASE CONFIGURATION
+===================================================== */
+
+const app = initializeApp({
   apiKey: "AIzaSyDakYFb2TXWb-Qp4wTwEy0vq69eHYOANZ0",
   authDomain: "xerckson-global-service.firebaseapp.com",
-  projectId: "xerckson-global-service"
-};
+  projectId: "xerckson-global-service",
+  storageBucket: "xerckson-global-service.firebasestorage.app",
+  messagingSenderId: "372139979585",
+  appId: "1:372139979585:web:69762377fbf519eb81e7c0"
+});
 
-const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+
+
+/* =====================================================
+   COMMON HELPERS
+===================================================== */
 
 const $ = id => document.getElementById(id);
 
-function show(data) {
-  $("out").textContent =
-    typeof data === "string"
-      ? data
-      : JSON.stringify(data, null, 2);
+const money = value =>
+  "₦" + Number(value || 0).toLocaleString("en-NG", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+
+let currentUser = null;
+let busy = false;
+
+function setStatus(message) {
+  $("status").textContent = message || "";
 }
 
-function message(text) {
-  $("statusMessage").textContent = text;
+function showResult(id, message) {
+  const element = $(id);
+  element.textContent = message;
+  element.classList.remove("hidden");
 }
 
-function backendUrl() {
-  const value = $("backendUrl").value.trim();
-
-  let parsed;
-
-  try {
-    parsed = new URL(value);
-  } catch {
-    throw new Error("Invalid backend URL");
-  }
-
-  if (
-    parsed.protocol !== "https:" ||
-    parsed.hostname !== "script.google.com" ||
-    !parsed.pathname.endsWith("/exec")
-  ) {
-    throw new Error("Use the correct Google Apps Script TEST /exec URL");
-  }
-
-  return value;
+function hideResult(id) {
+  $(id).classList.add("hidden");
 }
 
-async function withButton(buttonId, task) {
-  const button = $(buttonId);
+function setBusy(value) {
+  busy = value;
 
-  if (button.disabled) return;
-
-  button.disabled = true;
-
-  try {
-    await task();
-  } catch (error) {
-    message("Request failed");
-    show(error.message || "Unknown error");
-  } finally {
-    button.disabled = false;
-  }
+  [
+    "loginBtn",
+    "refreshBtn",
+    "healthBtn",
+    "orderBtn",
+    "buyTestBtn"
+  ].forEach(id => {
+    $(id).disabled = value;
+  });
 }
 
-/* BACKEND POST */
-async function post(action, extra = {}) {
-  const user = auth.currentUser;
 
-  if (!user) {
-    throw new Error("Please login first");
-  }
+/* =====================================================
+   BACKEND REQUEST
+===================================================== */
 
-  const idToken = await user.getIdToken();
+async function postBackend(payload) {
 
-  const response = await fetch(backendUrl(), {
+  const response = await fetch(TEST_URL, {
     method: "POST",
     headers: {
       "Content-Type": "text/plain;charset=utf-8"
     },
-    body: JSON.stringify({
-      action,
-      idToken,
-      ...extra
-    })
+    body: JSON.stringify(payload)
   });
 
   if (!response.ok) {
@@ -235,46 +251,306 @@ async function post(action, extra = {}) {
   return await response.json();
 }
 
-/* HEALTH CHECK */
-$("healthBtn").onclick = () =>
-  withButton("healthBtn", async () => {
-    message("Checking backend...");
 
-    const response = await fetch(
-      backendUrl() + "?action=health",
-      { method: "GET" }
+async function getIdToken() {
+  if (!currentUser) {
+    throw new Error("Please login first.");
+  }
+
+  return await currentUser.getIdToken(true);
+}
+
+
+/* =====================================================
+   WALLET
+===================================================== */
+
+async function loadBalance() {
+
+  if (!currentUser || busy) return;
+
+  setBusy(true);
+  $("balance").textContent = "...";
+  hideResult("walletResult");
+
+  try {
+
+    const idToken = await getIdToken();
+
+    const data = await postBackend({
+      action: "getWallet",
+      idToken
+    });
+
+    if (!data.success) {
+      throw new Error(data.error || "Wallet request failed.");
+    }
+
+    $("balance").textContent = money(data.balance);
+
+    showResult(
+      "walletResult",
+      "Wallet source: " + (data.source || "Not specified") +
+      "\nBalance: " + money(data.balance) +
+      "\nMode: " + (data.mode || "Not specified") +
+      "\nVersion: " + (data.version || "Not specified") +
+      "\nRead only: " + String(data.readOnly)
     );
 
+    setStatus("Wallet loaded successfully.");
+
+  } catch (error) {
+
+    $("balance").textContent = "-";
+    setStatus("Wallet error: " + error.message);
+
+  } finally {
+    setBusy(false);
+  }
+}
+
+
+/* =====================================================
+   HEALTH CHECK
+===================================================== */
+
+async function checkHealth() {
+
+  if (busy) return;
+
+  setBusy(true);
+  hideResult("healthResult");
+
+  try {
+
+    const response = await fetch(TEST_URL, {
+      method: "GET"
+    });
+
     if (!response.ok) {
-      throw new Error("Health HTTP error: " + response.status);
+      throw new Error("HTTP error: " + response.status);
     }
 
     const data = await response.json();
 
-    show(data);
+    showResult(
+      "healthResult",
+      JSON.stringify(data, null, 2)
+    );
 
     if (
-      data.success === true &&
-      data.version === "4.4" &&
-      data.mode === "TEST_STRICT_READ_ONLY" &&
+      data.success !== true ||
+      data.mode !== "TEST_STRICT_READ_ONLY" ||
+      data.version !== "4.4" ||
+      data.readOnly !== true
+    ) {
+      setStatus(
+        "WARNING: Health response does not match expected v4.4 TEST backend."
+      );
+    } else {
+      setStatus("Health check passed: TEST v4.4 read-only backend.");
+    }
+
+  } catch (error) {
+
+    showResult(
+      "healthResult",
+      "Health check error: " + error.message
+    );
+
+  } finally {
+    setBusy(false);
+  }
+}
+
+
+/* =====================================================
+   ORDER STATUS
+===================================================== */
+
+async function checkOrderStatus() {
+
+  if (!currentUser) {
+    setStatus("Please login first.");
+    return;
+  }
+
+  if (busy) return;
+
+  const requestId = $("requestId").value.trim();
+
+  if (!/^[A-Za-z0-9_-]{8,64}$/.test(requestId)) {
+    setStatus("Enter a valid Request ID (8–64 characters).");
+    return;
+  }
+
+  setBusy(true);
+  hideResult("orderResult");
+
+  try {
+
+    const idToken = await getIdToken();
+
+    const data = await postBackend({
+      action: "orderStatus",
+      idToken,
+      requestId
+    });
+
+    if (!data.success) {
+      showResult(
+        "orderResult",
+        "Order request failed:\n" +
+        (data.error || "Unknown error") +
+        "\nMode: " + (data.mode || "Not specified") +
+        "\nVersion: " + (data.version || "Not specified")
+      );
+      return;
+    }
+
+    /*
+      IMPORTANT:
+      Use data.status for the displayed status.
+      Never treat localStatus as provider verification.
+    */
+
+    const displayedStatus = data.status || "UNKNOWN";
+    const localStatus = data.localStatus || "NOT_AVAILABLE";
+
+    let explanation = "";
+
+    if (displayedStatus === "FAILED_REFUNDED") {
+
+      explanation =
+        "Local record: FAILED_REFUNDED (not provider-verified).\n" +
+        "This is only the local TEST sheet status. It is NOT proof " +
+        "that a provider confirmed a refund.";
+
+    } else if (displayedStatus === "PENDING_RECONCILIATION") {
+
+      explanation =
+        "Pending reconciliation. No final provider confirmation " +
+        "has been obtained.";
+
+    } else {
+
+      explanation =
+        "Status is not recognized as a verified final status.";
+
+    }
+
+    const result = [
+      "Displayed status: " + displayedStatus,
+      "Local sheet status: " + localStatus,
+      "",
+      explanation,
+      "",
+      "Verified final status: " + String(data.isVerifiedFinalStatus),
+      "Provider queried: " + String(data.providerQueried),
+      "Provider confirmed: " + String(data.providerConfirmed),
+      "Provider match: " + String(data.providerMatch),
+      "Provider status: " + (data.providerStatus || "NOT_SPECIFIED"),
+      "Source: " + (data.source || "NOT_SPECIFIED"),
+      "Balance: " + money(data.balance),
+      "Request ID: " + (data.requestId || requestId),
+      "Mode: " + (data.mode || "NOT_SPECIFIED"),
+      "Version: " + (data.version || "NOT_SPECIFIED"),
+      "",
+      data.message || ""
+    ].join("\n");
+
+    showResult("orderResult", result);
+
+    setStatus("Order status response received.");
+
+  } catch (error) {
+
+    showResult(
+      "orderResult",
+      "Order status error: " + error.message
+    );
+
+  } finally {
+    setBusy(false);
+  }
+}
+
+
+/* =====================================================
+   BLOCKED BUY TEST
+   This calls the backend's blocked action only.
+   It must return before authentication/provider calls.
+===================================================== */
+
+async function runBlockedBuyTest() {
+
+  if (busy) return;
+
+  setBusy(true);
+  hideResult("buyResult");
+
+  try {
+
+    const data = await postBackend({
+      action: "buyData"
+    });
+
+    showResult(
+      "buyResult",
+      JSON.stringify(data, null, 2)
+    );
+
+    if (
+      data.success === false &&
+      data.status === "BLOCKED" &&
+      data.action === "buyData" &&
+      data.definitiveNoSend === true &&
       data.readOnly === true
     ) {
-      message("HEALTH PASSED — TEST v4.4");
-    } else {
-      message("Unexpected backend response. Check the result.");
-    }
-  });
 
-/* LOGIN */
-$("loginBtn").onclick = () =>
-  withButton("loginBtn", async () => {
-    message("Signing in...");
+      setStatus(
+        "PASS: Buy Data was blocked. No provider purchase should have been sent."
+      );
+
+    } else {
+
+      setStatus(
+        "WARNING: Unexpected Buy Data block response. Stop testing and inspect the backend."
+      );
+
+    }
+
+  } catch (error) {
+
+    showResult(
+      "buyResult",
+      "Blocked Buy test error: " + error.message
+    );
+
+  } finally {
+    setBusy(false);
+  }
+}
+
+
+/* =====================================================
+   LOGIN AND LOGOUT
+===================================================== */
+
+$("loginBtn").addEventListener("click", async () => {
+
+  if (busy) return;
+
+  setBusy(true);
+  setStatus("Logging in...");
+
+  try {
 
     const email = $("email").value.trim();
     const password = $("password").value;
 
     if (!email || !password) {
-      throw new Error("Enter email and password");
+      throw new Error("Enter email and password.");
     }
 
     await signInWithEmailAndPassword(
@@ -283,109 +559,69 @@ $("loginBtn").onclick = () =>
       password
     );
 
-    message("Login successful");
-    show("Login successful. You can now test your wallet.");
-  });
+    setStatus("Login successful.");
 
-/* AUTH STATE */
-onAuthStateChanged(auth, user => {
-  $("authCard").classList.toggle("hidden", !!user);
-  $("appCard").classList.toggle("hidden", !user);
+  } catch (error) {
 
-  if (user) {
-    message("Authenticated. TEST access will still be checked by backend.");
-  } else {
-    message("Please login.");
+    setStatus("Login error: " + error.message);
+
+  } finally {
+    setBusy(false);
   }
 });
 
-/* WALLET */
-$("walletBtn").onclick = () =>
-  withButton("walletBtn", async () => {
-    message("Reading TEST wallet...");
 
-    const data = await post("getWallet");
+$("logoutBtn").addEventListener("click", async () => {
 
-    show(data);
-
-    if (data.success === true && typeof data.balance === "number") {
-      message("WALLET TEST PASSED");
-    } else {
-      message("Wallet response needs inspection.");
-    }
-  });
-
-/* LOCAL ORDER STATUS */
-$("statusBtn").onclick = () =>
-  withButton("statusBtn", async () => {
-    const requestId = $("requestId").value.trim();
-
-    if (!requestId) {
-      throw new Error("Enter an existing TEST RequestID");
-    }
-
-    message("Checking local TEST order...");
-
-    const data = await post("orderStatus", { requestId });
-
-    show(data);
-
-    if (
-      data.success === true &&
-      data.status === "PENDING_RECONCILIATION" &&
-      data.isVerifiedFinalStatus === false &&
-      data.providerQueried === false
-    ) {
-      message("LOCAL ORDER TEST PASSED");
-    } else {
-      message("Order response needs inspection.");
-    }
-  });
-
-/* BLOCKED PURCHASE TEST */
-$("blockedBtn").onclick = () =>
-  withButton("blockedBtn", async () => {
-    message("Checking that buyData is blocked...");
-
-    const response = await fetch(backendUrl(), {
-      method: "POST",
-      headers: {
-        "Content-Type": "text/plain;charset=utf-8"
-      },
-      body: JSON.stringify({
-        action: "buyData"
-      })
-    });
-
-    if (!response.ok) {
-      throw new Error("Backend HTTP error: " + response.status);
-    }
-
-    const data = await response.json();
-
-    show(data);
-
-    if (
-      data.success === false &&
-      data.status === "BLOCKED" &&
-      data.definitiveNoSend === true
-    ) {
-      message("BLOCK TEST PASSED — PURCHASE DISABLED");
-    } else {
-      message("Unexpected blocked-action response.");
-    }
-  });
-
-/* LOGOUT */
-$("logoutBtn").onclick = async () => {
   try {
     await signOut(auth);
-    show("Logged out successfully.");
-    message("Logged out.");
+    setStatus("Logged out.");
   } catch (error) {
-    show(error.message);
+    setStatus("Logout error: " + error.message);
   }
-};
+
+});
+
+
+/* =====================================================
+   BUTTON EVENTS
+===================================================== */
+
+$("refreshBtn").addEventListener("click", loadBalance);
+$("healthBtn").addEventListener("click", checkHealth);
+$("orderBtn").addEventListener("click", checkOrderStatus);
+$("buyTestBtn").addEventListener("click", runBlockedBuyTest);
+
+
+/* =====================================================
+   AUTH STATE
+===================================================== */
+
+onAuthStateChanged(auth, user => {
+
+  currentUser = user;
+
+  $("loginBox").classList.toggle("hidden", !!user);
+  $("userBox").classList.toggle("hidden", !user);
+
+  if (user) {
+
+    $("userEmail").textContent =
+      "Logged in as: " + (user.email || "Authenticated user");
+
+    loadBalance();
+
+  } else {
+
+    $("userEmail").textContent = "";
+    $("balance").textContent = "₦0.00";
+    hideResult("walletResult");
+    setStatus("Please login to access TEST wallet and order status.");
+
+  }
+
+});
+
 </script>
 
 </body>
