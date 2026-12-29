@@ -36,7 +36,7 @@ button:disabled{opacity:.45}.hidden{display:none}pre{white-space:pre-wrap;word-b
 <button class="testBtn" data-action="getWallet">1. TEST Wallet</button>
 <button class="testBtn" data-action="sandboxWallet">2. Sandbox Wallet</button>
 <button class="testBtn" data-action="sandboxNetworks">3. Sandbox Networks</button>
-<button class="testBtn" data-action="plans">4. Airtel Plans</button>
+<button class="testBtn" data-action="plans">4. MTN Plans</button>
 <button id="logoutBtn">Logout</button></div>
 <p id="status"></p><pre id="out">Sakamakon gwaji zai bayyana a nan.</pre></div>
 <script type="module">
@@ -51,7 +51,7 @@ document.querySelectorAll(".testBtn").forEach(b=>b.onclick=async()=>{
  if(!user)return;document.querySelectorAll(".testBtn").forEach(x=>x.disabled=true);
  $("status").textContent="Ana gwada "+b.dataset.action+"...";$("out").textContent="...";
  try{const idToken=await user.getIdToken(true);
-  const payload={action:b.dataset.action,idToken};if(b.dataset.action==="plans")payload.network="04";
+  const payload={action:b.dataset.action,idToken};if(b.dataset.action==="plans")payload.network="01";
   const r=await fetch(TEST_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
   const d=await r.json();
   if(b.dataset.action==="plans"&&Array.isArray(d.plans))d.plansCount=d.plans.length,d.plans=d.plans.slice(0,5);
