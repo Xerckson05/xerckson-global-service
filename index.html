@@ -54,6 +54,12 @@ button.net{background:#fff}button.net.active{background:#d4af37}
 </div>
 <p id="status"></p></div>
 
+<div class="card"><h2>Buy Data (TEST wallet)</h2>
+<input id="buyPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="Phone number, e.g. 09126175143">
+<p id="selectedPlan" class="muted">Zaɓi plan a ƙasa tukuna.</p>
+<button id="buyBtn" disabled>Buy Selected Plan</button>
+<p id="buyStatus"></p></div>
+
 <div class="card"><h2>Data Plans (farashin backend)</h2>
 <div id="nets"></div>
 <div id="plans"><p class="muted">Loading plans...</p></div></div>
@@ -69,7 +75,7 @@ const $=id=>document.getElementById(id);
 const money=v=>"₦"+Number(v||0).toLocaleString("en-NG",{minimumFractionDigits:2});
 const PAYSTACK_PUBLIC_KEY="pk_test_85412102ef52f694ab68c90d3bd692f5673c7c11";
 const NETWORKS=[["01","MTN"],["02","Glo"],["03","T2"],["04","Airtel"]];
-let currentNet="04",user=null;
+let currentNet="04",user=null,selectedPlan=null;
 
 function setStatus(m){$("status").textContent=m||""}
 
@@ -95,10 +101,42 @@ async function loadPlans(){
     if(!d.success)throw new Error(d.error||"plans failed");
     const list=d.plans||[];
     $("plans").innerHTML=list.length?list.map(p=>
-      `<div class="plan"><span>${p.name}</span><b>${money(p.amount)}</b></div>`).join("")
+      `<div class="plan" data-code="${p.code}" data-name="${p.name}" data-amount="${p.amount}" style="cursor:pointer"><span>${p.name}</span><b>${money(p.amount)}</b></div>`).join("")
       :'<p class="muted">Babu plans.</p>';
   }catch(e){$("plans").innerHTML='<p>Plans error: '+e.message+'</p>'}
 }
+
+
+document.addEventListener("click",e=>{
+  const row=e.target.closest(".plan[data-code]"); if(!row)return;
+  selectedPlan={networkId:currentNet,code:row.dataset.code,name:row.dataset.name,amount:Number(row.dataset.amount)};
+  document.querySelectorAll(".plan").forEach(x=>x.style.background="");
+  row.style.background="#1d3a75";
+  $("selectedPlan").textContent="Selected: "+selectedPlan.name+" - "+money(selectedPlan.amount);
+  $("buyBtn").disabled=false;
+});
+$("buyBtn").onclick=async()=>{
+  if(!user)return $("buyStatus").textContent="Login first";
+  if(!selectedPlan)return $("buyStatus").textContent="Zaɓi plan tukuna";
+  const phone=$("buyPhone").value.trim().replace(/\s/g,"");
+  if(!/^0[789][01]\d{8}$/.test(phone))return $("buyStatus").textContent="Enter a valid Nigerian phone number";
+  if(!confirm("Buy "+selectedPlan.name+" for "+phone+" at "+money(selectedPlan.amount)+" from TEST wallet?"))return;
+  let requestId=localStorage.getItem("pendingBuyRequestId");
+  if(!requestId){requestId="REQ-"+Date.now()+"-"+Math.random().toString(36).slice(2,8).toUpperCase();localStorage.setItem("pendingBuyRequestId",requestId)}
+  $("buyBtn").disabled=true;
+  $("buyStatus").textContent="Sending... Request ID: "+requestId;
+  try{
+    const idToken=await user.getIdToken(true);
+    const r=await fetch(TEST_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify({action:"buyData",idToken,networkId:selectedPlan.networkId,planCode:selectedPlan.code,phone,requestId})});
+    const d=await r.json();
+    if(!d.success)throw new Error(d.error||"buyData failed");
+    if(d.balance!==undefined)$("balance").textContent=money(d.balance);
+    if(d.status==="SUCCESS"){localStorage.removeItem("pendingBuyRequestId");$("buyStatus").textContent="SUCCESS. Data delivered. Balance: "+money(d.balance)+" Request ID: "+requestId}
+    else{$("buyStatus").textContent="PENDING. Kada ka sake dannawa. Balance: "+money(d.balance)+" Request ID: "+requestId}
+  }catch(e){$("buyStatus").textContent="Error: "+e.message+" Request ID: "+requestId}
+  finally{$("buyBtn").disabled=false}
+};
 
 $("nets").innerHTML=NETWORKS.map(([id,name])=>
   `<button class="net ${id===currentNet?'active':''}" data-net="${id}">${name}</button>`).join("");
