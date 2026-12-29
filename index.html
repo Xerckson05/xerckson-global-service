@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-<html lang="en"><head><style>
+<!DOCTYPE html><html lang="en"><head><style>
 @font-face {
   font-family: "Optimistic";
   font-style: normal;
@@ -22,188 +21,43 @@
 }
 </style><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Xerckson Global Service - TEST</title>
-<style>
-body{font-family:Arial,sans-serif;background:#0a1f44;color:#fff;margin:0;padding:16px}
+<title>Xerckson TEST v44 Read-Only</title>
+<style>body{font-family:Arial,sans-serif;background:#0a1f44;color:#fff;margin:0;padding:16px}
 .card{background:#10295c;border:1px solid #d4af37;border-radius:14px;padding:16px;margin:0 auto 16px;max-width:640px}
-h1{color:#d4af37;font-size:22px;text-align:center}h2{color:#d4af37;font-size:18px}
-input{width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #ccc;font-size:16px}
-button{background:#d4af37;color:#0a1f44;border:0;padding:12px 16px;border-radius:8px;font-weight:bold;margin:6px 4px 6px 0;cursor:pointer}
-button.net{background:#fff}button.net.active{background:#d4af37}
-.plan{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #2a4480}
-.bal{font-size:28px;font-weight:bold;color:#d4af37}.muted{color:#c9d4ee}.hidden{display:none}
-#status{white-space:pre-wrap}
-</style><script src="https://js.paystack.co/v1/inline.js"></script></head><body>
-<div class="card"><h1>XERCKSON GLOBAL SERVICE<br>TEST ONLY</h1>
-<p class="muted" style="text-align:center">Login, TEST wallet, plans da gwajin Buy Data guda ɗaya kawai.</p>
-<div id="loginBox">
-<input id="email" type="email" placeholder="Email" autocomplete="email">
-<input id="password" type="password" placeholder="Password" autocomplete="current-password">
-<button id="loginBtn">Login</button>
-</div>
-<div id="userBox" class="hidden">
-<p id="userEmail"></p>
-<p class="muted">TEST Wallet Balance</p>
-<div class="bal" id="balance">...</div>
-<button id="refreshBtn">Refresh Balance</button>
-<button id="logoutBtn">Logout</button>
-<h2>Fund TEST Wallet (Paystack TEST)</h2>
-<input id="fundAmount" type="number" min="100" step="1" value="200">
-<button id="fundBtn">Fund with Paystack TEST</button>
-<p class="muted" id="fundRef"></p>
-</div>
-<p id="status"></p></div>
-
-<div class="card"><h2>Buy Data (TEST wallet)</h2>
-<input id="buyPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="Phone number, e.g. 09126175143">
-<p id="selectedPlan" class="muted">Zaɓi plan a ƙasa tukuna.</p>
-<button id="buyBtn" disabled>Buy Selected Plan</button>
-<p id="buyStatus"></p></div>
-<div class="card"><h2>Data Plans (farashin backend)</h2>
-<div id="nets"></div>
-<div id="plans"><p class="muted">Loading plans...</p></div></div>
-
+h1{color:#d4af37;font-size:21px;text-align:center}input{width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:8px;font-size:16px}
+button{background:#d4af37;color:#0a1f44;border:0;padding:12px 14px;border-radius:8px;font-weight:bold;margin:6px 4px 6px 0}
+button:disabled{opacity:.45}.hidden{display:none}pre{white-space:pre-wrap;word-break:break-word;background:#081737;padding:12px;border-radius:8px;max-height:55vh;overflow:auto}
+.muted{color:#c9d4ee}</style></head><body>
+<div class="card"><h1>XERCKSON GLOBAL SERVICE<br>TEST v44 READ-ONLY</h1>
+<p class="muted" style="text-align:center">Babu Buy. Babu funding. Gwajin karatu kawai.</p>
+<div id="loginBox"><input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Password">
+<button id="loginBtn">Login</button></div>
+<div id="userBox" class="hidden"><p id="userEmail"></p>
+<button class="testBtn" data-action="getWallet">1. TEST Wallet</button>
+<button class="testBtn" data-action="sandboxWallet">2. Sandbox Wallet</button>
+<button class="testBtn" data-action="sandboxNetworks">3. Sandbox Networks</button>
+<button class="testBtn" data-action="plans">4. Airtel Plans</button>
+<button id="logoutBtn">Logout</button></div>
+<p id="status"></p><pre id="out">Sakamakon gwaji zai bayyana a nan.</pre></div>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
 const TEST_URL="https://script.google.com/macros/s/AKfycbzGKhvXgxMd060StR8QDDBXM6ijt8GI_Fnx5hM3jfh1RXVkndg-ESOiDQOqyZ_q69Xw_w/exec";
 const app=initializeApp({apiKey:"AIzaSyDakYFb2TXWb-Qp4wTwEy0vq69eHYOANZ0",authDomain:"xerckson-global-service.firebaseapp.com",projectId:"xerckson-global-service",storageBucket:"xerckson-global-service.firebasestorage.app",messagingSenderId:"372139979585",appId:"1:372139979585:web:69762377fbf519eb81e7c0"});
-const auth=getAuth(app);
-const $=id=>document.getElementById(id);
-const money=v=>"₦"+Number(v||0).toLocaleString("en-NG",{minimumFractionDigits:2});
-const PAYSTACK_PUBLIC_KEY="pk_test_85412102ef52f694ab68c90d3bd692f5673c7c11";
-const NETWORKS=[["01","MTN"],["02","Glo"],["03","T2"],["04","Airtel"]];
-let currentNet="04",user=null,selectedPlan=null;
-
-function setStatus(m){$("status").textContent=m||""}
-
-async function loadBalance(){
-  if(!user)return;
-  $("balance").textContent="...";
-  try{
-    const idToken=await user.getIdToken(true);
-    const r=await fetch(TEST_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify({action:"getWallet",idToken})});
-    const d=await r.json();
-    if(!d.success)throw new Error(d.error||"getWallet failed");
-    $("balance").textContent=money(d.balance);
-    setStatus("");
-  }catch(e){$("balance").textContent="-";setStatus("Balance error: "+e.message)}
-}
-
-async function loadPlans(){
-  $("plans").innerHTML='<p class="muted">Loading plans...</p>';
-  try{
-    const r=await fetch(TEST_URL+"?action=plans&network="+currentNet);
-    const d=await r.json();
-    if(!d.success)throw new Error(d.error||"plans failed");
-    const list=d.plans||[];
-    $("plans").innerHTML=list.length?list.map(p=>
-      `<div class="plan" data-code="${p.code}" data-name="${p.name}" data-amount="${p.amount}" style="cursor:pointer"><span>${p.name}</span><b>${money(p.amount)}</b></div>`).join("")
-      :'<p class="muted">Babu plans.</p>';
-  }catch(e){$("plans").innerHTML='<p>Plans error: '+e.message+'</p>'}
-}
-
-
-$("fundBtn").onclick=()=>{
- if(!user)return setStatus("Login first");
- const amount=Number($("fundAmount").value);
- if(!amount||amount<100)return setStatus("Enter amount from 100 above");
- if(!window.PaystackPop)return setStatus("Paystack is still loading. Try again.");
- const ref="XERTEST-"+Date.now()+"-"+Math.random().toString(36).slice(2,8).toUpperCase();
- $("fundRef").textContent="Reference: "+ref; $("fundBtn").disabled=true;
- PaystackPop.setup({key:PAYSTACK_PUBLIC_KEY,email:user.email,amount:Math.round(amount*100),currency:"NGN",ref:ref,metadata:{uid:user.uid,mode:"TEST"},
- callback:function(response){setStatus("Payment received. Verifying...");
-  (async()=>{try{
-   const idToken=await user.getIdToken(true);
-   const r=await fetch(TEST_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"verifyFunding",idToken,reference:response.reference,amount})});
-   const d=await r.json(); if(!d.success)throw new Error(d.error||"verifyFunding failed");
-   $("balance").textContent=money(d.balance);
-   setStatus("TEST wallet funded. New balance: "+money(d.balance)+" Reference: "+response.reference);
-  }catch(e){setStatus("Verification failed: "+e.message+" Reference: "+response.reference)}
-  finally{$("fundBtn").disabled=false}})();},
- onClose:function(){$("fundBtn").disabled=false;setStatus("Payment window closed.")}}).openIframe();
-};
-document.addEventListener("click",e=>{
-  const row=e.target.closest(".plan[data-code]"); if(!row)return;
-  selectedPlan={networkId:currentNet,code:row.dataset.code,name:row.dataset.name,amount:Number(row.dataset.amount)};
-  document.querySelectorAll(".plan").forEach(x=>x.style.background=""); row.style.background="#1d3a75";
-  $("selectedPlan").textContent="Selected: "+selectedPlan.name+" - "+money(selectedPlan.amount);
-  if(!localStorage.getItem("pendingBuyOrder"))$("buyBtn").disabled=false;
-});
-function lockBuy(message){$("buyBtn").disabled=true;$("buyBtn").textContent="Order Locked - Do Not Retry";if(message)$("buyStatus").textContent=message}
-function restorePendingBuy(){
-  try{const raw=localStorage.getItem("pendingBuyOrder"); if(!raw)return; const p=JSON.parse(raw);
-    if(p&&p.requestId){$("buyPhone").value=p.phone||"";
-      selectedPlan={networkId:p.networkId,code:p.planCode,name:p.planName,amount:p.amount};
-      $("selectedPlan").textContent="Selected: "+p.planName+" - "+money(p.amount);
-      lockBuy((p.state==="SUCCESS"?"SUCCESS order restored. Gwajin ya gama.":"PENDING / UNKNOWN order restored. Kada ka sake dannawa.")+" Request ID: "+p.requestId);}
-  }catch(e){lockBuy("Pending order data could not be read. Kada ka danna Buy.")}
-}
-$("buyBtn").onclick=async()=>{
-  if(localStorage.getItem("pendingBuyOrder"))return lockBuy("Akwai pending order. Kada ka sake dannawa.");
-  if(!user)return $("buyStatus").textContent="Login first";
-  if(!selectedPlan)return $("buyStatus").textContent="Zaɓi plan tukuna";
-  const phone=$("buyPhone").value.trim().replace(/\s/g,"");
-  if(!/^0[789][01]\d{8}$/.test(phone))return $("buyStatus").textContent="Enter a valid Nigerian phone number";
-  if(!confirm("Buy "+selectedPlan.name+" for "+phone+" at "+money(selectedPlan.amount)+" from TEST wallet?"))return;
-  const requestId="REQ-"+Date.now()+"-"+Math.random().toString(36).slice(2,8).toUpperCase();
-  const pending={requestId,phone,networkId:selectedPlan.networkId,planCode:selectedPlan.code,planName:selectedPlan.name,amount:selectedPlan.amount,state:"SENDING",createdAt:new Date().toISOString()};
-  localStorage.setItem("pendingBuyOrder",JSON.stringify(pending));
-  lockBuy("Sending... Request ID: "+requestId);
-  try{
-    const idToken=await user.getIdToken(true);
-    const r=await fetch(TEST_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify({action:"buyData",idToken,networkId:selectedPlan.networkId,planCode:selectedPlan.code,phone,requestId})});
-    const d=await r.json();
-    if(d.balance!==undefined)$("balance").textContent=money(d.balance);
-    if(d.success&&d.status==="SUCCESS"){
-      pending.state="SUCCESS";localStorage.setItem("pendingBuyOrder",JSON.stringify(pending));
-      lockBuy("SUCCESS. Gwajin ya gama, Buy ya kasance a kulle.");
-      $("buyStatus").textContent="SUCCESS. Data delivered. Balance: "+money(d.balance)+" Request ID: "+requestId;
-    }else if(!d.success&&d.definitiveNoSend===true){
-      localStorage.removeItem("pendingBuyOrder");
-      $("buyBtn").disabled=false;$("buyBtn").textContent="Buy Selected Plan";
-      $("buyStatus").textContent="FAILED (definitive, no data sent, no debit): "+(d.error||"")+" Request ID: "+requestId;
-    }else if(!d.success&&/previously failed|insufficient wallet/i.test(d.error||"")){
-      localStorage.removeItem("pendingBuyOrder");
-      $("buyBtn").disabled=false;$("buyBtn").textContent="Buy Selected Plan";
-      $("buyStatus").textContent="FAILED (definitive, no data sent): "+d.error+" Request ID: "+requestId;
-    }else{
-      pending.state=d.success?"PENDING":"UNKNOWN";pending.backendMessage=d.error||d.status||"";
-      localStorage.setItem("pendingBuyOrder",JSON.stringify(pending));
-      lockBuy(pending.state+". Kada ka sake dannawa. "+(pending.backendMessage||"")+(d.balance!==undefined?" Balance: "+money(d.balance):"")+" Request ID: "+requestId);
-    }
-  }catch(e){
-    pending.state="UNKNOWN";pending.backendMessage=e.message;
-    localStorage.setItem("pendingBuyOrder",JSON.stringify(pending));
-    lockBuy("UNKNOWN: ba a karɓi amsar backend ba. Kada ka sake dannawa. Error: "+e.message+" Request ID: "+requestId);
-  }
-};
-restorePendingBuy();
-
-$("nets").innerHTML=NETWORKS.map(([id,name])=>
-  `<button class="net ${id===currentNet?'active':''}" data-net="${id}">${name}</button>`).join("");
-document.querySelectorAll(".net").forEach(b=>b.onclick=()=>{
-  currentNet=b.dataset.net;
-  document.querySelectorAll(".net").forEach(x=>x.classList.toggle("active",x===b));
-  loadPlans();
-});
-
-$("loginBtn").onclick=async()=>{
-  setStatus("Logging in...");
-  try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}
-  catch(e){setStatus("Login error: "+e.message)}
-};
+const auth=getAuth(app);const $=id=>document.getElementById(id);let user=null;
+$("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(e){$("status").textContent="Login error: "+e.message}};
 $("logoutBtn").onclick=()=>signOut(auth);
-$("refreshBtn").onclick=loadBalance;
-
-onAuthStateChanged(auth,u=>{
-  user=u;
-  $("loginBox").classList.toggle("hidden",!!u);
-  $("userBox").classList.toggle("hidden",!u);
-  if(u){$("userEmail").textContent=u.email;loadBalance()}
+document.querySelectorAll(".testBtn").forEach(b=>b.onclick=async()=>{
+ if(!user)return;document.querySelectorAll(".testBtn").forEach(x=>x.disabled=true);
+ $("status").textContent="Ana gwada "+b.dataset.action+"...";$("out").textContent="...";
+ try{const idToken=await user.getIdToken(true);
+  const payload={action:b.dataset.action,idToken};if(b.dataset.action==="plans")payload.network="04";
+  const r=await fetch(TEST_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+  const d=await r.json();
+  if(b.dataset.action==="plans"&&Array.isArray(d.plans))d.plansCount=d.plans.length,d.plans=d.plans.slice(0,5);
+  $("out").textContent=JSON.stringify(d,null,2);$("status").textContent=b.dataset.action+" ya gama.";
+ }catch(e){$("out").textContent="Error: "+e.message;$("status").textContent=""}
+ finally{document.querySelectorAll(".testBtn").forEach(x=>x.disabled=false)}
 });
-loadPlans();
+onAuthStateChanged(auth,u=>{user=u;$("loginBox").classList.toggle("hidden",!!u);$("userBox").classList.toggle("hidden",!u);if(u)$("userEmail").textContent=u.email});
 </script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
