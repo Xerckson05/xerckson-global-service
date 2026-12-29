@@ -35,7 +35,7 @@ button.net{background:#fff}button.net.active{background:#d4af37}
 #status{white-space:pre-wrap}
 </style><script src="https://js.paystack.co/v1/inline.js"></script></head><body>
 <div class="card"><h1>XERCKSON GLOBAL SERVICE<br>TEST ONLY</h1>
-<p class="muted" style="text-align:center">Login, TEST wallet balance da plans kawai. Babu buying a wannan shafin.</p>
+<p class="muted" style="text-align:center">Login, TEST wallet, plans da gwajin Buy Data guda ɗaya kawai.</p>
 <div id="loginBox">
 <input id="email" type="email" placeholder="Email" autocomplete="email">
 <input id="password" type="password" placeholder="Password" autocomplete="current-password">
@@ -59,7 +59,6 @@ button.net{background:#fff}button.net.active{background:#d4af37}
 <p id="selectedPlan" class="muted">Zaɓi plan a ƙasa tukuna.</p>
 <button id="buyBtn" disabled>Buy Selected Plan</button>
 <p id="buyStatus"></p></div>
-
 <div class="card"><h2>Data Plans (farashin backend)</h2>
 <div id="nets"></div>
 <div id="plans"><p class="muted">Loading plans...</p></div></div>
@@ -107,36 +106,82 @@ async function loadPlans(){
 }
 
 
+$("fundBtn").onclick=()=>{
+ if(!user)return setStatus("Login first");
+ const amount=Number($("fundAmount").value);
+ if(!amount||amount<100)return setStatus("Enter amount from 100 above");
+ if(!window.PaystackPop)return setStatus("Paystack is still loading. Try again.");
+ const ref="XERTEST-"+Date.now()+"-"+Math.random().toString(36).slice(2,8).toUpperCase();
+ $("fundRef").textContent="Reference: "+ref; $("fundBtn").disabled=true;
+ PaystackPop.setup({key:PAYSTACK_PUBLIC_KEY,email:user.email,amount:Math.round(amount*100),currency:"NGN",ref:ref,metadata:{uid:user.uid,mode:"TEST"},
+ callback:function(response){setStatus("Payment received. Verifying...");
+  (async()=>{try{
+   const idToken=await user.getIdToken(true);
+   const r=await fetch(TEST_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"verifyFunding",idToken,reference:response.reference,amount})});
+   const d=await r.json(); if(!d.success)throw new Error(d.error||"verifyFunding failed");
+   $("balance").textContent=money(d.balance);
+   setStatus("TEST wallet funded. New balance: "+money(d.balance)+" Reference: "+response.reference);
+  }catch(e){setStatus("Verification failed: "+e.message+" Reference: "+response.reference)}
+  finally{$("fundBtn").disabled=false}})();},
+ onClose:function(){$("fundBtn").disabled=false;setStatus("Payment window closed.")}}).openIframe();
+};
 document.addEventListener("click",e=>{
   const row=e.target.closest(".plan[data-code]"); if(!row)return;
   selectedPlan={networkId:currentNet,code:row.dataset.code,name:row.dataset.name,amount:Number(row.dataset.amount)};
-  document.querySelectorAll(".plan").forEach(x=>x.style.background="");
-  row.style.background="#1d3a75";
+  document.querySelectorAll(".plan").forEach(x=>x.style.background=""); row.style.background="#1d3a75";
   $("selectedPlan").textContent="Selected: "+selectedPlan.name+" - "+money(selectedPlan.amount);
-  $("buyBtn").disabled=false;
+  if(!localStorage.getItem("pendingBuyOrder"))$("buyBtn").disabled=false;
 });
+function lockBuy(message){$("buyBtn").disabled=true;$("buyBtn").textContent="Order Locked - Do Not Retry";if(message)$("buyStatus").textContent=message}
+function restorePendingBuy(){
+  try{const raw=localStorage.getItem("pendingBuyOrder"); if(!raw)return; const p=JSON.parse(raw);
+    if(p&&p.requestId){$("buyPhone").value=p.phone||"";
+      selectedPlan={networkId:p.networkId,code:p.planCode,name:p.planName,amount:p.amount};
+      $("selectedPlan").textContent="Selected: "+p.planName+" - "+money(p.amount);
+      lockBuy((p.state==="SUCCESS"?"SUCCESS order restored. Gwajin ya gama.":"PENDING / UNKNOWN order restored. Kada ka sake dannawa.")+" Request ID: "+p.requestId);}
+  }catch(e){lockBuy("Pending order data could not be read. Kada ka danna Buy.")}
+}
 $("buyBtn").onclick=async()=>{
+  if(localStorage.getItem("pendingBuyOrder"))return lockBuy("Akwai pending order. Kada ka sake dannawa.");
   if(!user)return $("buyStatus").textContent="Login first";
   if(!selectedPlan)return $("buyStatus").textContent="Zaɓi plan tukuna";
   const phone=$("buyPhone").value.trim().replace(/\s/g,"");
   if(!/^0[789][01]\d{8}$/.test(phone))return $("buyStatus").textContent="Enter a valid Nigerian phone number";
   if(!confirm("Buy "+selectedPlan.name+" for "+phone+" at "+money(selectedPlan.amount)+" from TEST wallet?"))return;
-  let requestId=localStorage.getItem("pendingBuyRequestId");
-  if(!requestId){requestId="REQ-"+Date.now()+"-"+Math.random().toString(36).slice(2,8).toUpperCase();localStorage.setItem("pendingBuyRequestId",requestId)}
-  $("buyBtn").disabled=true;
-  $("buyStatus").textContent="Sending... Request ID: "+requestId;
+  const requestId="REQ-"+Date.now()+"-"+Math.random().toString(36).slice(2,8).toUpperCase();
+  const pending={requestId,phone,networkId:selectedPlan.networkId,planCode:selectedPlan.code,planName:selectedPlan.name,amount:selectedPlan.amount,state:"SENDING",createdAt:new Date().toISOString()};
+  localStorage.setItem("pendingBuyOrder",JSON.stringify(pending));
+  lockBuy("Sending... Request ID: "+requestId);
   try{
     const idToken=await user.getIdToken(true);
     const r=await fetch(TEST_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
       body:JSON.stringify({action:"buyData",idToken,networkId:selectedPlan.networkId,planCode:selectedPlan.code,phone,requestId})});
     const d=await r.json();
-    if(!d.success)throw new Error(d.error||"buyData failed");
     if(d.balance!==undefined)$("balance").textContent=money(d.balance);
-    if(d.status==="SUCCESS"){localStorage.removeItem("pendingBuyRequestId");$("buyStatus").textContent="SUCCESS. Data delivered. Balance: "+money(d.balance)+" Request ID: "+requestId}
-    else{$("buyStatus").textContent="PENDING. Kada ka sake dannawa. Balance: "+money(d.balance)+" Request ID: "+requestId}
-  }catch(e){$("buyStatus").textContent="Error: "+e.message+" Request ID: "+requestId}
-  finally{$("buyBtn").disabled=false}
+    if(d.success&&d.status==="SUCCESS"){
+      pending.state="SUCCESS";localStorage.setItem("pendingBuyOrder",JSON.stringify(pending));
+      lockBuy("SUCCESS. Gwajin ya gama, Buy ya kasance a kulle.");
+      $("buyStatus").textContent="SUCCESS. Data delivered. Balance: "+money(d.balance)+" Request ID: "+requestId;
+    }else if(!d.success&&d.definitiveNoSend===true){
+      localStorage.removeItem("pendingBuyOrder");
+      $("buyBtn").disabled=false;$("buyBtn").textContent="Buy Selected Plan";
+      $("buyStatus").textContent="FAILED (definitive, no data sent, no debit): "+(d.error||"")+" Request ID: "+requestId;
+    }else if(!d.success&&/previously failed|insufficient wallet/i.test(d.error||"")){
+      localStorage.removeItem("pendingBuyOrder");
+      $("buyBtn").disabled=false;$("buyBtn").textContent="Buy Selected Plan";
+      $("buyStatus").textContent="FAILED (definitive, no data sent): "+d.error+" Request ID: "+requestId;
+    }else{
+      pending.state=d.success?"PENDING":"UNKNOWN";pending.backendMessage=d.error||d.status||"";
+      localStorage.setItem("pendingBuyOrder",JSON.stringify(pending));
+      lockBuy(pending.state+". Kada ka sake dannawa. "+(pending.backendMessage||"")+(d.balance!==undefined?" Balance: "+money(d.balance):"")+" Request ID: "+requestId);
+    }
+  }catch(e){
+    pending.state="UNKNOWN";pending.backendMessage=e.message;
+    localStorage.setItem("pendingBuyOrder",JSON.stringify(pending));
+    lockBuy("UNKNOWN: ba a karɓi amsar backend ba. Kada ka sake dannawa. Error: "+e.message+" Request ID: "+requestId);
+  }
 };
+restorePendingBuy();
 
 $("nets").innerHTML=NETWORKS.map(([id,name])=>
   `<button class="net ${id===currentNet?'active':''}" data-net="${id}">${name}</button>`).join("");
@@ -154,27 +199,6 @@ $("loginBtn").onclick=async()=>{
 $("logoutBtn").onclick=()=>signOut(auth);
 $("refreshBtn").onclick=loadBalance;
 
-
-$("fundBtn").onclick=()=>{
- if(!user)return setStatus("Login first");
- const amount=Number($("fundAmount").value);
- if(!amount||amount<100)return setStatus("Enter amount from 100 above");
- if(!window.PaystackPop)return setStatus("Paystack is still loading. Try again.");
- const ref="XERTEST-"+Date.now()+"-"+Math.random().toString(36).slice(2,8).toUpperCase();
- $("fundRef").textContent="Reference: "+ref;
- $("fundBtn").disabled=true;
- PaystackPop.setup({key:PAYSTACK_PUBLIC_KEY,email:user.email,amount:Math.round(amount*100),currency:"NGN",ref:ref,metadata:{uid:user.uid,mode:"TEST"},
- callback:function(response){setStatus("Payment received. Verifying...");
-  (async()=>{try{
-   const idToken=await user.getIdToken(true);
-   const r=await fetch(TEST_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"verifyFunding",idToken,reference:response.reference})});
-   const d=await r.json(); if(!d.success)throw new Error(d.error||"verifyFunding failed");
-   $("balance").textContent=money(d.balance);
-   setStatus("TEST wallet funded. New balance: "+money(d.balance)+" Reference: "+response.reference);
-  }catch(e){setStatus("Verification failed: "+e.message+" Reference: "+response.reference)}
-  finally{$("fundBtn").disabled=false}})();},
- onClose:function(){$("fundBtn").disabled=false;setStatus("Payment window closed.")}}).openIframe();
-};
 onAuthStateChanged(auth,u=>{
   user=u;
   $("loginBox").classList.toggle("hidden",!!u);
