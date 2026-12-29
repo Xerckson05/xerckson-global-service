@@ -33,7 +33,7 @@ button.net{background:#fff}button.net.active{background:#d4af37}
 .plan{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #2a4480}
 .bal{font-size:28px;font-weight:bold;color:#d4af37}.muted{color:#c9d4ee}.hidden{display:none}
 #status{white-space:pre-wrap}
-</style></head><body>
+</style><script src="https://js.paystack.co/v1/inline.js"></script></head><body>
 <div class="card"><h1>XERCKSON GLOBAL SERVICE<br>TEST ONLY</h1>
 <p class="muted" style="text-align:center">Login, TEST wallet balance da plans kawai. Babu buying a wannan shafin.</p>
 <div id="loginBox">
@@ -47,6 +47,10 @@ button.net{background:#fff}button.net.active{background:#d4af37}
 <div class="bal" id="balance">...</div>
 <button id="refreshBtn">Refresh Balance</button>
 <button id="logoutBtn">Logout</button>
+<h2>Fund TEST Wallet (Paystack TEST)</h2>
+<input id="fundAmount" type="number" min="100" step="1" value="200">
+<button id="fundBtn">Fund with Paystack TEST</button>
+<p class="muted" id="fundRef"></p>
 </div>
 <p id="status"></p></div>
 
@@ -63,6 +67,7 @@ const app=initializeApp({apiKey:"AIzaSyDakYFb2TXWb-Qp4wTwEy0vq69eHYOANZ0",authDo
 const auth=getAuth(app);
 const $=id=>document.getElementById(id);
 const money=v=>"₦"+Number(v||0).toLocaleString("en-NG",{minimumFractionDigits:2});
+const PAYSTACK_PUBLIC_KEY="pk_test_85412102ef52f694ab68c90d3bd692f5673c7c11";
 const NETWORKS=[["01","MTN"],["02","Glo"],["03","T2"],["04","Airtel"]];
 let currentNet="04",user=null;
 
@@ -111,6 +116,27 @@ $("loginBtn").onclick=async()=>{
 $("logoutBtn").onclick=()=>signOut(auth);
 $("refreshBtn").onclick=loadBalance;
 
+
+$("fundBtn").onclick=()=>{
+ if(!user)return setStatus("Login first");
+ const amount=Number($("fundAmount").value);
+ if(!amount||amount<100)return setStatus("Enter amount from 100 above");
+ if(!window.PaystackPop)return setStatus("Paystack is still loading. Try again.");
+ const ref="XERTEST-"+Date.now()+"-"+Math.random().toString(36).slice(2,8).toUpperCase();
+ $("fundRef").textContent="Reference: "+ref;
+ $("fundBtn").disabled=true;
+ PaystackPop.setup({key:PAYSTACK_PUBLIC_KEY,email:user.email,amount:Math.round(amount*100),currency:"NGN",ref:ref,metadata:{uid:user.uid,mode:"TEST"},
+ callback:function(response){setStatus("Payment received. Verifying...");
+  (async()=>{try{
+   const idToken=await user.getIdToken(true);
+   const r=await fetch(TEST_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"verifyFunding",idToken,reference:response.reference})});
+   const d=await r.json(); if(!d.success)throw new Error(d.error||"verifyFunding failed");
+   $("balance").textContent=money(d.balance);
+   setStatus("TEST wallet funded. New balance: "+money(d.balance)+" Reference: "+response.reference);
+  }catch(e){setStatus("Verification failed: "+e.message+" Reference: "+response.reference)}
+  finally{$("fundBtn").disabled=false}})();},
+ onClose:function(){$("fundBtn").disabled=false;setStatus("Payment window closed.")}}).openIframe();
+};
 onAuthStateChanged(auth,u=>{
   user=u;
   $("loginBox").classList.toggle("hidden",!!u);
