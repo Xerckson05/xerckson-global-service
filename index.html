@@ -22,7 +22,7 @@
 }
 </style><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Xerckson Global Service - TEST v4.5</title>
+<title>Xerckson Global Service - TEST v5</title>
 <style>
 *{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#0a1f44;color:#fff;margin:0;padding:16px}
 .card{background:#10295c;border:1px solid #d4af37;border-radius:14px;padding:16px;margin:0 auto 16px;max-width:640px}
@@ -34,8 +34,8 @@ button:disabled{opacity:.5;cursor:not-allowed}.muted{color:#c9d4ee}.hidden{displ
 .result{background:#091a39;border:1px solid #38517f;border-radius:8px;padding:12px;margin-top:10px;overflow-wrap:anywhere;white-space:pre-wrap}
 .warning{border:1px solid #d4af37;padding:10px;border-radius:8px;color:#ffe7a0}#status{white-space:pre-wrap}
 </style></head><body>
-<div class="card"><h1>XERCKSON GLOBAL SERVICE<br>TEST ONLY v4.5</h1>
-<p class="muted" style="text-align:center">Strict read-only testing. No real purchases, funding, wallet debit or refunds.</p>
+<div class="card"><h1>XERCKSON GLOBAL SERVICE<br>TEST ONLY v5</h1>
+<p class="muted" style="text-align:center">Buy Data direct from ClubKonnect. TEST wallet only.</p>
 <div class="warning">TEST MODE ONLY. Do not use this page for customer transactions.</div>
 <div id="loginBox"><h2>Login</h2>
 <input id="email" type="email" placeholder="Email" autocomplete="email">
@@ -46,6 +46,11 @@ button:disabled{opacity:.5;cursor:not-allowed}.muted{color:#c9d4ee}.hidden{displ
 <button id="refreshBtn">Refresh Wallet</button><button id="logoutBtn">Logout</button></div>
 <p id="status"></p><div id="walletResult" class="result hidden"></div></div>
 
+<div class="card"><h2>Buy Data</h2>
+<input id="buyPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="Phone number">
+<div id="nets"></div><p id="selectedPlan" class="muted">Za\u0253i plan a \u0199asa.</p>
+<button id="buyBtn" disabled>Buy Selected Plan</button>
+<p id="buyStatus"></p><div id="plans"><p class="muted">Loading plans...</p></div></div>
 <div class="card"><h2>Backend Health Check</h2>
 <p class="muted">Checks the TEST backend mode and its read-only protections.</p>
 <button id="healthBtn">Check Backend Health</button>
@@ -107,10 +112,10 @@ async function checkHealth(){
     if(!r.ok)throw new Error("HTTP error: "+r.status);
     const data=await r.json();
     showResult("healthResult",JSON.stringify(data,null,2));
-    if(data.success!==true||data.mode!=="TEST_STRICT_READ_ONLY"||data.version!=="4.5"||data.readOnly!==true){
-      setStatus("WARNING: Health response does not match expected v4.5 TEST backend.");
+    if(data.success!==true||data.mode!=="TEST_STRICT_READ_ONLY"||data.version!=="5.0"||data.readOnly!==true){
+      setStatus("WARNING: Health response does not match expected v5 TEST backend.");
     }else{
-      setStatus("Health check passed: TEST v4.5 read-only backend.");
+      setStatus("Health check passed: TEST v5 read-only backend.");
     }
   }catch(e){showResult("healthResult","Health check error: "+e.message)}
   finally{setBusy(false)}
@@ -195,13 +200,50 @@ $("healthBtn").addEventListener("click",checkHealth);
 $("orderBtn").addEventListener("click",checkOrderStatus);
 $("buyTestBtn").addEventListener("click",runBlockedBuyTest);
 
+
+const NETWORKS=[["01","MTN"],["02","Glo"],["03","T2"],["04","Airtel"]];
+let currentNet="04",selectedPlan=null;
+async function loadPlans(){
+  $("plans").innerHTML='<p class="muted">Loading plans...</p>';
+  try{
+    const idToken=await getIdToken();
+    const d=await postBackend({action:"plans",idToken,networkId:currentNet});
+    if(!d.success)throw new Error(d.error||"plans failed");
+    $("plans").innerHTML=(d.plans||[]).map(p=>'<div class="plan" data-code="'+p.code+'" data-name="'+p.name+'" data-amount="'+p.amount+'" style="display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #2a4480;cursor:pointer"><span>'+p.name+'</span><b>'+money(p.amount)+'</b></div>').join("")||'<p class="muted">Babu plans.</p>';
+  }catch(e){$("plans").innerHTML="<p>Plans error: "+e.message+"</p>"}
+}
+$("nets").innerHTML=NETWORKS.map(([id,n])=>'<button class="net" data-net="'+id+'">'+n+'</button>').join("");
+document.querySelectorAll(".net").forEach(b=>b.onclick=()=>{currentNet=b.dataset.net;selectedPlan=null;$("buyBtn").disabled=true;loadPlans()});
+document.addEventListener("click",e=>{
+  const row=e.target.closest(".plan[data-code]");if(!row)return;
+  selectedPlan={networkId:currentNet,code:row.dataset.code,name:row.dataset.name,amount:Number(row.dataset.amount)};
+  $("selectedPlan").textContent="Selected: "+selectedPlan.name+" - "+money(selectedPlan.amount);
+  $("buyBtn").disabled=false;
+});
+$("buyBtn").onclick=async()=>{
+  if(!currentUser)return $("buyStatus").textContent="Login first";
+  if(!selectedPlan)return $("buyStatus").textContent="Zaɓi plan tukuna";
+  const phone=$("buyPhone").value.trim().replace(/\s/g,"");
+  if(!/^0[789][01]\d{8}$/.test(phone))return $("buyStatus").textContent="Enter valid phone number";
+  if(!confirm("Buy "+selectedPlan.name+" for "+phone+" at "+money(selectedPlan.amount)+"?"))return;
+  const requestId="REQ-"+Date.now()+"-"+Math.random().toString(36).slice(2,8).toUpperCase();
+  $("buyBtn").disabled=true;$("buyStatus").textContent="Sending... Request ID: "+requestId;
+  $("requestId").value=requestId;
+  try{
+    const idToken=await getIdToken();
+    const d=await postBackend({action:"buyData",idToken,networkId:selectedPlan.networkId,planCode:selectedPlan.code,phone,requestId});
+    if(d.balance!==undefined)$("balance").textContent=money(d.balance);
+    $("buyStatus").textContent=(d.status||"")+" "+(d.message||d.error||"")+" Balance: "+money(d.balance)+" Request ID: "+requestId;
+  }catch(e){$("buyStatus").textContent="UNKNOWN: "+e.message+" Kada ka sake dannawa. Request ID: "+requestId}
+};
+
 onAuthStateChanged(auth,user=>{
   currentUser=user;
   $("loginBox").classList.toggle("hidden",!!user);
   $("userBox").classList.toggle("hidden",!user);
   if(user){
     $("userEmail").textContent="Logged in as: "+(user.email||"Authenticated user");
-    loadBalance();
+    loadBalance();loadPlans();
   }else{
     $("userEmail").textContent="";$("balance").textContent="...";
     hideResult("walletResult");
