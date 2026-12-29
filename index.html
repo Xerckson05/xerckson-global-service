@@ -1,101 +1,392 @@
-<!DOCTYPE html><html lang="en"><head><style>
-@font-face {
-  font-family: "Optimistic";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xerckson TEST v4.4</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  font-family:Arial,sans-serif;
+  background:#071633;
+  color:#fff;
+  margin:0;
+  padding:16px;
 }
-@font-face {
-  font-family: "Optimistic Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+.container{max-width:520px;margin:auto}
+h1{
+  color:#f2c94c;
+  font-size:22px;
+  text-align:center;
 }
-:where(html) {
-  font-family: "Optimistic", system-ui, sans-serif;
+.subtitle{text-align:center;color:#b9c7e8;font-size:13px}
+.card{
+  background:#0d2150;
+  border:1px solid #c9a227;
+  border-radius:14px;
+  padding:16px;
+  margin:14px 0;
 }
-:where(code, pre, kbd, samp) {
-  font-family: "Optimistic Mono", ui-monospace, monospace;
+input,button{
+  width:100%;
+  padding:13px;
+  margin:7px 0;
+  border-radius:9px;
+  font-size:15px;
 }
-</style><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Xerckson TEST v46 Sandbox</title>
-<style>body{font-family:Arial,sans-serif;background:#0a1f44;color:#fff;margin:0;padding:16px}
-.card{background:#10295c;border:1px solid #d4af37;border-radius:14px;padding:16px;margin:0 auto 16px;max-width:640px}
-h1{color:#d4af37;font-size:21px;text-align:center}input{width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:8px;font-size:16px}
-button{background:#d4af37;color:#0a1f44;border:0;padding:12px 14px;border-radius:8px;font-weight:bold;margin:6px 4px 6px 0}
-button:disabled{opacity:.45}.hidden{display:none}pre{white-space:pre-wrap;word-break:break-word;background:#081737;padding:12px;border-radius:8px;max-height:55vh;overflow:auto}
-.muted{color:#c9d4ee}</style></head><body>
-<div class="card"><h1>XERCKSON GLOBAL SERVICE<br>TEST v46 SANDBOX</h1>
-<p class="muted" style="text-align:center">Sandbox kawai. Kada ka danna Buy sai an ce ka danna.</p>
-<div id="loginBox"><input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Password">
-<button id="loginBtn">Login</button></div>
-<div id="userBox" class="hidden"><p id="userEmail"></p>
-<button class="testBtn" data-action="getWallet">1. TEST Wallet</button>
-<button class="testBtn" data-action="sandboxWallet">2. Sandbox Wallet</button>
-<button class="testBtn" data-action="sandboxNetworks">3. Sandbox Networks</button>
-<button class="testBtn" data-action="plans">4. MTN Plans</button>
-<p><b>Request ID:</b> SBX20261229B1</p>
-<select id="plan" style="width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:8px;font-size:16px">
-<option value="38">MTN 110MB Daily Awoof - ₦120</option>
-<option value="2">MTN 500MB Weekly SME - ₦360</option>
-</select>
-<input id="phone" inputmode="numeric" maxlength="11" placeholder="MTN phone number, misali 0803...">
-<button id="buyBtn">5. Sandbox Buy</button>
-<button id="statusBtn">6. Order Status</button>
-<button id="logoutBtn">Logout</button></div>
-<p id="status"></p><pre id="out">Sakamakon gwaji zai bayyana a nan.</pre></div>
+input{
+  background:#071633;
+  color:white;
+  border:1px solid #52658e;
+}
+button{
+  background:#c9a227;
+  color:#071633;
+  border:0;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#263d6b;color:white}
+.danger{background:#9e3434;color:white}
+pre{
+  white-space:pre-wrap;
+  word-break:break-word;
+  background:#071633;
+  padding:13px;
+  border-radius:9px;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+.status{
+  padding:10px;
+  border-radius:8px;
+  background:#071633;
+  color:#f2c94c;
+  font-size:13px;
+  margin-top:10px;
+}
+.hidden{display:none}
+small{color:#b9c7e8}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>XERCKSON GLOBAL SERVICE</h1>
+<p class="subtitle">TEST BACKEND v4.4 — STRICT READ-ONLY</p>
+
+<div class="card">
+  <h3>Backend Connection</h3>
+  <input
+    id="backendUrl"
+    type="url"
+    value="https://script.google.com/macros/s/AKfycbwyyyEMZusZwXfJStLd7pxewrtYvydIecODjWrduHL7bYo3O0WBnDNgCfgsC_bHBXzI/exec"
+    placeholder="TEST Backend URL">
+
+  <button id="healthBtn">1. Health Check</button>
+</div>
+
+<div class="card" id="authCard">
+  <h3>Customer Login</h3>
+
+  <input id="email" type="email" placeholder="Email address"
+    autocomplete="username">
+
+  <input id="password" type="password" placeholder="Password"
+    autocomplete="current-password">
+
+  <button id="loginBtn">2. Login</button>
+</div>
+
+<div class="card hidden" id="appCard">
+  <h3>TEST Dashboard</h3>
+
+  <button id="walletBtn">3. Get Wallet Balance</button>
+
+  <input id="requestId" type="text"
+    placeholder="Existing TEST RequestID">
+
+  <button id="statusBtn">4. Check Local Order</button>
+
+  <button id="blockedBtn" class="secondary">
+    5. Test Blocked buyData
+  </button>
+
+  <button id="logoutBtn" class="danger">Logout</button>
+</div>
+
+<div class="card">
+  <h3>Result</h3>
+  <div id="statusMessage" class="status">Ready.</div>
+  <pre id="out">Waiting for test...</pre>
+</div>
+
+<div class="card">
+  <small>
+    TEST ONLY. No real purchase, funding, debit, refund,
+    Paystack or ClubKonnect connection.
+  </small>
+</div>
+
+</div>
+
 <script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-const TEST_URL="https://script.google.com/macros/s/AKfycbzGKhvXgxMd060StR8QDDBXM6ijt8GI_Fnx5hM3jfh1RXVkndg-ESOiDQOqyZ_q69Xw_w/exec";
-const app=initializeApp({apiKey:"AIzaSyDakYFb2TXWb-Qp4wTwEy0vq69eHYOANZ0",authDomain:"xerckson-global-service.firebaseapp.com",projectId:"xerckson-global-service",storageBucket:"xerckson-global-service.firebasestorage.app",messagingSenderId:"372139979585",appId:"1:372139979585:web:69762377fbf519eb81e7c0"});
-const auth=getAuth(app);const $=id=>document.getElementById(id);let user=null;
-$("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(e){$("status").textContent="Login error: "+e.message}};
-$("logoutBtn").onclick=()=>signOut(auth);
-document.querySelectorAll(".testBtn").forEach(b=>b.onclick=async()=>{
- if(!user)return;document.querySelectorAll(".testBtn").forEach(x=>x.disabled=true);
- $("status").textContent="Ana gwada "+b.dataset.action+"...";$("out").textContent="...";
- try{const idToken=await user.getIdToken(true);
-  const payload={action:b.dataset.action,idToken};if(b.dataset.action==="plans")payload.network="01";
-  const r=await fetch(TEST_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
-  const d=await r.json();
-  if(b.dataset.action==="plans"&&Array.isArray(d.plans))d.plansCount=d.plans.length,d.plans=d.plans.slice(0,5);
-  $("out").textContent=JSON.stringify(d,null,2);$("status").textContent=b.dataset.action+" ya gama.";
- }catch(e){$("out").textContent="Error: "+e.message;$("status").textContent=""}
- finally{document.querySelectorAll(".testBtn").forEach(x=>x.disabled=false)}
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+/* FIREBASE CONFIG */
+const firebaseConfig = {
+  apiKey: "AIzaSyDakYFb2TXWb-Qp4wTwEy0vq69eHYOANZ0",
+  authDomain: "xerckson-global-service.firebaseapp.com",
+  projectId: "xerckson-global-service"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const $ = id => document.getElementById(id);
+
+function show(data) {
+  $("out").textContent =
+    typeof data === "string"
+      ? data
+      : JSON.stringify(data, null, 2);
+}
+
+function message(text) {
+  $("statusMessage").textContent = text;
+}
+
+function backendUrl() {
+  const value = $("backendUrl").value.trim();
+
+  let parsed;
+
+  try {
+    parsed = new URL(value);
+  } catch {
+    throw new Error("Invalid backend URL");
+  }
+
+  if (
+    parsed.protocol !== "https:" ||
+    parsed.hostname !== "script.google.com" ||
+    !parsed.pathname.endsWith("/exec")
+  ) {
+    throw new Error("Use the correct Google Apps Script TEST /exec URL");
+  }
+
+  return value;
+}
+
+async function withButton(buttonId, task) {
+  const button = $(buttonId);
+
+  if (button.disabled) return;
+
+  button.disabled = true;
+
+  try {
+    await task();
+  } catch (error) {
+    message("Request failed");
+    show(error.message || "Unknown error");
+  } finally {
+    button.disabled = false;
+  }
+}
+
+/* BACKEND POST */
+async function post(action, extra = {}) {
+  const user = auth.currentUser;
+
+  if (!user) {
+    throw new Error("Please login first");
+  }
+
+  const idToken = await user.getIdToken();
+
+  const response = await fetch(backendUrl(), {
+    method: "POST",
+    headers: {
+      "Content-Type": "text/plain;charset=utf-8"
+    },
+    body: JSON.stringify({
+      action,
+      idToken,
+      ...extra
+    })
+  });
+
+  if (!response.ok) {
+    throw new Error("Backend HTTP error: " + response.status);
+  }
+
+  return await response.json();
+}
+
+/* HEALTH CHECK */
+$("healthBtn").onclick = () =>
+  withButton("healthBtn", async () => {
+    message("Checking backend...");
+
+    const response = await fetch(
+      backendUrl() + "?action=health",
+      { method: "GET" }
+    );
+
+    if (!response.ok) {
+      throw new Error("Health HTTP error: " + response.status);
+    }
+
+    const data = await response.json();
+
+    show(data);
+
+    if (
+      data.success === true &&
+      data.version === "4.4" &&
+      data.mode === "TEST_STRICT_READ_ONLY" &&
+      data.readOnly === true
+    ) {
+      message("HEALTH PASSED — TEST v4.4");
+    } else {
+      message("Unexpected backend response. Check the result.");
+    }
+  });
+
+/* LOGIN */
+$("loginBtn").onclick = () =>
+  withButton("loginBtn", async () => {
+    message("Signing in...");
+
+    const email = $("email").value.trim();
+    const password = $("password").value;
+
+    if (!email || !password) {
+      throw new Error("Enter email and password");
+    }
+
+    await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    message("Login successful");
+    show("Login successful. You can now test your wallet.");
+  });
+
+/* AUTH STATE */
+onAuthStateChanged(auth, user => {
+  $("authCard").classList.toggle("hidden", !!user);
+  $("appCard").classList.toggle("hidden", !user);
+
+  if (user) {
+    message("Authenticated. TEST access will still be checked by backend.");
+  } else {
+    message("Please login.");
+  }
 });
 
-const REQUEST_ID="SBX20261229B1";
-async function post(payload){
- const idToken=await user.getIdToken(true);
- const r=await fetch(TEST_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...payload,idToken})});
- return await r.json();
-}
-$("buyBtn").onclick=async()=>{
- if(!user)return;
- const phone=$("phone").value.replace(/\s+/g,"");
- if(!/^0[789]\d{9}$/.test(phone)){$("status").textContent="Sa lambar waya mai lamba 11 daidai.";return}
- const planCode=$("plan").value;const amount=planCode==="38"?"₦120":"₦360";if(!confirm("Sandbox Buy?\nMTN plan "+planCode+"\nPhone: "+phone+"\nAmount: "+amount+"\nRequest ID: "+REQUEST_ID))return;
- $("buyBtn").disabled=true;$("status").textContent="Ana tura sandboxBuyData...";$("out").textContent="...";
- try{
-  const d=await post({action:"sandboxBuyData",networkId:"01",planCode,phone,requestId:REQUEST_ID});
-  $("out").textContent=JSON.stringify(d,null,2);$("status").textContent="sandboxBuyData ya gama.";
-  if(!(d.definitiveNoSend===true)){$("buyBtn").textContent="Buy an kulle - duba Status"}
-  else{$("buyBtn").disabled=false}
- }catch(e){
-  $("out").textContent="Error: "+e.message+"\nKada ka sake danna Buy. Duba Order Status.";
-  $("status").textContent="Sakamakon bai tabbata ba.";
- }
+/* WALLET */
+$("walletBtn").onclick = () =>
+  withButton("walletBtn", async () => {
+    message("Reading TEST wallet...");
+
+    const data = await post("getWallet");
+
+    show(data);
+
+    if (data.success === true && typeof data.balance === "number") {
+      message("WALLET TEST PASSED");
+    } else {
+      message("Wallet response needs inspection.");
+    }
+  });
+
+/* LOCAL ORDER STATUS */
+$("statusBtn").onclick = () =>
+  withButton("statusBtn", async () => {
+    const requestId = $("requestId").value.trim();
+
+    if (!requestId) {
+      throw new Error("Enter an existing TEST RequestID");
+    }
+
+    message("Checking local TEST order...");
+
+    const data = await post("orderStatus", { requestId });
+
+    show(data);
+
+    if (
+      data.success === true &&
+      data.status === "PENDING_RECONCILIATION" &&
+      data.isVerifiedFinalStatus === false &&
+      data.providerQueried === false
+    ) {
+      message("LOCAL ORDER TEST PASSED");
+    } else {
+      message("Order response needs inspection.");
+    }
+  });
+
+/* BLOCKED PURCHASE TEST */
+$("blockedBtn").onclick = () =>
+  withButton("blockedBtn", async () => {
+    message("Checking that buyData is blocked...");
+
+    const response = await fetch(backendUrl(), {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        action: "buyData"
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error("Backend HTTP error: " + response.status);
+    }
+
+    const data = await response.json();
+
+    show(data);
+
+    if (
+      data.success === false &&
+      data.status === "BLOCKED" &&
+      data.definitiveNoSend === true
+    ) {
+      message("BLOCK TEST PASSED — PURCHASE DISABLED");
+    } else {
+      message("Unexpected blocked-action response.");
+    }
+  });
+
+/* LOGOUT */
+$("logoutBtn").onclick = async () => {
+  try {
+    await signOut(auth);
+    show("Logged out successfully.");
+    message("Logged out.");
+  } catch (error) {
+    show(error.message);
+  }
 };
-$("statusBtn").onclick=async()=>{
- if(!user)return;$("statusBtn").disabled=true;$("status").textContent="Ana duba order status...";$("out").textContent="...";
- try{const d=await post({action:"sandboxOrderStatus",requestId:REQUEST_ID});
-  $("out").textContent=JSON.stringify(d,null,2);$("status").textContent="sandboxOrderStatus ya gama.";
- }catch(e){$("out").textContent="Error: "+e.message;$("status").textContent=""}
- finally{$("statusBtn").disabled=false}
-};
-onAuthStateChanged(auth,u=>{user=u;$("loginBox").classList.toggle("hidden",!!u);$("userBox").classList.toggle("hidden",!u);if(u)$("userEmail").textContent=u.email});
-</script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
+</script>
+
+</body>
+</html>
