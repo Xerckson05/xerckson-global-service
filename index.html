@@ -21,15 +21,15 @@
 }
 </style><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Xerckson TEST v45 Sandbox</title>
+<title>Xerckson TEST v46 Sandbox</title>
 <style>body{font-family:Arial,sans-serif;background:#0a1f44;color:#fff;margin:0;padding:16px}
 .card{background:#10295c;border:1px solid #d4af37;border-radius:14px;padding:16px;margin:0 auto 16px;max-width:640px}
 h1{color:#d4af37;font-size:21px;text-align:center}input{width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:8px;font-size:16px}
 button{background:#d4af37;color:#0a1f44;border:0;padding:12px 14px;border-radius:8px;font-weight:bold;margin:6px 4px 6px 0}
 button:disabled{opacity:.45}.hidden{display:none}pre{white-space:pre-wrap;word-break:break-word;background:#081737;padding:12px;border-radius:8px;max-height:55vh;overflow:auto}
 .muted{color:#c9d4ee}</style></head><body>
-<div class="card"><h1>XERCKSON GLOBAL SERVICE<br>TEST v45 SANDBOX</h1>
-<p class="muted" style="text-align:center">Sandbox kawai. MTN plan 38, ₦120. Kada ka danna Buy sai an ce ka danna.</p>
+<div class="card"><h1>XERCKSON GLOBAL SERVICE<br>TEST v46 SANDBOX</h1>
+<p class="muted" style="text-align:center">Sandbox kawai. Kada ka danna Buy sai an ce ka danna.</p>
 <div id="loginBox"><input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Password">
 <button id="loginBtn">Login</button></div>
 <div id="userBox" class="hidden"><p id="userEmail"></p>
@@ -37,9 +37,13 @@ button:disabled{opacity:.45}.hidden{display:none}pre{white-space:pre-wrap;word-b
 <button class="testBtn" data-action="sandboxWallet">2. Sandbox Wallet</button>
 <button class="testBtn" data-action="sandboxNetworks">3. Sandbox Networks</button>
 <button class="testBtn" data-action="plans">4. MTN Plans</button>
-<p><b>Request ID:</b> SBX20261229A1</p>
+<p><b>Request ID:</b> SBX20261229B1</p>
+<select id="plan" style="width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:8px;font-size:16px">
+<option value="38">MTN 110MB Daily Awoof - ₦120</option>
+<option value="2">MTN 500MB Weekly SME - ₦360</option>
+</select>
 <input id="phone" inputmode="numeric" maxlength="11" placeholder="MTN phone number, misali 0803...">
-<button id="buyBtn">5. Sandbox Buy ₦120</button>
+<button id="buyBtn">5. Sandbox Buy</button>
 <button id="statusBtn">6. Order Status</button>
 <button id="logoutBtn">Logout</button></div>
 <p id="status"></p><pre id="out">Sakamakon gwaji zai bayyana a nan.</pre></div>
@@ -64,7 +68,7 @@ document.querySelectorAll(".testBtn").forEach(b=>b.onclick=async()=>{
  finally{document.querySelectorAll(".testBtn").forEach(x=>x.disabled=false)}
 });
 
-const REQUEST_ID="SBX20261229A1";
+const REQUEST_ID="SBX20261229B1";
 async function post(payload){
  const idToken=await user.getIdToken(true);
  const r=await fetch(TEST_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...payload,idToken})});
@@ -74,10 +78,10 @@ $("buyBtn").onclick=async()=>{
  if(!user)return;
  const phone=$("phone").value.replace(/\s+/g,"");
  if(!/^0[789]\d{9}$/.test(phone)){$("status").textContent="Sa lambar waya mai lamba 11 daidai.";return}
- if(!confirm("Sandbox Buy?\nMTN plan 38\nPhone: "+phone+"\nAmount: ₦120\nRequest ID: "+REQUEST_ID))return;
+ const planCode=$("plan").value;const amount=planCode==="38"?"₦120":"₦360";if(!confirm("Sandbox Buy?\nMTN plan "+planCode+"\nPhone: "+phone+"\nAmount: "+amount+"\nRequest ID: "+REQUEST_ID))return;
  $("buyBtn").disabled=true;$("status").textContent="Ana tura sandboxBuyData...";$("out").textContent="...";
  try{
-  const d=await post({action:"sandboxBuyData",networkId:"01",planCode:"38",phone,requestId:REQUEST_ID});
+  const d=await post({action:"sandboxBuyData",networkId:"01",planCode,phone,requestId:REQUEST_ID});
   $("out").textContent=JSON.stringify(d,null,2);$("status").textContent="sandboxBuyData ya gama.";
   if(!(d.definitiveNoSend===true)){$("buyBtn").textContent="Buy an kulle - duba Status"}
   else{$("buyBtn").disabled=false}
