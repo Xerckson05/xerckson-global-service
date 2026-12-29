@@ -21,15 +21,15 @@
 }
 </style><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Xerckson TEST v44 Read-Only</title>
+<title>Xerckson TEST v45 Sandbox</title>
 <style>body{font-family:Arial,sans-serif;background:#0a1f44;color:#fff;margin:0;padding:16px}
 .card{background:#10295c;border:1px solid #d4af37;border-radius:14px;padding:16px;margin:0 auto 16px;max-width:640px}
 h1{color:#d4af37;font-size:21px;text-align:center}input{width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:8px;font-size:16px}
 button{background:#d4af37;color:#0a1f44;border:0;padding:12px 14px;border-radius:8px;font-weight:bold;margin:6px 4px 6px 0}
 button:disabled{opacity:.45}.hidden{display:none}pre{white-space:pre-wrap;word-break:break-word;background:#081737;padding:12px;border-radius:8px;max-height:55vh;overflow:auto}
 .muted{color:#c9d4ee}</style></head><body>
-<div class="card"><h1>XERCKSON GLOBAL SERVICE<br>TEST v44 READ-ONLY</h1>
-<p class="muted" style="text-align:center">Babu Buy. Babu funding. Gwajin karatu kawai.</p>
+<div class="card"><h1>XERCKSON GLOBAL SERVICE<br>TEST v45 SANDBOX</h1>
+<p class="muted" style="text-align:center">Sandbox kawai. MTN plan 38, ₦120. Kada ka danna Buy sai an ce ka danna.</p>
 <div id="loginBox"><input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Password">
 <button id="loginBtn">Login</button></div>
 <div id="userBox" class="hidden"><p id="userEmail"></p>
@@ -37,6 +37,10 @@ button:disabled{opacity:.45}.hidden{display:none}pre{white-space:pre-wrap;word-b
 <button class="testBtn" data-action="sandboxWallet">2. Sandbox Wallet</button>
 <button class="testBtn" data-action="sandboxNetworks">3. Sandbox Networks</button>
 <button class="testBtn" data-action="plans">4. MTN Plans</button>
+<p><b>Request ID:</b> SBX20261229A1</p>
+<input id="phone" inputmode="numeric" maxlength="11" placeholder="MTN phone number, misali 0803...">
+<button id="buyBtn">5. Sandbox Buy ₦120</button>
+<button id="statusBtn">6. Order Status</button>
 <button id="logoutBtn">Logout</button></div>
 <p id="status"></p><pre id="out">Sakamakon gwaji zai bayyana a nan.</pre></div>
 <script type="module">
@@ -59,5 +63,35 @@ document.querySelectorAll(".testBtn").forEach(b=>b.onclick=async()=>{
  }catch(e){$("out").textContent="Error: "+e.message;$("status").textContent=""}
  finally{document.querySelectorAll(".testBtn").forEach(x=>x.disabled=false)}
 });
+
+const REQUEST_ID="SBX20261229A1";
+async function post(payload){
+ const idToken=await user.getIdToken(true);
+ const r=await fetch(TEST_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...payload,idToken})});
+ return await r.json();
+}
+$("buyBtn").onclick=async()=>{
+ if(!user)return;
+ const phone=$("phone").value.replace(/\s+/g,"");
+ if(!/^0[789]\d{9}$/.test(phone)){$("status").textContent="Sa lambar waya mai lamba 11 daidai.";return}
+ if(!confirm("Sandbox Buy?\nMTN plan 38\nPhone: "+phone+"\nAmount: ₦120\nRequest ID: "+REQUEST_ID))return;
+ $("buyBtn").disabled=true;$("status").textContent="Ana tura sandboxBuyData...";$("out").textContent="...";
+ try{
+  const d=await post({action:"sandboxBuyData",networkId:"01",planCode:"38",phone,requestId:REQUEST_ID});
+  $("out").textContent=JSON.stringify(d,null,2);$("status").textContent="sandboxBuyData ya gama.";
+  if(!(d.definitiveNoSend===true)){$("buyBtn").textContent="Buy an kulle - duba Status"}
+  else{$("buyBtn").disabled=false}
+ }catch(e){
+  $("out").textContent="Error: "+e.message+"\nKada ka sake danna Buy. Duba Order Status.";
+  $("status").textContent="Sakamakon bai tabbata ba.";
+ }
+};
+$("statusBtn").onclick=async()=>{
+ if(!user)return;$("statusBtn").disabled=true;$("status").textContent="Ana duba order status...";$("out").textContent="...";
+ try{const d=await post({action:"sandboxOrderStatus",requestId:REQUEST_ID});
+  $("out").textContent=JSON.stringify(d,null,2);$("status").textContent="sandboxOrderStatus ya gama.";
+ }catch(e){$("out").textContent="Error: "+e.message;$("status").textContent=""}
+ finally{$("statusBtn").disabled=false}
+};
 onAuthStateChanged(auth,u=>{user=u;$("loginBox").classList.toggle("hidden",!!u);$("userBox").classList.toggle("hidden",!u);if(u)$("userEmail").textContent=u.email});
 </script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
