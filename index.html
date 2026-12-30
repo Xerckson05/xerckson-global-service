@@ -1,58 +1,252 @@
-<!DOCTYPE html><html lang="ha"><head><style>
-@font-face {
-  font-family: "Optimistic";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Optimistic Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
-}
-:where(html) {
-  font-family: "Optimistic", system-ui, sans-serif;
-}
-:where(code, pre, kbd, samp) {
-  font-family: "Optimistic Mono", ui-monospace, monospace;
-}
-</style><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Xerckson LIVE Probe Admin</title>
-<style>body{font-family:sans-serif;background:#0a1f44;color:#fff;margin:0;padding:16px}
-input,button{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:0;box-sizing:border-box}
-button{background:#d4af37;font-weight:bold}pre{background:#000;color:#0f0;padding:12px;white-space:pre-wrap;word-break:break-word;border-radius:8px;min-height:120px}
-.warn{color:#ffd966}</style></head><body>
-<h2>XERCKSON LIVE v1.7.3 PROBE</h2>
-<p class="warn">Admin only. READ-ONLY. Babu purchase.</p>
-<input id="url" placeholder="LIVE v1.7.3 Web App URL (/exec)">
-<input id="email" type="email" placeholder="Admin email">
-<input id="pass" type="password" placeholder="Password">
-<button id="login">Login</button>
-<button data-a="providerHealth">1. Provider Health</button>
-<button data-a="providerWallet">2. Provider Wallet</button>
-<button data-a="networks">3. Networks</button>
-<button data-a="plans">4. Plans</button>
-<pre id="out">Ba a yi login ba.</pre>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1f44">
+<title>Xerckson Global Service</title>
+<style>
+:root{--navy:#0a1f44;--navy2:#10295c;--gold:#d4af37;--gold2:#f0d77a;--white:#fff;--muted:#aebbd4;--panel:#112b5b;--line:#294675;--bg:#071832;--green:#36c98f;--red:#ff7373;--shadow:0 14px 35px #020b1d66}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.5 Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}button:disabled{opacity:.48;cursor:not-allowed}.hidden{display:none!important}.muted{color:var(--muted)}.gold{color:var(--gold)}.small{font-size:12px}.brand{font-weight:900;letter-spacing:.7px}.brand span{color:var(--gold)}
+.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 20% 10%,#1b3c72 0,transparent 35%),var(--bg)}.auth-card{width:min(100%,430px);background:var(--navy2);border:1px solid var(--gold);border-radius:22px;padding:28px;box-shadow:var(--shadow)}.logo{width:58px;height:58px;border-radius:17px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-size:22px;font-weight:900;margin:0 auto 12px}.auth-card h1{text-align:center;margin:0;color:var(--gold);font-size:23px}.auth-card>p{text-align:center}.auth-tabs{display:flex;gap:8px;margin:22px 0}.auth-tabs button{flex:1;padding:11px;border-radius:10px;background:#0a1f44;color:var(--muted)}.auth-tabs button.active{background:var(--gold);color:var(--navy);font-weight:bold}.field{margin:13px 0}.field label{display:block;margin-bottom:6px;color:#dbe4f5;font-size:13px}.field input,.field select{width:100%;padding:13px;border-radius:10px;border:1px solid #49618a;background:#071832;color:#fff;outline:none}.field input:focus,.field select:focus{border-color:var(--gold)}.primary{background:var(--gold);color:var(--navy);font-weight:800;padding:12px 17px;border-radius:10px}.secondary{background:#1b3b70;color:#fff;padding:11px 15px;border-radius:10px;border:1px solid #46618f}.full{width:100%}.linkbtn{background:none;color:var(--gold);padding:5px}.notice{padding:11px 13px;border-radius:10px;background:#332d16;border:1px solid #79652a;color:#f7e5a6;font-size:13px;margin:12px 0}.status{min-height:22px;margin-top:12px;color:var(--gold2);font-size:13px;white-space:pre-wrap}
+.app{min-height:100vh}.topbar{height:70px;position:sticky;top:0;z-index:5;background:#091d3e;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px}.top-left{display:flex;align-items:center;gap:12px}.hamb{display:none;background:#173765;color:white;padding:9px 12px;border-radius:9px}.top-actions{display:flex;align-items:center;gap:10px}.avatar{width:37px;height:37px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:bold}.layout{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 70px)}.sidebar{background:#091d3e;border-right:1px solid var(--line);padding:20px 13px}.side-label{font-size:11px;letter-spacing:1.2px;color:#8295b8;margin:18px 12px 8px}.navbtn{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:transparent;color:#d6e0f3;padding:12px;border-radius:10px;margin:3px 0}.navbtn:hover,.navbtn.active{background:#193a70;color:var(--gold)}.navicon{width:22px;text-align:center}.main{padding:25px;max-width:1500px;width:100%;margin:auto}.welcome{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:22px}.welcome h1{font-size:25px;margin:0 0 5px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}.stat-label{color:var(--muted);font-size:13px}.stat-value{font-size:25px;font-weight:800;margin-top:8px}.stat-icon{font-size:21px;color:var(--gold)}.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 13px}.section-title h2{font-size:18px;margin:0;color:var(--gold)}.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.service{background:#0d2450;border:1px solid var(--line);border-radius:14px;padding:18px 12px;text-align:center;color:#fff;min-height:116px}.service .ico{font-size:26px;display:block;margin-bottom:7px}.service strong{display:block}.service small{color:var(--muted)}.service:disabled{opacity:.65}.two-col{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:600}.empty{text-align:center;padding:25px;color:var(--muted)}.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:#263e65;color:#dce6f8;font-size:11px}.pill.warn{color:#f6d879;background:#4a3c16}.pill.good{color:#80e3b8;background:#123e38}.pill.bad{color:#ff9a9a;background:#4b2029}.page{display:none}.page.active{display:block}.notice-card{border:1px dashed #8d7837;background:#292719;border-radius:13px;padding:15px;color:#f4e5aa}.quick-actions{display:flex;gap:9px;flex-wrap:wrap}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.admin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.admin-tile{background:#0d2450;border:1px solid var(--line);border-radius:13px;padding:17px}.admin-tile b{display:block;color:var(--gold);font-size:17px;margin:5px 0}.setting-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:14px 0;border-bottom:1px solid var(--line)}.footer-note{color:#8497b8;font-size:12px;text-align:center;margin:30px 0 10px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.services{grid-template-columns:repeat(3,minmax(0,1fr))}.admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hamb{display:block}.layout{grid-template-columns:1fr}.sidebar{position:fixed;z-index:10;top:70px;bottom:0;left:0;width:260px;transform:translateX(-105%);transition:.2s;box-shadow:var(--shadow);overflow:auto}.sidebar.open{transform:translateX(0)}.main{padding:18px 13px}.topbar{padding:0 13px}.two-col{grid-template-columns:1fr}.services{grid-template-columns:repeat(2,minmax(0,1fr))}.welcome h1{font-size:21px}.top-actions .user-email{display:none}}
+@media(max-width:430px){.grid{gap:9px}.panel{padding:14px}.stat-value{font-size:21px}.services{gap:9px}.service{padding:14px 7px}.admin-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}}
+body.light{--bg:#eef2f8;--white:#15233d;--muted:#61718d;--panel:#fff;--line:#d5deeb;--navy2:#fff;--navy:#0a1f44;--gold:#a9820c}.light .topbar,.light .sidebar{background:#fff}.light .navbtn{color:#203451}.light .field input,.light .field select{background:#f4f7fb;color:#14223a}.light .service,.light .admin-tile{background:#f5f7fb;color:#182943}.light .notice-card{background:#fff8df;color:#6b5514}
+</style>
+</head>
+<body>
+<section id="authScreen" class="auth-wrap">
+ <div class="auth-card">
+  <div class="logo">X</div><h1>XERCKSON <span class="gold">GLOBAL SERVICE</span></h1>
+  <p class="muted">Your digital services dashboard</p>
+  <div class="auth-tabs"><button id="showLogin" class="active" type="button">Login</button><button id="showSignup" type="button">Create Account</button></div>
+  <form id="loginForm">
+   <div class="field"><label>Email address</label><input id="loginEmail" type="email" autocomplete="email" required placeholder="Enter your email"></div>
+   <div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Enter password"></div>
+   <button class="primary full" id="loginBtn">Login to Account</button>
+   <p style="text-align:center"><button class="linkbtn" id="forgotBtn" type="button">Forgot password?</button></p>
+  </form>
+  <form id="signupForm" class="hidden">
+   <div class="field"><label>Full name</label><input id="signupName" required autocomplete="name" placeholder="Your full name"></div>
+   <div class="field"><label>Email address</label><input id="signupEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+   <div class="field"><label>Phone number (optional)</label><input id="signupPhone" type="tel" autocomplete="tel" placeholder="080xxxxxxxx"></div>
+   <div class="field"><label>Password (minimum 8 characters)</label><input id="signupPassword" type="password" minlength="8" required autocomplete="new-password" placeholder="Create password"></div>
+   <button class="primary full" id="signupBtn">Create Account</button>
+  </form>
+  <div class="notice">Account authentication is connected to Firebase. Wallet funding and service purchases are not enabled yet.</div>
+  <div id="authStatus" class="status"></div>
+ </div>
+</section>
+
+<div id="appScreen" class="app hidden">
+ <header class="topbar">
+  <div class="top-left"><button class="hamb" id="menuToggle" aria-label="Open menu">☰</button><div class="brand">XERCKSON <span>GLOBAL SERVICE</span></div></div>
+  <div class="top-actions"><span class="user-email muted" id="topEmail"></span><div class="avatar" id="avatar">X</div><button class="secondary" id="topLogout">Logout</button></div>
+ </header>
+ <div class="layout">
+  <aside class="sidebar" id="sidebar">
+   <div class="side-label">MAIN MENU</div>
+   <button class="navbtn active" data-page="dashboard"><span class="navicon">⌂</span>Dashboard</button>
+   <button class="navbtn" data-page="services"><span class="navicon">▦</span>Buy Services</button>
+   <button class="navbtn" data-page="wallet"><span class="navicon">◈</span>My Wallet</button>
+   <button class="navbtn" data-page="transactions"><span class="navicon">↔</span>Wallet Transactions</button>
+   <button class="navbtn" data-page="orders"><span class="navicon">▤</span>My Orders</button>
+   <button class="navbtn" data-page="referrals"><span class="navicon">♧</span>Referral & Commission</button>
+   <div class="side-label">ACCOUNT</div>
+   <button class="navbtn" data-page="profile"><span class="navicon">♙</span>My Profile</button>
+   <button class="navbtn" data-page="settings"><span class="navicon">⚙</span>Settings</button>
+   <div class="side-label">ADMINISTRATION</div>
+   <button class="navbtn" data-page="admin"><span class="navicon">▣</span>Admin Dashboard</button>
+   <button class="navbtn" id="sideLogout"><span class="navicon">⇥</span>Logout</button>
+  </aside>
+  <main class="main">
+   <section id="page-dashboard" class="page active">
+    <div class="welcome"><div><h1>Welcome, <span class="gold" id="welcomeName">Customer</span> 👋</h1><div class="muted">Manage your account and digital services.</div></div><span class="pill warn">LIVE PURCHASES DISABLED</span></div>
+    <div class="grid">
+     <div class="panel"><div class="stat-label">Wallet Balance</div><div class="stat-value gold">₦—</div><div class="small muted">Awaiting secure wallet integration</div></div>
+     <div class="panel"><div class="stat-label">Total Transactions</div><div class="stat-value">—</div><div class="small muted">Not connected</div></div>
+     <div class="panel"><div class="stat-label">Total Orders</div><div class="stat-value">—</div><div class="small muted">Not connected</div></div>
+     <div class="panel"><div class="stat-label">Referral Earnings</div><div class="stat-value">₦—</div><div class="small muted">Not connected</div></div>
+    </div>
+    <div class="section-title"><h2>Our Services</h2><button class="linkbtn" data-goto="services">View all</button></div>
+    <div class="services">
+     <button class="service" disabled><span class="ico">📶</span><strong>Buy Data</strong><small>Coming soon</small></button>
+     <button class="service" disabled><span class="ico">📱</span><strong>Airtime</strong><small>Coming soon</small></button>
+     <button class="service" disabled><span class="ico">📺</span><strong>Cable TV</strong><small>Coming soon</small></button>
+     <button class="service" disabled><span class="ico">💡</span><strong>Electricity</strong><small>Coming soon</small></button>
+     <button class="service" disabled><span class="ico">🎓</span><strong>Exam Pins</strong><small>Coming soon</small></button>
+     <button class="service" disabled><span class="ico">✉️</span><strong>Bulk SMS</strong><small>Coming soon</small></button>
+     <button class="service" disabled><span class="ico">🎟️</span><strong>Recharge PIN</strong><small>Coming soon</small></button>
+     <button class="service" disabled><span class="ico">🔁</span><strong>Airtime Swap</strong><small>Coming soon</small></button>
+    </div>
+    <div class="section-title"><h2>Recent Orders</h2><button class="linkbtn" data-goto="orders">View history</button></div>
+    <div class="panel"><div class="empty">Your recent orders will appear here when the order backend is connected.</div></div>
+   </section>
+
+   <section id="page-services" class="page">
+    <div class="welcome"><div><h1>Buy Services</h1><p class="muted">Choose a service to continue.</p></div></div>
+    <div class="services">
+     <button class="service" disabled><span class="ico">📶</span><strong>Data Bundles</strong><small>Not enabled</small></button>
+     <button class="service" disabled><span class="ico">📱</span><strong>Airtime Top-up</strong><small>Not enabled</small></button>
+     <button class="service" disabled><span class="ico">📺</span><strong>Cable Subscription</strong><small>Not enabled</small></button>
+     <button class="service" disabled><span class="ico">💡</span><strong>Electricity Bills</strong><small>Not enabled</small></button>
+     <button class="service" disabled><span class="ico">🎓</span><strong>Exam Pins</strong><small>Not enabled</small></button>
+     <button class="service" disabled><span class="ico">✉️</span><strong>Bulk SMS</strong><small>Not enabled</small></button>
+     <button class="service" disabled><span class="ico">🎟️</span><strong>Recharge PIN</strong><small>Not enabled</small></button>
+     <button class="service" disabled><span class="ico">🔁</span><strong>Airtime Swap</strong><small>Not enabled</small></button>
+    </div>
+    <div class="notice-card" style="margin-top:18px">Service purchase is disabled while the LIVE backend is in strict read-only mode. No payment or provider request will be sent from this page.</div>
+   </section>
+
+   <section id="page-wallet" class="page">
+    <div class="welcome"><div><h1>My Wallet</h1><p class="muted">Wallet information and funding options.</p></div></div>
+    <div class="panel"><div class="stat-label">Available Balance</div><div class="stat-value gold">₦—</div><p class="muted">Secure wallet balance connection is pending.</p><div class="quick-actions"><button class="primary" disabled>Fund Wallet — Coming Soon</button><button class="secondary" disabled>Withdraw — Not Available</button></div></div>
+    <div class="section-title"><h2>Funding Methods</h2></div><div class="panel"><p>Paystack payment integration will be added after account approval and secure backend verification.</p><span class="pill warn">PAYMENTS NOT ENABLED</span></div>
+   </section>
+
+   <section id="page-transactions" class="page">
+    <div class="welcome"><div><h1>Wallet Transactions</h1><p class="muted">View wallet funding, debits, credits and refunds.</p></div></div>
+    <div class="panel"><div class="table-wrap"><table><thead><tr><th>Reference</th><th>Type</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody><tr><td colspan="5" class="empty">Transaction records will display after secure wallet-ledger integration.</td></tr></tbody></table></div></div>
+   </section>
+
+   <section id="page-orders" class="page">
+    <div class="welcome"><div><h1>My Orders</h1><p class="muted">Track your service orders and their status.</p></div></div>
+    <div class="quick-actions" style="margin-bottom:14px"><span class="pill warn">Pending: —</span><span class="pill good">Successful: —</span><span class="pill bad">Failed: —</span></div>
+    <div class="panel"><div class="table-wrap"><table><thead><tr><th>Order ID</th><th>Service</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead><tbody><tr><td colspan="5" class="empty">Your order history will appear here after backend integration.</td></tr></tbody></table></div></div>
+   </section>
+
+   <section id="page-referrals" class="page">
+    <div class="welcome"><div><h1>Referral & Commission</h1><p class="muted">Invite customers and view referral rewards.</p></div></div>
+    <div class="grid"><div class="panel"><div class="stat-label">Referral Code</div><div class="stat-value">—</div></div><div class="panel"><div class="stat-label">Total Referrals</div><div class="stat-value">—</div></div><div class="panel"><div class="stat-label">Commission Earned</div><div class="stat-value">₦—</div></div><div class="panel"><div class="stat-label">Available Commission</div><div class="stat-value">₦—</div></div></div>
+    <div class="notice-card" style="margin-top:16px">Referral tracking and commission payouts will remain unavailable until the backend ledger and rules are implemented.</div>
+   </section>
+
+   <section id="page-profile" class="page">
+    <div class="welcome"><div><h1>My Profile</h1><p class="muted">Your Firebase account information.</p></div></div>
+    <div class="panel"><div class="form-row"><div class="field"><label>Display name</label><input id="profileName" readonly></div><div class="field"><label>Email address</label><input id="profileEmail" readonly></div><div class="field"><label>Firebase User ID</label><input id="profileUid" readonly></div><div class="field"><label>Email verification</label><input id="profileVerified" readonly></div></div><p class="muted small">Profile editing and phone verification will be enabled through a verified account backend.</p><button class="secondary" id="sendVerifyBtn">Send verification email</button></div>
+   </section>
+
+   <section id="page-settings" class="page">
+    <div class="welcome"><div><h1>Settings</h1><p class="muted">Manage your display and account preferences.</p></div></div>
+    <div class="panel"><div class="setting-row"><div><b>Appearance</b><div class="muted small">Switch between dark and light mode.</div></div><button class="secondary" id="themeBtn">Toggle theme</button></div><div class="setting-row"><div><b>Password</b><div class="muted small">Send a password reset link to your email.</div></div><button class="secondary" id="resetPasswordBtn">Reset password</button></div><div class="setting-row"><div><b>Sign out</b><div class="muted small">Securely sign out of this account.</div></div><button class="primary" id="settingsLogout">Logout</button></div></div>
+   </section>
+
+   <section id="page-admin" class="page">
+    <div class="welcome"><div><h1>Admin Dashboard</h1><p class="muted">Administration workspace — backend connection pending.</p></div><span class="pill warn">ADMIN ACTIONS DISABLED</span></div>
+    <div class="notice-card">This page is a frontend layout only. It does not grant admin permission. Admin access and every admin action must be verified by the server using Firebase UID allowlists and role checks. Do not rely on hiding this page in the browser for security.</div>
+    <div class="section-title"><h2>Management Overview</h2></div>
+    <div class="admin-grid">
+     <div class="admin-tile">👥 Customer Management<b>— Customers</b><span class="muted small">Search, view and manage customer accounts.</span></div>
+     <div class="admin-tile">📋 Approve & Manage Orders<b>— Orders</b><span class="muted small">Review and manage service requests.</span></div>
+     <div class="admin-tile">💳 Wallet Transactions<b>₦—</b><span class="muted small">Review credits, debits and reconciliation.</span></div>
+     <div class="admin-tile">📈 Sales Reports<b>₦— Sales</b><span class="muted small">Daily, weekly and monthly sales.</span></div>
+     <div class="admin-tile">💰 Profit Reports<b>₦— Profit</b><span class="muted small">Verified revenue, cost and profit reports.</span></div>
+     <div class="admin-tile">⏳ Pending Orders<b>— Pending</b><span class="muted small">Orders awaiting processing or review.</span></div>
+     <div class="admin-tile">✅ Successful Orders<b>— Successful</b><span class="muted small">Provider-confirmed completed orders.</span></div>
+     <div class="admin-tile">❌ Failed Orders<b>— Failed</b><span class="muted small">Failed and reconciled orders.</span></div>
+     <div class="admin-tile">⚙️ System Settings<b>Not connected</b><span class="muted small">Service controls, pricing, markup and security.</span></div>
+    </div>
+    <div class="section-title"><h2>Admin Tables</h2></div>
+    <div class="panel"><h3>Customer Management</h3><div class="empty">Customer records require a protected admin API.</div><hr style="border-color:var(--line)"><h3>Order Approval & Management</h3><div class="empty">No approve, reject, refund or status-change action is connected.</div><hr style="border-color:var(--line)"><h3>System Settings</h3><div class="empty">Settings changes are disabled until server-side validation and audit logging are implemented.</div></div>
+   </section>
+   <div class="footer-note">© Xerckson Global Service · Secure VTU Platform</div>
+  </main>
+ </div>
+</div>
+
 <script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import{getAuth,signInWithEmailAndPassword}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-const app=initializeApp({apiKey:"AIzaSyDakYFb2TXWb-Qp4wTwEy0vq69eHYOANZ0",authDomain:"xerckson-global-service.firebaseapp.com",projectId:"xerckson-global-service",storageBucket:"xerckson-global-service.firebasestorage.app",messagingSenderId:"372139979585",appId:"1:372139979585:web:69762377fbf519eb81e7c0"});
-const auth=getAuth(app),out=document.getElementById("out"),urlEl=document.getElementById("url");
-urlEl.value=localStorage.getItem("probeUrl")||"";
-document.getElementById("login").onclick=async()=>{try{
- const c=await signInWithEmailAndPassword(auth,document.getElementById("email").value.trim(),document.getElementById("pass").value);
- out.textContent="Login ya yi: "+c.user.email;}catch(e){out.textContent="Login error: "+e.code;}};
-document.querySelectorAll("[data-a]").forEach(b=>b.onclick=async()=>{
- if(!auth.currentUser){out.textContent="Yi login tukuna.";return;}
- const url=urlEl.value.trim();if(!url.endsWith("/exec")){out.textContent="URL ba daidai ba.";return;}
- localStorage.setItem("probeUrl",url);out.textContent="Ana jira: "+b.dataset.a+" ...";
- try{const t=await auth.currentUser.getIdToken();
-  const r=await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
-   body:JSON.stringify({action:b.dataset.a,idToken:t})});
-  out.textContent=JSON.stringify(await r.json(),null,2);}
- catch(e){out.textContent="Error: "+e.message;}});
-</script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,sendEmailVerification,updateProfile,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+/* Firebase web config from the existing Xerckson TEST frontend.
+   Firebase web API keys identify the project; never put private provider keys here. */
+const firebaseConfig={
+ apiKey:"AIzaSyDakYFb2TXWb-Qp4wTwEy0vq69eHYOANZ0",
+ authDomain:"xerckson-global-service.firebaseapp.com",
+ projectId:"xerckson-global-service",
+ storageBucket:"xerckson-global-service.firebasestorage.app",
+ messagingSenderId:"372139979585",
+ appId:"1:372139979585:web:69762377fbf519eb81e7c0"
+};
+const app=initializeApp(firebaseConfig),auth=getAuth(app);
+const $=id=>document.getElementById(id);
+let currentUser=null,authBusy=false;
+function authMessage(msg){$("authStatus").textContent=msg||""}
+function setAuthBusy(v){authBusy=v;["loginBtn","signupBtn","forgotBtn"].forEach(id=>{if($(id))$(id).disabled=v})}
+function showAuth(mode){
+ const login=mode==="login";
+ $("loginForm").classList.toggle("hidden",!login);
+ $("signupForm").classList.toggle("hidden",login);
+ $("showLogin").classList.toggle("active",login);
+ $("showSignup").classList.toggle("active",!login);
+ authMessage("");
+}
+$("showLogin").addEventListener("click",()=>showAuth("login"));
+$("showSignup").addEventListener("click",()=>showAuth("signup"));
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(authBusy)return;setAuthBusy(true);authMessage("Signing in...");
+ try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);authMessage("Login successful.");}
+ catch(err){authMessage("Login failed: "+(err.code||err.message));}
+ finally{setAuthBusy(false)}
+});
+$("signupForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(authBusy)return;setAuthBusy(true);authMessage("Creating account...");
+ try{
+  const name=$("signupName").value.trim(),email=$("signupEmail").value.trim(),password=$("signupPassword").value;
+  if(password.length<8)throw new Error("Password must contain at least 8 characters.");
+  const cred=await createUserWithEmailAndPassword(auth,email,password);
+  await updateProfile(cred.user,{displayName:name});
+  try{await sendEmailVerification(cred.user)}catch(_){}
+  authMessage("Account created. Check your email for verification.");
+ }catch(err){authMessage("Registration failed: "+(err.code||err.message));}
+ finally{setAuthBusy(false)}
+});
+async function resetPassword(){
+ const email=($("loginEmail").value||currentUser?.email||"").trim();
+ if(!email){authMessage("Enter your email address first.");return}
+ try{await sendPasswordResetEmail(auth,email);authMessage("Password reset email sent. Check your inbox.");}
+ catch(err){authMessage("Password reset failed: "+(err.code||err.message));}
+}
+$("forgotBtn").addEventListener("click",resetPassword);
+$("resetPasswordBtn").addEventListener("click",async()=>{try{await resetPassword();alert($("authStatus").textContent)}catch(e){alert(e.message)}});
+$("sendVerifyBtn").addEventListener("click",async()=>{
+ if(!currentUser)return;
+ try{await sendEmailVerification(currentUser);alert("Verification email sent.")}
+ catch(e){alert("Could not send verification email: "+(e.code||e.message))}
+});
+async function logout(){try{await signOut(auth)}catch(e){alert("Logout failed: "+(e.code||e.message))}}
+["topLogout","sideLogout","settingsLogout"].forEach(id=>$(id).addEventListener("click",logout));
+function showPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const page=$("page-"+name);if(page)page.classList.add("active");
+ document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ $("sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.goto)));
+$("menuToggle").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
+$("themeBtn").addEventListener("click",()=>document.body.classList.toggle("light"));
+onAuthStateChanged(auth,user=>{
+ currentUser=user;
+ $("authScreen").classList.toggle("hidden",!!user);
+ $("appScreen").classList.toggle("hidden",!user);
+ if(user){
+  const name=user.displayName||user.email?.split("@")[0]||"Customer";
+  $("welcomeName").textContent=name;
+  $("topEmail").textContent=user.email||"";
+  $("avatar").textContent=(name[0]||"X").toUpperCase();
+  $("profileName").value=user.displayName||"Not set";
+  $("profileEmail").value=user.email||"";
+  $("profileUid").value=user.uid;
+  $("profileVerified").value=user.emailVerified?"Verified":"Not verified";
+  showPage("dashboard");
+ }else{
+  $("loginPassword").value="";
+  showAuth("login");
+ }
+});
+</script>
+</body>
+</html>
