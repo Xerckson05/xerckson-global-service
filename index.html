@@ -1,440 +1,209 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111318">
 <title>Xerckson Global Service</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 Arial,sans-serif;background:#f7f8fa;color:#111318}
-.hidden{display:none!important}.muted{color:#68707d}.red{color:#e50924}.small{font-size:12px}
-button,input,select{font:inherit}button{cursor:pointer;border:0}button:disabled{opacity:.5;cursor:not-allowed}
-.primary{background:linear-gradient(115deg,#ff4058,#e50924 60%,#bd001c);color:#fff;font-weight:800;padding:13px 18px;border-radius:14px;box-shadow:0 8px 20px rgba(229,9,36,.22)}
-.secondary{background:linear-gradient(120deg,#252832,#111318);color:#fff;padding:12px 16px;border-radius:14px}
-.full{width:100%}.linkbtn{background:none;color:#d50927;padding:5px}
-.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 12% 8%,rgba(229,9,36,.12),transparent 34%),#f5f6f8}
-.auth-card{width:min(100%,430px);background:#fff;border:1px solid #e2e4e9;border-top:5px solid #e50924;border-radius:25px;padding:28px;box-shadow:0 22px 55px rgba(17,19,24,.13)}
-.logo{width:58px;height:58px;border-radius:17px;background:linear-gradient(135deg,#ff5268,#e50924 65%,#a90019);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:900;margin:0 auto 12px}
-.auth-card h1{text-align:center;margin:0;font-size:22px}.auth-card>p{text-align:center}
-.auth-tabs{display:flex;gap:8px;margin:22px 0}.auth-tabs button{flex:1;padding:11px;border-radius:12px;background:#f0f1f4;color:#30343c;border:1px solid #dfe2e7}
-.auth-tabs button.active{background:#e50924;color:#fff;font-weight:bold}
-.field{margin:13px 0}.field label{display:block;margin-bottom:6px;font-size:13px}
-.field input,.field select{width:100%;padding:13px;border-radius:12px;border:1px solid #cfd3da;background:#fff;outline:none}
-.field input:focus,.field select:focus{border-color:#e50924;box-shadow:0 0 0 3px rgba(229,9,36,.11)}
-.notice{padding:11px 13px;border-radius:14px;background:#fff1f2;border:1px solid #ffc2ca;color:#7e1424;font-size:13px;margin:12px 0}
-.status{min-height:22px;margin-top:12px;color:#b00020;font-size:13px;white-space:pre-wrap}
-.topbar{height:70px;position:sticky;top:0;z-index:5;background:linear-gradient(105deg,#111318,#252832 62%,#3a2027);color:#fff;border-bottom:3px solid #e50924;display:flex;align-items:center;justify-content:space-between;padding:0 18px}
-.brand{font-weight:900;letter-spacing:.7px}.brand span{color:#ff344e}
-.top-left{display:flex;align-items:center;gap:12px}.hamb{display:none;background:#e50924;color:#fff;padding:9px 12px;border-radius:9px}
-.top-actions{display:flex;align-items:center;gap:10px}.avatar{width:37px;height:37px;border-radius:50%;background:#e50924;color:#fff;display:grid;place-items:center;font-weight:bold}
-.layout{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 70px)}
-.sidebar{background:linear-gradient(180deg,#17191f,#242730);color:#fff;padding:20px 13px}
-.side-label{font-size:11px;letter-spacing:1.2px;color:#9aa3b2;margin:18px 12px 8px}
-.navbtn{width:100%;display:flex;gap:12px;text-align:left;background:transparent;color:#e9ebef;padding:12px;border-radius:13px;margin:3px 0;border:1px solid transparent}
-.navbtn:hover,.navbtn.active{background:rgba(229,9,36,.28);color:#fff;border-color:rgba(255,75,97,.45);box-shadow:inset 4px 0 #e50924}
-.main{padding:25px;max-width:1300px;width:100%;margin:auto}
-.page{display:none}.page.active{display:block}
-.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:22px;flex-wrap:wrap}
-.welcome h1{font-size:25px;margin:0 0 5px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-.panel{background:linear-gradient(145deg,#fff,#f7f8fa);border:1px solid #e1e3e8;border-radius:21px;padding:18px;box-shadow:0 12px 30px rgba(18,22,30,.08)}
-.stat-label{color:#68707d;font-size:13px}.stat-value{font-size:25px;font-weight:800;margin-top:8px}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin:24px 0 13px}
-.section-title h2{font-size:18px;margin:0;color:#e50924}
-.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.service{background:linear-gradient(145deg,#fff,#fff0f2);border:1px solid #e1e3e8;border-radius:20px;padding:18px 12px;text-align:center;color:#17191f;min-height:116px;position:relative;overflow:hidden}
-.service:before{content:"";position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,#e50924,#ff6b35,#17191f)}
-.service .ico{font-size:26px;display:block;margin-bottom:7px}.service strong{display:block}.service small{color:#68707d}
-.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:#fff1dc;color:#8a4b00;font-size:11px;font-weight:700}
-.pill.ok{background:#e7f9ee;color:#136f3a}
-.plan{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #e5e7eb}
-.plan b{font-size:16px}.price{color:#e50924;font-weight:900;font-size:17px;white-space:nowrap}
-.quick-actions{display:flex;gap:9px;flex-wrap:wrap}
-.empty{text-align:center;padding:25px;color:#68707d}
-.result-box{margin-top:14px;padding:13px 15px;border-radius:14px;background:#f4f6f9;border:1px solid #dde2e8;font-size:14px;white-space:pre-wrap}
-.result-box.ok{background:#eafaf1;border-color:#b7ebc6;color:#145a32}
-.result-box.err{background:#fff1f2;border-color:#ffc2ca;color:#8e1326}
-.footer-note{color:#8497b8;font-size:12px;text-align:center;margin:30px 0 10px}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.services{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:760px){.hamb{display:block}.layout{grid-template-columns:1fr}.sidebar{position:fixed;z-index:10;top:70px;bottom:0;left:0;width:260px;transform:translateX(-105%);transition:.2s;overflow:auto}.sidebar.open{transform:translateX(0)}.main{padding:18px 13px}.services{grid-template-columns:repeat(2,1fr)}.top-actions .user-email{display:none}.welcome h1{font-size:21px}}
-@media(max-width:430px){.grid{gap:9px}.panel{padding:14px}.stat-value{font-size:21px}}
-</style></head>
-<body>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#071633;color:#fff;margin:0;padding:16px}
+.card{background:#0d2150;border:1px solid #c9a227;border-radius:14px;padding:16px;margin:12px auto;max-width:560px}
+h1,h2{color:#f2c94c}h1{text-align:center;font-size:22px}h2{font-size:18px;margin-top:0}
+input,select,button{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #446;font-size:16px}
+button{background:#c9a227;color:#071633;font-weight:700;border:0;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.muted{color:#bcd;font-size:14px;word-break:break-word;white-space:pre-wrap}
+.balance{font-size:28px;font-weight:bold;color:#f2c94c}
+.plan{display:flex;justify-content:space-between;background:#122a66;padding:10px;border-radius:10px;margin:6px 0;cursor:pointer}
+.hidden{display:none!important}
+</style></head><body>
+<h1>XERCKSON GLOBAL SERVICE</h1>
 
-<section id="authScreen" class="auth-wrap">
- <div class="auth-card">
-  <div class="logo">X</div>
-  <h1>XERCKSON <span class="red">GLOBAL SERVICE</span></h1>
-  <p class="muted">Your digital services dashboard</p>
-  <div class="auth-tabs">
-   <button id="showLogin" class="active" type="button">Login</button>
-   <button id="showSignup" type="button">Create Account</button>
-  </div>
-  <form id="loginForm">
-   <div class="field"><label>Email address</label><input id="loginEmail" type="email" autocomplete="email" required placeholder="Enter your email"></div>
-   <div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Enter password"></div>
-   <button class="primary full" id="loginBtn">Login to Account</button>
-   <p style="text-align:center"><button class="linkbtn" id="forgotBtn" type="button">Forgot password?</button></p>
-  </form>
-  <form id="signupForm" class="hidden">
-   <div class="field"><label>Full name</label><input id="signupName" required autocomplete="name" placeholder="Your full name"></div>
-   <div class="field"><label>Email address</label><input id="signupEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div>
-   <div class="field"><label>Phone number (optional)</label><input id="signupPhone" type="tel" autocomplete="tel" placeholder="080xxxxxxxx"></div>
-   <div class="field"><label>Password (minimum 8 characters)</label><input id="signupPassword" type="password" minlength="8" required autocomplete="new-password" placeholder="Create password"></div>
-   <button class="primary full" id="signupBtn">Create Account</button>
-  </form>
-  <div class="notice">MTN data catalogue is connected. Live purchase depends on backend gates.</div>
-  <div id="authStatus" class="status"></div>
- </div>
-</section>
+<div class="card" id="loginBox">
+<h2>Login</h2>
+<input id="email" type="email" placeholder="Email" autocomplete="email">
+<input id="password" type="password" placeholder="Password" autocomplete="current-password">
+<button id="loginBtn">Login</button>
+<p class="muted" id="authMsg"></p>
+</div>
 
-<div id="appScreen" class="hidden">
- <header class="topbar">
-  <div class="top-left"><button class="hamb" id="menuToggle">☰</button><div class="brand">XERCKSON <span>GLOBAL SERVICE</span></div></div>
-  <div class="top-actions"><span class="user-email" id="topEmail"></span><div class="avatar" id="avatar">X</div><button class="secondary" id="topLogout">Logout</button></div>
- </header>
- <div class="layout">
-  <aside class="sidebar" id="sidebar">
-   <div class="side-label">MAIN MENU</div>
-   <button class="navbtn active" data-page="dashboard">⌂ Dashboard</button>
-   <button class="navbtn" data-page="services">▦ Buy Data (MTN)</button>
-   <button class="navbtn" data-page="wallet">◈ My Wallet</button>
-   <button class="navbtn" data-page="orders">▤ My Orders</button>
-   <div class="side-label">ACCOUNT</div>
-   <button class="navbtn" data-page="profile">♙ My Profile</button>
-   <button class="navbtn" id="sideLogout">⇥ Logout</button>
-  </aside>
-  <main class="main">
+<div id="appBox" class="hidden">
+<div class="card">
+<p class="muted" id="userEmail"></p>
+<p class="muted">Wallet Balance</p>
+<div class="balance" id="balance">...</div>
+<button id="refreshBtn">Refresh Wallet</button>
+<button id="logoutBtn">Logout</button>
+</div>
 
-   <section id="page-dashboard" class="page active">
-    <div class="welcome"><div><h1>Welcome, <span class="red" id="welcomeName">Customer</span> 👋</h1><div class="muted">Manage your account and digital services.</div></div><span class="pill" id="gatePill">CHECKING GATES...</span></div>
-    <div class="grid">
-     <div class="panel"><div class="stat-label">Wallet Balance</div><div class="stat-value red" id="dashBalance">₦—</div><div class="small muted" id="dashBalanceNote">Ana duba balance...</div></div>
-     <div class="panel"><div class="stat-label">MTN Plans</div><div class="stat-value" id="dashPlans">—</div><div class="small muted">Live catalogue</div></div>
-     <div class="panel"><div class="stat-label">Total Orders</div><div class="stat-value" id="dashLastStatus">—</div><div class="small muted" id="dashLastReq">No order yet</div></div>
-     <div class="panel"><div class="stat-label">Referral Earnings</div><div class="stat-value">₦—</div><div class="small muted">Coming soon</div></div>
-    </div>
-    <div class="section-title"><h2>Our Services</h2><button class="linkbtn" data-goto="services">Buy Data</button></div>
-    <div class="services">
-     <button class="service" data-goto="services"><span class="ico">📶</span><strong>Buy Data</strong><small>MTN live catalogue</small></button>
-     <button class="service" disabled><span class="ico">📱</span><strong>Airtime</strong><small>Coming soon</small></button>
-     <button class="service" disabled><span class="ico">📺</span><strong>Cable TV</strong><small>Coming soon</small></button>
-     <button class="service" disabled><span class="ico">💡</span><strong>Electricity</strong><small>Coming soon</small></button>
-     <button class="service" disabled><span class="ico">🎓</span><strong>Exam Pins</strong><small>Coming soon</small></button>
-     <button class="service" disabled><span class="ico">✉️</span><strong>Bulk SMS</strong><small>Coming soon</small></button>
-     <button class="service" disabled><span class="ico">🎟️</span><strong>Recharge PIN</strong><small>Coming soon</small></button>
-     <button class="service" disabled><span class="ico">🔁</span><strong>Airtime Swap</strong><small>Coming soon</small></button>
-    </div>
-   </section>
+<div class="card">
+<h2>Buy Data (MTN)</h2>
+<button id="plansBtn">Load MTN Plans</button>
+<div id="plans"></div>
+<p class="muted" id="selectedPlan">Zabi plan a sama.</p>
+<input id="dataPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="Phone number e.g. 08031234567">
+<button id="buyDataBtn" disabled>Buy Data</button>
+<p class="muted" id="dataMsg"></p>
+</div>
 
-   <section id="page-services" class="page">
-    <div class="welcome"><div><h1>Buy Data — MTN</h1><p class="muted">Zabi plan, saka lambar MTN mai lambobi 11 (080/081/070/090/091), sannan danna Buy.</p></div><span class="pill" id="serviceGatePill">CHECKING GATES...</span></div>
+<div class="card">
+<h2>Buy Airtime</h2>
+<select id="airNetwork">
+<option value="01">MTN</option>
+<option value="04">【entity-Airtel¦canonical_name=Airtel】</option>
+<option value="02">Glo</option>
+<option value="03">9mobile</option>
+</select>
+<input id="airPhone" type="tel" inputmode="numeric" maxlength="11" placeholder="Phone number e.g. 08031234567">
+<input id="airAmount" type="number" inputmode="numeric" min="50" max="1000" step="1" placeholder="Amount 50 - 1000">
+<button id="buyAirBtn">Buy Airtime</button>
+<p class="muted" id="airMsg"></p>
+</div>
 
-    <div class="panel" style="margin-bottom:16px">
-     <form id="buyForm">
-      <div class="field">
-       <label for="planSelect">MTN Data Plan</label>
-       <select id="planSelect" required>
-        <option value="">-- Danna "Duba MTN Catalogue" tukuna --</option>
-       </select>
-      </div>
-      <div class="field">
-       <label for="phoneInput">Lambar MTN (11 digits, tana farawa da 0)</label>
-       <input id="phoneInput" type="tel" inputmode="numeric" maxlength="11" required placeholder="08030000000">
-      </div>
-      <div class="quick-actions">
-       <button class="primary" id="buyBtn" type="submit">Buy Data</button>
-       <button class="secondary" id="loadPlansBtn" type="button">Duba MTN Catalogue</button>
-       <button class="secondary" id="refreshWalletBtn" type="button">Duba Wallet Balance</button>
-      </div>
-     </form>
-     <div id="buyResult" class="result-box hidden"></div>
-    </div>
-
-    <div class="panel">
-     <div class="section-title" style="margin-top:0"><h2>MTN Live Catalogue</h2><span class="small muted" id="planCountNote"></span></div>
-     <div id="plansOut"><div class="empty">Danna "Duba MTN Catalogue" domin ganin plans.</div></div>
-    </div>
-   </section>
-
-   <section id="page-wallet" class="page">
-    <div class="welcome"><div><h1>My Wallet</h1><p class="muted">Wallet information.</p></div></div>
-    <div class="panel"><div class="stat-label">Available Balance</div><div class="stat-value red" id="walletBalance">₦—</div>
-    <p class="muted" id="walletNote">Ana duba balance...</p>
-    <div class="quick-actions"><button class="secondary" id="walletRefreshBtn" type="button">Refresh Balance</button><button class="primary" disabled>Fund Wallet — Coming Soon</button></div></div>
-   </section>
-
-   <section id="page-orders" class="page">
-    <div class="welcome"><div><h1>My Orders</h1><p class="muted">Duba status ɗin oda da RequestID.</p></div></div>
-    <div class="panel">
-     <div class="field"><label for="statusReqId">RequestID</label><input id="statusReqId" placeholder="Misali: XRK_1735568000_ab12"></div>
-     <button class="secondary" id="checkOrderBtn" type="button">Duba Order Status</button>
-     <div id="orderStatusOut" class="result-box hidden"></div>
-    </div>
-   </section>
-
-   <section id="page-profile" class="page">
-    <div class="welcome"><div><h1>My Profile</h1><p class="muted">Your account information.</p></div></div>
-    <div class="panel">
-     <div class="field"><label>Display name</label><input id="profileName" readonly></div>
-     <div class="field"><label>Email address</label><input id="profileEmail" readonly></div>
-     <div class="field"><label>Firebase User ID</label><input id="profileUid" readonly></div>
-     <div class="field"><label>Email verification</label><input id="profileVerified" readonly></div>
-     <button class="secondary" id="sendVerifyBtn" type="button">Send verification email</button>
-    </div>
-   </section>
-
-   <div class="footer-note">© Xerckson Global Service · Secure VTU Platform</div>
-  </main>
- </div>
+<div class="card">
+<h2>Order Status</h2>
+<input id="statusRequestId" type="text" placeholder="Request ID" autocomplete="off">
+<button id="statusBtn">Check Order Status</button>
+<p class="muted" id="statusMsg"></p>
+</div>
 </div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,sendEmailVerification,updateProfile,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut}
+ from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
-const firebaseConfig={
- apiKey:"AIzaSyDakYFb2TXWb-Qp4wTwEy0vq69eHYOANZ0",
+const BACKEND_URL="https://script.google.com/macros/s/AKfycbw0Ei0jOR2vOP_JhZtNeCpbZ8Soe5jANSdpg4OSsARApaooYc2X2eGgiDRD9SN1_Xld/exec";
+
+const app=initializeApp({apiKey:"AIzaSyDakYFb2TXWb-Qp4wTwEy0vq69eHYOANZ0",
  authDomain:"xerckson-global-service.firebaseapp.com",
  projectId:"xerckson-global-service",
  storageBucket:"xerckson-global-service.firebasestorage.app",
  messagingSenderId:"372139979585",
- appId:"1:372139979585:web:69762377fbf519eb81e7c0"
-};
-const LIVE_URL="https://script.google.com/macros/s/AKfycbw0Ei0jOR2vOP_JhZtNeCpbZ8Soe5jANSdpg4OSsARApaooYc2X2eGgiDRD9SN1_Xld/exec";
-
-const app=initializeApp(firebaseConfig),auth=getAuth(app);
+ appId:"1:372139979585:web:69762377fbf519eb81e7c0"});
+const auth=getAuth(app);
 const $=id=>document.getElementById(id);
-let currentUser=null,busy=false,cachedPlans=[];
-const money=n=>"₦"+Number(n||0).toLocaleString("en-NG",{minimumFractionDigits:2,maximumFractionDigits:2});
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=v=>"₦"+Number(v||0).toLocaleString("en-NG",{minimumFractionDigits:2,maximumFractionDigits:2});
+let currentUser=null,selectedPlan=null;
 
-function msg(t){$("authStatus").textContent=t||""}
-function showAuth(mode){
- const login=mode==="login";
- $("loginForm").classList.toggle("hidden",!login);
- $("signupForm").classList.toggle("hidden",login);
- $("showLogin").classList.toggle("active",login);
- $("showSignup").classList.toggle("active",!login);
- msg("");
-}
-$("showLogin").onclick=()=>showAuth("login");
-$("showSignup").onclick=()=>showAuth("signup");
-
-$("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();if(busy)return;busy=true;$("loginBtn").disabled=true;msg("Signing in...");
- try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);msg("Login successful.");}
- catch(err){msg("Login failed: "+(err.code||err.message));}
- finally{busy=false;$("loginBtn").disabled=false}
-});
-$("signupForm").addEventListener("submit",async e=>{
- e.preventDefault();if(busy)return;busy=true;$("signupBtn").disabled=true;msg("Creating account...");
- try{
-  const name=$("signupName").value.trim(),email=$("signupEmail").value.trim(),password=$("signupPassword").value;
-  if(password.length<8)throw new Error("Password must contain at least 8 characters.");
-  const cred=await createUserWithEmailAndPassword(auth,email,password);
-  await updateProfile(cred.user,{displayName:name});
-  try{await sendEmailVerification(cred.user)}catch(_){}
-  msg("Account created. Check your email for verification.");
- }catch(err){msg("Registration failed: "+(err.code||err.message));}
- finally{busy=false;$("signupBtn").disabled=false}
-});
-$("forgotBtn").onclick=async()=>{
- const email=$("loginEmail").value.trim();
- if(!email){msg("Enter your email address first.");return}
- try{await sendPasswordResetEmail(auth,email);msg("Password reset email sent. Check your inbox.");}
- catch(err){msg("Password reset failed: "+(err.code||err.message));}
-};
-$("sendVerifyBtn").onclick=async()=>{
- if(!currentUser)return;
- try{await sendEmailVerification(currentUser);alert("Verification email sent.")}
- catch(e){alert("Could not send: "+(e.code||e.message))}
-};
-async function logout(){try{await signOut(auth)}catch(e){alert("Logout failed: "+(e.code||e.message))}}
-$("topLogout").onclick=logout;$("sideLogout").onclick=logout;
-
-function showPage(name){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- const page=$("page-"+name);if(page)page.classList.add("active");
- document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
- $("sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"});
-}
-document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>showPage(b.dataset.goto));
-$("menuToggle").onclick=()=>$("sidebar").classList.toggle("open");
-
-function showBox(id,text,type){
- const el=$(id);
- el.className="result-box "+(type||"");
- el.textContent=text;
- el.classList.remove("hidden");
-}
-
-async function liveCall(action,extra={}){
- if(!currentUser)throw new Error("Ka yi login tukuna.");
- const r=await fetch(LIVE_URL,{
-  method:"POST",
-  headers:{"Content-Type":"text/plain;charset=utf-8"},
-  body:JSON.stringify(Object.assign({action,idToken:await currentUser.getIdToken(true)},extra))
- });
- return await r.json();
-}
-
-async function loadHealth(){
- try{
-  const r=await fetch(LIVE_URL+"?action=health");
+async function post(payload){
+  if(!currentUser) throw new Error("Login first.");
+  const idToken=await currentUser.getIdToken(true);
+  const r=await fetch(BACKEND_URL,{method:"POST",
+    headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify(Object.assign({idToken},payload))});
   const d=await r.json();
-  const authOk=Boolean(d.purchaseAuthorized);
-  const label=authOk?"LIVE PURCHASE ENABLED":"LIVE PURCHASE DISABLED";
-  [$("gatePill"),$("serviceGatePill")].forEach(el=>{
-   if(!el)return;
-   el.textContent=label;
-   el.classList.toggle("ok",authOk);
-  });
- }catch(_){}
+  if(!d.success) throw new Error(d.error||"Request failed.");
+  return d;
+}
+async function refreshWallet(){
+  const d=await post({action:"getWallet"});
+  $("balance").textContent=money(d.balance);
+}
+function makeRequestId(prefix){
+  return prefix+"_"+Date.now()+"_"+Math.random().toString(36).slice(2,8).toUpperCase();
+}
+function savedRequestId(key,prefix){
+  let saved=null;
+  try{saved=JSON.parse(localStorage.getItem(key)||"null")}catch(e){}
+  if(saved&&Date.now()-saved.at<15*60*1000) return saved.id;
+  const id=makeRequestId(prefix);
+  localStorage.setItem(key,JSON.stringify({id,at:Date.now()}));
+  return id;
 }
 
-async function loadWallet(){
- try{
-  const d=await liveCall("getWallet");
-  if(d.success===false)throw new Error(d.error||d.message||"Wallet error");
-  const bal=d.balance??0;
-  $("dashBalance").textContent=money(bal);
-  $("walletBalance").textContent=money(bal);
-  $("dashBalanceNote").textContent="Live wallet balance";
-  $("walletNote").textContent="Live wallet balance daga server.";
- }catch(e){
-  $("dashBalanceNote").textContent="Wallet: "+e.message;
-  $("walletNote").textContent="Wallet: "+e.message;
- }
-}
+$("loginBtn").onclick=async()=>{
+  try{
+    await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+    $("authMsg").textContent="Login successful.";
+  }catch(e){$("authMsg").textContent=e.message}
+};
+$("logoutBtn").onclick=()=>signOut(auth);
+$("refreshBtn").onclick=()=>refreshWallet().catch(e=>$("balance").textContent=e.message);
 
-function populateSelect(plans){
- const sel=$("planSelect");
- const prev=sel.value;
- sel.innerHTML='<option value="">-- Zabi MTN Plan --</option>'+plans.map(p=>{
-  const code=String(p.code||"");
-  const name=String(p.name||code);
-  const price=Number(p.amount||0);
-  return `<option value="${esc(code)}">${esc(name)} — ₦${esc(price)} (Code ${esc(code)})</option>`;
- }).join("");
- if(prev && plans.some(p=>String(p.code)===prev))sel.value=prev;
-}
-
-async function loadPlans(){
- const out=$("plansOut");
- out.innerHTML='<div class="empty">Ana duba MTN catalogue...</div>';
- $("loadPlansBtn").disabled=true;
- try{
-  const d=await liveCall("catalogue",{networkId:"01"});
-  if(d.success===false)throw new Error(d.error||d.message||"Catalogue error");
-  const plans=Array.isArray(d.plans)?d.plans:[];
-  cachedPlans=plans;
-  $("dashPlans").textContent=plans.length;
-  $("planCountNote").textContent=plans.length+" plans";
-  populateSelect(plans);
-  if(!plans.length){out.innerHTML='<div class="empty">Babu plan da ya fito.</div>';return}
-  out.innerHTML=plans.map(p=>{
-   const name=p.name||p.code||"MTN Plan";
-   const code=p.code||"";
-   const numPrice=Number(p.amount);
-   const price=Number.isFinite(numPrice)&&numPrice>0?numPrice.toLocaleString("en-NG"):"-";
-   return `<div class="plan"><div><b>${esc(name)}</b><div class="small muted">MTN${code?" · Code: "+esc(code):""}</div></div><div class="price">₦${esc(price)}</div></div>`;
-  }).join("");
- }catch(e){
-  out.innerHTML='<div class="empty">Error: '+esc(e.message)+'</div>';
- }finally{$("loadPlansBtn").disabled=false}
-}
-
-function makeRequestId(){
- const rnd=Math.random().toString(36).slice(2,8);
- return "XRK_"+Date.now()+"_"+rnd;
-}
-
-$("buyForm").addEventListener("submit",async e=>{
- e.preventDefault();
- if(busy)return;
- const planCode=$("planSelect").value.trim();
- const phone=$("phoneInput").value.trim();
- if(!planCode){showBox("buyResult","Zabi MTN plan tukuna.","err");return;}
- if(!/^0\d{10}$/.test(phone)){showBox("buyResult","Saka ingantacciyar lambar MTN mai lambobi 11 (tana farawa da 0).","err");return;}
- const requestId=makeRequestId();
- busy=true;$("buyBtn").disabled=true;
- showBox("buyResult","Ana aika oda ("+requestId+")...","");
- try{
-  const d=await liveCall("purchase",{networkId:"01",planCode,phone,requestId});
-  if(d.success===false){
-   showBox("buyResult","Error ("+(d.errorCode||"FAILED")+"): "+(d.error||"Request failed"),"err");
-   return;
-  }
-  $("statusReqId").value=d.requestId||requestId;
-  $("dashLastStatus").textContent=d.status||"—";
-  $("dashLastReq").textContent="Req: "+(d.requestId||requestId);
-  showBox(
-   "buyResult",
-   "RequestID: "+(d.requestId||requestId)+"\nStatus: "+(d.status||"UNKNOWN")+(d.amount?"\nAmount: ₦"+d.amount:"")+(d.existingOrder?"\nNote: Existing order returned":""),
-   d.status==="SUCCESS"?"ok":""
-  );
-  loadWallet();
- }catch(err){
-  showBox("buyResult","Network/Error: "+err.message,"err");
- }finally{busy=false;$("buyBtn").disabled=false;}
-});
-
-$("checkOrderBtn").onclick=async()=>{
- const requestId=$("statusReqId").value.trim();
- if(!requestId){showBox("orderStatusOut","Saka RequestID tukuna.","err");return;}
- $("checkOrderBtn").disabled=true;
- try{
-  const d=await liveCall("orderStatus",{requestId});
-  if(d.success===false){
-   showBox("orderStatusOut","Error: "+(d.error||"Not found"),"err");
-   return;
-  }
-  showBox(
-   "orderStatusOut",
-   "RequestID: "+d.requestId+"\nStatus: "+d.status+"\nStage: "+(d.stage||"-")+"\nAmount: ₦"+(d.amount||0),
-   d.status==="SUCCESS"?"ok":""
-  );
- }catch(e){
-  showBox("orderStatusOut","Error: "+e.message,"err");
- }finally{$("checkOrderBtn").disabled=false;}
+$("plansBtn").onclick=async()=>{
+  $("dataMsg").textContent="Loading plans...";
+  try{
+    const d=await post({action:"catalogue",networkId:"01"});
+    const box=$("plans");box.innerHTML="";selectedPlan=null;$("buyDataBtn").disabled=true;
+    (d.plans||[]).forEach(p=>{
+      const row=document.createElement("div");row.className="plan";
+      const a=document.createElement("span");a.textContent=p.name;
+      const b=document.createElement("b");b.textContent=money(p.amount);
+      row.append(a,b);
+      row.onclick=()=>{
+        selectedPlan=p;$("buyDataBtn").disabled=false;
+        [...box.children].forEach(x=>x.style.outline="");
+        row.style.outline="2px solid #f2c94c";
+        $("selectedPlan").textContent="Selected: "+p.name+" - "+money(p.amount);
+      };
+      box.appendChild(row);
+    });
+    $("dataMsg").textContent=(d.plans||[]).length+" plans loaded.";
+  }catch(e){$("dataMsg").textContent=e.message}
 };
 
-$("loadPlansBtn").onclick=loadPlans;
-$("refreshWalletBtn").onclick=async()=>{
- const out=$("plansOut");
- out.innerHTML='<div class="empty">Ana duba wallet balance...</div>';
- try{
-  const d=await liveCall("getWallet");
-  if(d.success===false)throw new Error(d.error||d.message||"Wallet error");
-  const bal=d.balance??0;
-  out.innerHTML='<div class="empty">Wallet Balance: <b style="color:#e50924;font-size:20px">'+money(bal)+'</b></div>';
-  loadWallet();
- }catch(e){
-  out.innerHTML='<div class="empty">Wallet Error: '+esc(e.message)+'</div>';
- }
+$("buyDataBtn").onclick=async()=>{
+  if(!selectedPlan) return;
+  const phone=$("dataPhone").value.trim().replace(/\s/g,"");
+  if(!/^0\d{10}$/.test(phone)) return $("dataMsg").textContent="Enter valid 11-digit phone number.";
+  if(!confirm("Buy "+selectedPlan.name+" for "+phone+" at "+money(selectedPlan.amount)+"?")) return;
+  const key="xrk_data_"+currentUser.uid+"_01_"+selectedPlan.code+"_"+phone;
+  const requestId=savedRequestId(key,"XRK");
+  $("statusRequestId").value=requestId;
+  $("buyDataBtn").disabled=true;
+  $("dataMsg").textContent="Processing, do not press again. Request ID: "+requestId;
+  try{
+    const d=await post({action:"purchase",networkId:"01",planCode:selectedPlan.code,phone,requestId});
+    if(d.status==="SUCCESS"||d.status==="FAILED") localStorage.removeItem(key);
+    $("dataMsg").textContent="Status: "+d.status+"\nAmount: "+money(d.amount)+"\nRequest ID: "+requestId;
+    refreshWallet().catch(()=>{});
+  }catch(e){
+    $("dataMsg").textContent="UNKNOWN: "+e.message+"\nKada ka sake dannawa. Check Order Status. Request ID: "+requestId;
+  }
 };
-$("walletRefreshBtn").onclick=loadWallet;
+
+$("buyAirBtn").onclick=async()=>{
+  const networkId=$("airNetwork").value;
+  const networkName=$("airNetwork").selectedOptions[0].textContent;
+  const phone=$("airPhone").value.trim().replace(/\s/g,"");
+  const amount=Number($("airAmount").value);
+  if(!/^0\d{10}$/.test(phone)) return $("airMsg").textContent="Enter valid 11-digit phone number.";
+  if(!Number.isInteger(amount)||amount<50||amount>1000)
+    return $("airMsg").textContent="Amount must be between 50 and 1000.";
+  if(!confirm("Buy "+networkName+" airtime "+money(amount)+" for "+phone+"?")) return;
+  const key="xrk_air_"+currentUser.uid+"_"+networkId+"_"+amount+"_"+phone;
+  const requestId=savedRequestId(key,"XRK");
+  $("statusRequestId").value=requestId;
+  $("buyAirBtn").disabled=true;
+  $("airMsg").textContent="Processing, do not press again. Request ID: "+requestId;
+  try{
+    const d=await post({action:"buyAirtime",networkId,amount,phone,requestId});
+    if(d.status==="SUCCESS"||d.status==="FAILED") localStorage.removeItem(key);
+    $("airMsg").textContent="Status: "+d.status+"\nAmount: "+money(d.amount)+"\nRequest ID: "+requestId;
+    refreshWallet().catch(()=>{});
+  }catch(e){
+    $("airMsg").textContent="UNKNOWN: "+e.message+"\nKada ka sake dannawa. Check Order Status. Request ID: "+requestId;
+  }finally{
+    $("buyAirBtn").disabled=false;
+  }
+};
+
+$("statusBtn").onclick=async()=>{
+  const requestId=$("statusRequestId").value.trim();
+  if(!requestId) return;
+  try{
+    const d=await post({action:"orderStatus",requestId});
+    $("statusMsg").textContent="Status: "+d.status+"\nPlan: "+d.planCode+
+      "\nAmount: "+money(d.amount)+"\nStage: "+d.stage;
+    refreshWallet().catch(()=>{});
+  }catch(e){$("statusMsg").textContent=e.message}
+};
 
 onAuthStateChanged(auth,user=>{
- currentUser=user;
- $("authScreen").classList.toggle("hidden",!!user);
- $("appScreen").classList.toggle("hidden",!user);
- if(user){
-  const name=user.displayName||user.email?.split("@")[0]||"Customer";
-  $("welcomeName").textContent=name;
-  $("topEmail").textContent=user.email||"";
-  $("avatar").textContent=(name[0]||"X").toUpperCase();
-  $("profileName").value=user.displayName||"Not set";
-  $("profileEmail").value=user.email||"";
-  $("profileUid").value=user.uid;
-  $("profileVerified").value=user.emailVerified?"Verified":"Not verified";
-  showPage("dashboard");
-  loadHealth();
-  loadWallet();
- }else{
-  $("loginPassword").value="";
-  showAuth("login");
- }
+  currentUser=user;
+  $("loginBox").classList.toggle("hidden",!!user);
+  $("appBox").classList.toggle("hidden",!user);
+  if(user){
+    $("userEmail").textContent=user.email||"";
+    refreshWallet().catch(e=>$("balance").textContent=e.message);
+  }
 });
-</script>
-</body></html>
+</script></body></html>
