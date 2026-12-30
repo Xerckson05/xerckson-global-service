@@ -139,6 +139,140 @@ body.light{
 }
 </style>
 
+
+<style id="xerckson-brighter-theme-v2">
+/* Stronger, brighter visual theme only — no HTML or JavaScript functionality changed. */
+body:not(.light){
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(37,128,255,.38),transparent 38%),
+    radial-gradient(ellipse at 95% 18%,rgba(133,75,255,.28),transparent 36%),
+    linear-gradient(145deg,#071a3d 0%,#0a2452 48%,#111b49 100%) !important;
+  color:#ffffff !important;
+}
+body:not(.light) .topbar{
+  background:linear-gradient(105deg,#1262bd 0%,#244db0 48%,#653ab5 100%) !important;
+  border-bottom:1px solid rgba(120,220,255,.65) !important;
+  box-shadow:0 8px 28px rgba(0,0,0,.28),0 2px 20px rgba(55,160,255,.2) !important;
+}
+body:not(.light) .sidebar{
+  background:linear-gradient(180deg,#102f69,#17265e 55%,#29205f) !important;
+  border-right:1px solid rgba(111,180,255,.45) !important;
+}
+body:not(.light) .hamb{
+  background:linear-gradient(135deg,#35c9ff,#2873e8) !important;
+  color:#061b3a !important;border:1px solid #8deaff !important;
+  box-shadow:0 5px 18px rgba(53,201,255,.25) !important;
+}
+body:not(.light) .panel{
+  background:linear-gradient(140deg,rgba(36,91,174,.98),rgba(39,54,132,.98) 58%,rgba(67,49,139,.96)) !important;
+  border:1px solid rgba(126,196,255,.58) !important;
+  box-shadow:0 14px 32px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.12) !important;
+}
+body:not(.light) .service{
+  background:linear-gradient(145deg,#2878cb 0%,#315ebc 52%,#6448b4 100%) !important;
+  border:1px solid rgba(141,218,255,.72) !important;
+  color:#fff !important;border-radius:20px !important;
+  box-shadow:0 12px 25px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.18) !important;
+}
+body:not(.light) .service:before{
+  height:5px !important;
+  background:linear-gradient(90deg,#4df1ff,#b39aff,#ffe36e) !important;
+  opacity:1 !important;
+}
+body:not(.light) .service:hover:not(:disabled){
+  background:linear-gradient(145deg,#3599ed,#466fe0 52%,#8059d4) !important;
+  transform:translateY(-5px) !important;
+  box-shadow:0 17px 30px rgba(0,0,0,.3),0 0 24px rgba(72,214,255,.22) !important;
+}
+body:not(.light) .admin-tile{
+  background:linear-gradient(140deg,#286ec0,#344eaa 60%,#5c3e9e) !important;
+  border:1px solid rgba(137,201,255,.65) !important;
+  color:#fff !important;
+}
+body:not(.light) .admin-tile b,
+body:not(.light) .section-title h2,
+body:not(.light) .brand span{
+  color:#ffe36b !important;
+}
+body:not(.light) .stat-label,
+body:not(.light) .muted,
+body:not(.light) .service small{
+  color:#e0edff !important;
+}
+body:not(.light) .stat-value{color:#fff !important}
+body:not(.light) .stat-icon{color:#72edff !important}
+body:not(.light) .primary{
+  background:linear-gradient(110deg,#fff18b,#ffd43e 52%,#ffad43) !important;
+  color:#142b54 !important;border:1px solid #fff3bd !important;
+  border-radius:15px !important;font-weight:900 !important;
+  box-shadow:0 8px 22px rgba(255,193,55,.32) !important;
+}
+body:not(.light) .secondary{
+  background:linear-gradient(120deg,#31cfff,#267de9 55%,#6254d9) !important;
+  color:#fff !important;border:1px solid rgba(177,238,255,.75) !important;
+  border-radius:15px !important;
+  box-shadow:0 8px 22px rgba(40,145,255,.25) !important;
+}
+body:not(.light) .navbtn:hover,
+body:not(.light) .navbtn.active{
+  background:linear-gradient(100deg,rgba(48,177,255,.32),rgba(157,111,255,.28)) !important;
+  color:#fff08a !important;border-color:rgba(123,218,255,.45) !important;
+  box-shadow:inset 4px 0 #52eaff !important;
+}
+body:not(.light) .avatar,
+body:not(.light) .logo{
+  background:linear-gradient(135deg,#fff19a,#ffd13c 55%,#ff9f43) !important;
+  color:#10254a !important;box-shadow:0 7px 24px rgba(255,196,48,.3) !important;
+}
+body:not(.light) .notice,
+body:not(.light) .notice-card{
+  background:linear-gradient(110deg,rgba(255,205,65,.2),rgba(255,145,67,.13)) !important;
+  border:1px solid rgba(255,220,112,.7) !important;color:#fff0b5 !important;
+}
+body:not(.light) .field input,
+body:not(.light) .field select{
+  background:rgba(5,22,53,.9) !important;
+  border:1px solid rgba(111,195,255,.65) !important;color:#fff !important;
+}
+body:not(.light) .field input:focus,
+body:not(.light) .field select:focus{
+  border-color:#55edff !important;box-shadow:0 0 0 3px rgba(85,237,255,.18) !important;
+}
+body:not(.light) .linkbtn{color:#6cecff !important}
+body:not(.light) .pill{background:rgba(70,164,255,.25) !important;color:#eaf7ff !important}
+body:not(.light) button:focus-visible{outline:3px solid #65edff !important;outline-offset:3px}
+body:not(.light) button:active:not(:disabled){transform:scale(.97)}
+/* Keep light mode clean and bright too. */
+body.light{
+  background:linear-gradient(135deg,#eaf5ff,#f2edff 55%,#fff8e7) !important;
+}
+.light .topbar{
+  background:linear-gradient(105deg,#d9efff,#e4e2ff 55%,#fff0c2) !important;
+  border-bottom:1px solid #a9d7f4 !important;
+}
+.light .panel{
+  background:linear-gradient(145deg,#fff,#edf5ff) !important;
+  border:1px solid #c2dcf5 !important;
+}
+.light .service{
+  background:linear-gradient(145deg,#d9f5ff,#e1e8ff 55%,#f2e5ff) !important;
+  color:#17345e !important;border:1px solid #a9c9f1 !important;
+}
+.light .admin-tile{
+  background:linear-gradient(145deg,#e2f5ff,#e9e5ff) !important;
+  color:#17345e !important;
+}
+.light .secondary{
+  background:linear-gradient(120deg,#27bce8,#3477df 60%,#7854cb) !important;
+  color:#fff !important;
+}
+@media(max-width:760px){
+  body:not(.light) .topbar{background:linear-gradient(105deg,#1262bd,#244db0 48%,#653ab5) !important}
+  body:not(.light) .panel{border-radius:20px !important}
+  body:not(.light) .service{min-height:124px}
+}
+</style>
+
 </head>
 <body>
 <section id="authScreen" class="auth-wrap">
