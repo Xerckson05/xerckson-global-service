@@ -234,19 +234,19 @@ document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.onclick=()=>showPag
 document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>showPage(b.dataset.goto));
 $("menuToggle").onclick=()=>$("sidebar").classList.toggle("open");
 
-async function liveCall(action){
+async function liveCall(action,extra={}){
  if(!currentUser)throw new Error("Ka yi login tukuna.");
  const r=await fetch(LIVE_URL,{
   method:"POST",
   headers:{"Content-Type":"text/plain;charset=utf-8"},
-  body:JSON.stringify({action,idToken:await currentUser.getIdToken(true)})
+  body:JSON.stringify(Object.assign({action,idToken:await currentUser.getIdToken(true)},extra))
  });
  return await r.json();
 }
 
 async function loadWallet(){
  try{
-  const d=await liveCall("get_wallet");
+  const d=await liveCall("getWallet");
   if(d.success===false)throw new Error(d.message||d.error||"Wallet error");
   const bal=d.balance??d.walletBalance??d.data?.balance??0;
   $("dashBalance").textContent=money(bal);
@@ -264,7 +264,7 @@ async function loadPlans(){
  out.innerHTML='<div class="empty">Ana duba MTN catalogue...</div>';
  $("loadPlansBtn").disabled=true;
  try{
-  const d=await liveCall("catalogue");
+  const d=await liveCall("catalogue",{networkId:"01"});
   if(d.success===false)throw new Error(d.message||d.error||"Catalogue error");
   const plans=d.plans||d.data?.plans||d.catalogue||[];
   $("dashPlans").textContent=plans.length;
@@ -272,7 +272,9 @@ async function loadPlans(){
   out.innerHTML=plans.map(p=>{
    const name=p.name||p.planName||p.PRODUCT_NAME||p.code||p.planCode||"MTN Plan";
    const code=p.code||p.planCode||p.PRODUCT_CODE||"";
-   const price=p.customerPrice??p.price??p.sellingPrice??"-";
+   const rawPrice=p.amount??p.customerPrice??p.price??p.sellingPrice;
+   const numPrice=Number(rawPrice);
+   const price=Number.isFinite(numPrice)&&numPrice>0?numPrice.toLocaleString("en-NG"):"-";
    const type=p.dataType||p.type||p.DATA_TYPE||"";
    return `<div class="plan"><div><b>${esc(name)}</b><div class="small muted">MTN${type?" · "+esc(type):""}${code?" · Code: "+esc(code):""}</div></div><div class="price">₦${esc(price)}</div></div>`;
   }).join("");
@@ -285,7 +287,7 @@ $("refreshWalletBtn").onclick=async()=>{
  const out=$("plansOut");
  out.innerHTML='<div class="empty">Ana duba wallet balance...</div>';
  try{
-  const d=await liveCall("get_wallet");
+  const d=await liveCall("getWallet");
   if(d.success===false)throw new Error(d.message||d.error||"Wallet error");
   const bal=d.balance??d.walletBalance??d.data?.balance??0;
   out.innerHTML='<div class="empty">Wallet Balance: <b style="color:#e50924;font-size:20px">'+money(bal)+'</b></div>';
