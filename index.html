@@ -281,7 +281,19 @@ async function loadPlans(){
  }finally{$("loadPlansBtn").disabled=false}
 }
 $("loadPlansBtn").onclick=loadPlans;
-$("refreshWalletBtn").onclick=loadWallet;
+$("refreshWalletBtn").onclick=async()=>{
+ const out=$("plansOut");
+ out.innerHTML='<div class="empty">Ana duba wallet balance...</div>';
+ try{
+  const d=await liveCall("get_wallet");
+  if(d.success===false)throw new Error(d.message||d.error||"Wallet error");
+  const bal=d.balance??d.walletBalance??d.data?.balance??0;
+  out.innerHTML='<div class="empty">Wallet Balance: <b style="color:#e50924;font-size:20px">'+money(bal)+'</b></div>';
+  loadWallet();
+ }catch(e){
+  out.innerHTML='<div class="empty">Wallet Error: '+esc(e.message)+'</div>';
+ }
+};
 $("walletRefreshBtn").onclick=loadWallet;
 
 onAuthStateChanged(auth,user=>{
