@@ -273,6 +273,184 @@ body.light{
 }
 </style>
 
+
+<style id="xerckson-red-white-black-theme-v3">
+/* XERCKSON: red / white / black theme. Visual override only. */
+:root{
+ --x-red:#e50924;--x-red2:#ff334d;--x-red-dark:#a90019;
+ --x-black:#111318;--x-charcoal:#20232a;--x-white:#ffffff;
+ --x-soft:#f4f5f7;--x-grey:#68707d;--x-line:#e0e3e8;
+ --x-orange:#ff8a35;--x-pink:#ff6b81;--x-silver:#d9dde4;
+}
+body:not(.light){
+ background:
+  radial-gradient(ellipse at 5% 0%,rgba(229,9,36,.10),transparent 36%),
+  radial-gradient(ellipse at 100% 55%,rgba(255,138,53,.08),transparent 32%),
+  #f7f8fa !important;
+ color:var(--x-black) !important;
+}
+body:not(.light) .topbar{
+ background:linear-gradient(105deg,#111318 0%,#252832 62%,#3a2027 100%) !important;
+ color:#fff !important;border-bottom:3px solid var(--x-red) !important;
+ box-shadow:0 8px 24px rgba(17,19,24,.16) !important;
+}
+body:not(.light) .topbar *{color:inherit}
+body:not(.light) .topbar .brand span,
+body:not(.light) .topbar .gold{color:#ff344e !important}
+body:not(.light) .sidebar{
+ background:linear-gradient(180deg,#17191f,#242730) !important;
+ color:#fff !important;border-right:1px solid #3c404a !important;
+}
+body:not(.light) .sidebar *{color:inherit}
+body:not(.light) .navbtn{color:#e9ebef !important;border:1px solid transparent !important}
+body:not(.light) .navbtn:hover,
+body:not(.light) .navbtn.active{
+ background:linear-gradient(100deg,rgba(229,9,36,.28),rgba(255,255,255,.06)) !important;
+ color:#fff !important;border-color:rgba(255,75,97,.45) !important;
+ box-shadow:inset 4px 0 var(--x-red) !important;
+}
+body:not(.light) .hamb{
+ background:linear-gradient(135deg,#ff344e,#c90020) !important;
+ color:#fff !important;border:1px solid #ff8b9a !important;
+ box-shadow:0 6px 17px rgba(229,9,36,.22) !important;
+}
+body:not(.light) .panel{
+ background:linear-gradient(145deg,#fff,#f7f8fa) !important;
+ color:#17191f !important;border:1px solid #e1e3e8 !important;
+ border-radius:21px !important;
+ box-shadow:0 12px 30px rgba(18,22,30,.08),inset 0 1px #fff !important;
+}
+body:not(.light) .panel:hover{
+ border-color:rgba(229,9,36,.4) !important;
+ box-shadow:0 16px 34px rgba(18,22,30,.12),0 0 0 2px rgba(229,9,36,.04) !important;
+}
+body:not(.light) .service{
+ background:linear-gradient(145deg,#fff 0%,#f7f8fa 70%,#fff0f2 100%) !important;
+ color:#17191f !important;border:1px solid #e1e3e8 !important;
+ border-radius:20px !important;
+ box-shadow:0 10px 24px rgba(17,19,24,.08) !important;
+}
+body:not(.light) .service:before{
+ height:5px !important;
+ background:linear-gradient(90deg,#e50924,#ff6b35,#17191f) !important;opacity:1 !important;
+}
+body:not(.light) .service:hover:not(:disabled){
+ background:linear-gradient(145deg,#fff,#fff0f2) !important;
+ transform:translateY(-4px) !important;
+ border-color:rgba(229,9,36,.5) !important;
+ box-shadow:0 16px 28px rgba(17,19,24,.13),0 0 20px rgba(229,9,36,.08) !important;
+}
+body:not(.light) .service .ico{filter:drop-shadow(0 3px 5px rgba(0,0,0,.12))}
+body:not(.light) .section-title h2,
+body:not(.light) .gold,
+body:not(.light) .admin-tile b{color:var(--x-red) !important}
+body:not(.light) .stat-value{color:#111318 !important}
+body:not(.light) .stat-label,
+body:not(.light) .muted,
+body:not(.light) .service small{color:#68707d !important}
+body:not(.light) .stat-icon{color:var(--x-red) !important}
+body:not(.light) .primary{
+ background:linear-gradient(115deg,#ff4058 0%,#e50924 55%,#bd001c 100%) !important;
+ color:#fff !important;font-weight:800 !important;
+ border:1px solid #ff8a9a !important;border-radius:14px !important;
+ box-shadow:0 8px 20px rgba(229,9,36,.22) !important;
+}
+body:not(.light) .primary:hover:not(:disabled){
+ background:linear-gradient(115deg,#ff6174,#e50924 65%,#a90019) !important;
+ transform:translateY(-2px) !important;
+ box-shadow:0 12px 25px rgba(229,9,36,.3) !important;
+}
+body:not(.light) .secondary{
+ background:linear-gradient(120deg,#252832,#111318) !important;
+ color:#fff !important;border:1px solid #555b67 !important;
+ border-radius:14px !important;box-shadow:0 7px 17px rgba(17,19,24,.16) !important;
+}
+body:not(.light) .secondary:hover:not(:disabled){
+ background:linear-gradient(120deg,#414650,#17191f) !important;
+ transform:translateY(-2px) !important;
+}
+body:not(.light) .linkbtn{color:#d50927 !important}
+body:not(.light) .field input,
+body:not(.light) .field select{
+ background:#fff !important;color:#17191f !important;
+ border:1px solid #cfd3da !important;border-radius:12px !important;
+}
+body:not(.light) .field input:focus,
+body:not(.light) .field select:focus{
+ border-color:var(--x-red) !important;
+ box-shadow:0 0 0 3px rgba(229,9,36,.11) !important;
+}
+body:not(.light) .auth-wrap{
+ background:radial-gradient(circle at 12% 8%,rgba(229,9,36,.12),transparent 34%),
+ radial-gradient(circle at 90% 90%,rgba(255,138,53,.10),transparent 32%),#f5f6f8 !important;
+}
+body:not(.light) .auth-card{
+ background:linear-gradient(145deg,#fff,#f7f8fa) !important;
+ color:#17191f !important;border:1px solid #e2e4e9 !important;
+ border-top:5px solid var(--x-red) !important;border-radius:25px !important;
+ box-shadow:0 22px 55px rgba(17,19,24,.13) !important;
+}
+body:not(.light) .auth-card h1{color:#17191f !important}
+body:not(.light) .auth-tabs button{
+ background:#f0f1f4 !important;color:#30343c !important;
+ border:1px solid #dfe2e7 !important;border-radius:12px !important;
+}
+body:not(.light) .auth-tabs button.active{
+ background:var(--x-red) !important;color:#fff !important;
+ border-color:var(--x-red) !important;
+}
+body:not(.light) .logo,
+body:not(.light) .avatar{
+ background:linear-gradient(135deg,#ff5268,#e50924 65%,#a90019) !important;
+ color:#fff !important;box-shadow:0 7px 20px rgba(229,9,36,.22) !important;
+}
+body:not(.light) .admin-tile{
+ background:linear-gradient(145deg,#fff,#f4f5f7) !important;
+ color:#17191f !important;border:1px solid #dfe2e7 !important;
+ border-radius:18px !important;box-shadow:0 8px 20px rgba(17,19,24,.06) !important;
+}
+body:not(.light) .admin-tile:hover{
+ border-color:rgba(229,9,36,.5) !important;transform:translateY(-3px) !important;
+}
+body:not(.light) .notice,
+body:not(.light) .notice-card{
+ background:linear-gradient(110deg,#fff1f2,#fff8f2) !important;
+ border:1px solid #ffc2ca !important;color:#7e1424 !important;border-radius:14px !important;
+}
+body:not(.light) .pill{background:#eef0f3 !important;color:#333943 !important;border:1px solid #dfe2e7 !important}
+body:not(.light) .pill.warn{background:#fff1dc !important;color:#8a4b00 !important}
+body:not(.light) .pill.good{background:#e6f8ef !important;color:#087445 !important}
+body:not(.light) .pill.bad{background:#ffe8ec !important;color:#b00020 !important}
+body:not(.light) table th{color:#b00020 !important}
+body:not(.light) th,body:not(.light) td{border-bottom-color:#e5e7eb !important}
+body:not(.light) .setting-row{border-bottom-color:#e5e7eb !important}
+body:not(.light) button:focus-visible{outline:3px solid rgba(229,9,36,.5) !important;outline-offset:3px}
+body:not(.light) button:active:not(:disabled){transform:scale(.98)}
+/* Light mode follows the same palette, not the old blue/gold palette. */
+body.light{
+ background:linear-gradient(135deg,#fff,#f4f5f7 62%,#fff0f2) !important;
+ color:#17191f !important;
+}
+.light .topbar{
+ background:linear-gradient(105deg,#fff,#f5f5f6 60%,#ffe8eb) !important;
+ color:#17191f !important;border-bottom:3px solid #e50924 !important;
+}
+.light .topbar .brand span,.light .gold,.light .section-title h2{color:#e50924 !important}
+.light .sidebar{background:linear-gradient(180deg,#17191f,#292c34) !important;color:#fff !important}
+.light .sidebar *{color:inherit}
+.light .panel{background:linear-gradient(145deg,#fff,#f7f8fa) !important;color:#17191f !important;border-color:#e1e3e8 !important}
+.light .service,.light .admin-tile{background:linear-gradient(145deg,#fff,#fff0f2) !important;color:#17191f !important;border-color:#e1e3e8 !important}
+.light .primary{background:linear-gradient(115deg,#ff4058,#e50924 60%,#bd001c) !important;color:#fff !important}
+.light .secondary{background:linear-gradient(120deg,#252832,#111318) !important;color:#fff !important}
+.light .field input,.light .field select{background:#fff !important;color:#17191f !important;border-color:#cfd3da !important}
+.light .notice,.light .notice-card{background:#fff1f2 !important;color:#7e1424 !important}
+@media(max-width:760px){
+ body:not(.light) .topbar{background:linear-gradient(105deg,#111318,#252832 62%,#3a2027) !important}
+ body:not(.light) .panel{border-radius:19px !important}
+ body:not(.light) .service{min-height:124px}
+}
+</style>
+
 </head>
 <body>
 <section id="authScreen" class="auth-wrap">
