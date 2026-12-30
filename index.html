@@ -98,8 +98,11 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}
 </section>
 <section id="page-services" class="page">
 <h2>Buy Services</h2><div class="services" id="allServices"></div>
-<div class="panel" id="dataPanel" style="margin-top:18px"><h3>Buy Data (MTN)</h3>
-<button class="secondary" id="plansBtn">Load MTN Plans</button>
+<div class="panel" id="dataPanel" style="margin-top:18px"><h3>Buy Data</h3>
+<div class="field"><label>Network</label><select id="dataNetwork">
+<option value="01">MTN</option><option value="04">Airtel</option>
+<option value="02">Glo</option><option value="03">T2 (9mobile)</option></select></div>
+<button class="secondary" id="plansBtn">Load Plans</button>
 <div id="plans"></div><p class="muted" id="selectedPlan">Zabi plan a sama.</p>
 <div class="field"><label>Phone number</label><input id="dataPhone" type="tel" maxlength="11" placeholder="08031234567"></div>
 <button class="primary full" id="buyDataBtn" disabled>Buy Data</button>
@@ -147,7 +150,7 @@ const app=initializeApp({apiKey:"AIzaSyDakYFb2TXWb-Qp4wTwEy0vq69eHYOANZ0",authDo
 const auth=getAuth(app),$=i=>document.getElementById(i);
 const money=v=>"₦"+Number(v||0).toLocaleString("en-NG",{minimumFractionDigits:2,maximumFractionDigits:2});
 let user=null,plan=null;
-const SVC=[["📶","Buy Data","MTN available","data"],["📱","Airtime","All networks","airtime"],["📺","Cable TV","Coming soon",""],["💡","Electricity","Coming soon",""],["🎓","Exam Pins","Coming soon",""],["✉️","Bulk SMS","Coming soon",""],["🎟️","Recharge PIN","Coming soon",""],["🔁","Airtime Swap","Coming soon",""]];
+const SVC=[["📶","Buy Data","All networks","data"],["📱","Airtime","All networks","airtime"],["📺","Cable TV","Coming soon",""],["💡","Electricity","Coming soon",""],["🎓","Exam Pins","Coming soon",""],["✉️","Bulk SMS","Coming soon",""],["🎟️","Recharge PIN","Coming soon",""],["🔁","Airtime Swap","Coming soon",""]];
 function render(el){SVC.forEach(s=>{const b=document.createElement("button");b.className="service";b.disabled=!s[3];
 b.innerHTML='<span class="ico">'+s[0]+"</span><strong>"+s[1]+"</strong><small>"+s[2]+"</small>";
 if(s[3])b.onclick=()=>{showPage("services");$(s[3]==="data"?"dataPanel":"airtimePanel").scrollIntoView({behavior:"smooth"})};
@@ -189,8 +192,9 @@ function reqId(k){let s=null;try{s=JSON.parse(localStorage.getItem(k))}catch(e){
 if(s&&Date.now()-s.at<900000)return s.id;
 const id="XRK_"+Date.now()+"_"+Math.random().toString(36).slice(2,8).toUpperCase();
 localStorage.setItem(k,JSON.stringify({id,at:Date.now()}));return id}
+$("dataNetwork").onchange=()=>{plan=null;$("plans").innerHTML="";$("buyDataBtn").disabled=true;$("selectedPlan").textContent="Zabi plan a sama.";$("dataMsg").textContent="Danna Load Plans."};
 $("plansBtn").onclick=async()=>{$("dataMsg").textContent="Loading...";
-try{const d=await post({action:"catalogue",networkId:"01"});$("plans").innerHTML="";plan=null;$("buyDataBtn").disabled=true;
+try{const d=await post({action:"catalogue",networkId:$("dataNetwork").value});$("plans").innerHTML="";plan=null;$("buyDataBtn").disabled=true;
 (d.plans||[]).forEach(p=>{const b=document.createElement("button");b.className="secondary plan";
 b.innerHTML="<span></span><b></b>";b.children[0].textContent=p.name;b.children[1].textContent=money(p.amount);
 b.onclick=()=>{plan=p;$("buyDataBtn").disabled=false;$("selectedPlan").textContent="Selected: "+p.name+" - "+money(p.amount)};
@@ -200,10 +204,10 @@ catch(e){$("dataMsg").textContent=e.message}};
 $("buyDataBtn").onclick=async()=>{if(!plan)return;
 const phone=$("dataPhone").value.trim();
 if(!/^0\d{10}$/.test(phone))return $("dataMsg").textContent="Enter valid 11-digit number.";
-if(!confirm("Buy "+plan.name+" for "+phone+" at "+money(plan.amount)+"?"))return;
-const k="d_"+user.uid+"_"+plan.code+"_"+phone,id=reqId(k);$("statusRequestId").value=id;
+if(!confirm("Buy "+$("dataNetwork").selectedOptions[0].textContent+" "+plan.name+" for "+phone+" at "+money(plan.amount)+"?"))return;
+const k="d_"+user.uid+"_"+$("dataNetwork").value+"_"+plan.code+"_"+phone,id=reqId(k);$("statusRequestId").value=id;
 $("buyDataBtn").disabled=true;$("dataMsg").textContent="Processing, do not press again. "+id;
-try{const d=await post({action:"purchase",networkId:"01",planCode:plan.code,phone,requestId:id});
+try{const d=await post({action:"purchase",networkId:$("dataNetwork").value,planCode:plan.code,phone,requestId:id});
 if(d.status==="SUCCESS"||d.status==="FAILED")localStorage.removeItem(k);
 $("dataMsg").textContent="Status: "+d.status+"\nAmount: "+money(d.amount)+"\nRequest ID: "+id;wallet().catch(()=>{})}
 catch(e){$("dataMsg").textContent="UNKNOWN: "+e.message+"\nCheck Order Status. "+id}};
