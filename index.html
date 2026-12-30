@@ -1,27 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><style>
-@font-face {
-  font-family: "Optimistic";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Optimistic Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
-}
-:where(html) {
-  font-family: "Optimistic", system-ui, sans-serif;
-}
-:where(code, pre, kbd, samp) {
-  font-family: "Optimistic Mono", ui-monospace, monospace;
-}
-</style><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Xerckson Global Service</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:15px Arial,sans-serif;background:#f7f8fa;color:#17191f}
@@ -30,16 +9,15 @@ button,input,select{font:inherit}button{cursor:pointer;border:0}button:disabled{
 .auth{min-height:100vh;display:grid;place-items:center;padding:20px}
 .card{width:min(100%,430px);background:#fff;border-top:5px solid #e50924;border-radius:24px;padding:28px;box-shadow:0 20px 50px #0002}
 .logo{width:56px;height:56px;border-radius:16px;background:#e50924;color:#fff;display:grid;place-items:center;font-size:22px;font-weight:900;margin:auto}
-h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}
-.tabs button{flex:1;padding:11px;border-radius:12px;background:#f0f1f4}.tabs button.active{background:#e50924;color:#fff}
-.field{margin:12px 0}.field label{display:block;font-size:13px;margin-bottom:6px}
+h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.tabs button{flex:1;padding:11px;border-radius:12px;background:#f0f1f4}
+.tabs button.active{background:#e50924;color:#fff}.field{margin:12px 0}.field label{display:block;font-size:13px;margin-bottom:6px}
 .field input,.field select{width:100%;padding:13px;border:1px solid #cfd3da;border-radius:12px;background:#fff}
 .primary{background:#e50924;color:#fff;font-weight:800;padding:13px 17px;border-radius:14px}
-.secondary{background:#17191f;color:#fff;padding:11px 15px;border-radius:14px}
-.full{width:100%}.link{background:none;color:#d50927}.status{white-space:pre-wrap;color:#7e1424;font-size:13px;margin-top:12px;word-break:break-word}
+.secondary{background:#17191f;color:#fff;padding:11px 15px;border-radius:14px}.full{width:100%}
+.link{background:none;color:#d50927}.status{white-space:pre-wrap;color:#7e1424;font-size:13px;margin-top:12px;word-break:break-word}
 .top{height:66px;background:#17191f;color:#fff;border-bottom:3px solid #e50924;display:flex;justify-content:space-between;align-items:center;padding:0 16px;position:sticky;top:0;z-index:5}
-.brand{font-weight:900}.brand span{color:#ff344e}
-.layout{display:grid;grid-template-columns:230px 1fr}.side{background:#1d2027;color:#fff;padding:18px 12px;min-height:calc(100vh - 66px)}
+.brand{font-weight:900}.brand span{color:#ff344e}.layout{display:grid;grid-template-columns:230px 1fr}
+.side{background:#1d2027;color:#fff;padding:18px 12px;min-height:calc(100vh - 66px)}
 .nav{width:100%;text-align:left;background:none;color:#eee;padding:12px;border-radius:10px}.nav.active{background:rgba(229,9,36,.3)}
 .main{padding:22px;max-width:1300px;width:100%;margin:auto}.page{display:none}.page.active{display:block}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.panel{background:#fff;border:1px solid #e1e3e8;border-radius:20px;padding:18px;margin-bottom:16px}
@@ -47,16 +25,16 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}
 .service{background:#fff;border:1px solid #e1e3e8;border-top:5px solid #e50924;border-radius:18px;padding:18px 10px;text-align:center;color:#17191f}
 .service .ico{font-size:26px;display:block}.service small{color:#68707d;display:block}
 .plan{display:flex;justify-content:space-between;width:100%;margin:6px 0;text-align:left}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.side{display:none}.side.open{display:block;position:fixed;z-index:9;top:66px;bottom:0;width:250px}
-.grid{grid-template-columns:repeat(2,1fr)}.services{grid-template-columns:repeat(2,1fr)}}
-</style><script src="https://js.paystack.co/v1/inline.js"></script></head><body>
-<section id="authScreen" class="auth"><div class="card" id="fundPanel"><h3>Fund Wallet</h3>
-<p><b>Manual Transfer:</b> Ka tura kudi zuwa account din da ke kasa, sannan ka turo receipt a WhatsApp, za a saka maka a wallet.</p>
-<p id="bankInfo">Bank: SAKA SUNAN BANK<br>Account Number: SAKA NUMBER<br>Account Name: XERCKSON GLOBAL SERVICE</p>
-<div class="field"><label>Amount (NGN)</label><input id="fundAmount" type="number" min="100" placeholder="e.g. 500"></div>
-<button class="primary" id="paystackBtn">Pay with Paystack (Test)</button>
-<p class="msg" id="fundMsg"></p></div>
-<div class="card">
+.fund-info{background:#fff4f5;border:1px solid #ffd5da;padding:13px;border-radius:13px;margin:12px 0}
+.fund-bank{font-weight:700;line-height:1.8}
+.whatsapp{display:block;text-align:center;background:#168b48;color:#fff;padding:13px;border-radius:13px;text-decoration:none;font-weight:800;margin-top:10px}
+.test-note{font-size:12px;color:#68707d;margin-top:8px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{display:none}.side.open{display:block;position:fixed;z-index:9;top:66px;bottom:0;width:250px}.grid{grid-template-columns:repeat(2,1fr)}.services{grid-template-columns:repeat(2,1fr)}}
+</style>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+</head><body>
+
+<section id="authScreen" class="auth"><div class="card">
 <div class="logo">X</div><h1>XERCKSON <span class="gold">GLOBAL SERVICE</span></h1>
 <p class="muted" style="text-align:center">Your digital services dashboard</p>
 <div class="tabs"><button id="showLogin" class="active">Login</button><button id="showSignup">Create Account</button></div>
@@ -75,8 +53,10 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}
 </form>
 <div id="authStatus" class="status"></div>
 </div></section>
+
 <div id="appScreen" class="hidden">
-<header class="top"><div><button class="secondary" id="menuBtn">☰</button> <span class="brand">XERCKSON <span>GLOBAL SERVICE</span></span></div>
+<header class="top"><div><button class="secondary" id="menuBtn">☰</button>
+<span class="brand">XERCKSON <span>GLOBAL SERVICE</span></span></div>
 <button class="secondary" id="logoutBtn">Logout</button></header>
 <div class="layout">
 <aside class="side" id="sidebar">
@@ -91,51 +71,81 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}
 <button class="nav" data-page="admin">▣ Admin Dashboard</button>
 </aside>
 <main class="main">
+
 <section id="page-dashboard" class="page active">
 <h2>Welcome, <span class="gold" id="welcomeName">Customer</span> 👋</h2>
 <div class="grid">
-<div class="panel">Wallet Balance<div class="big gold" id="walletBalance">₦...</div>
-<button class="secondary" id="refreshBtn">Refresh</button></div>
+<div class="panel">Wallet Balance<div class="big gold" id="walletBalance">₦...</div><button class="secondary" id="refreshBtn">Refresh</button></div>
 <div class="panel">Transactions<div class="big">—</div><span class="muted">Coming soon</span></div>
 <div class="panel">Orders<div class="big">—</div><span class="muted">Coming soon</span></div>
 <div class="panel">Referral<div class="big">₦—</div><span class="muted">Coming soon</span></div>
 </div>
 <h3 class="gold">Our Services</h3><div class="services" id="dashServices"></div>
 </section>
+
 <section id="page-services" class="page">
 <h2>Buy Services</h2><div class="services" id="allServices"></div>
 <div class="panel" id="dataPanel" style="margin-top:18px"><h3>Buy Data</h3>
 <div class="field"><label>Network</label><select id="dataNetwork">
-<option value="01">MTN</option><option value="04">Airtel</option>
-<option value="02">Glo</option><option value="03">T2 (9mobile)</option></select></div>
-<button class="secondary" id="plansBtn">Load Plans</button>
-<div id="plans"></div><p class="muted" id="selectedPlan">Zabi plan a sama.</p>
+<option value="01">MTN</option><option value="04">【entity-Airtel¦canonical_name=Airtel】</option><option value="02">Glo</option><option value="03">T2 (9mobile)</option>
+</select></div>
+<button class="secondary" id="plansBtn">Load Plans</button><div id="plans"></div>
+<p class="muted" id="selectedPlan">Zabi plan a sama.</p>
 <div class="field"><label>Phone number</label><input id="dataPhone" type="tel" maxlength="11" placeholder="08031234567"></div>
-<button class="primary full" id="buyDataBtn" disabled>Buy Data</button>
-<div class="status" id="dataMsg"></div></div>
+<button class="primary full" id="buyDataBtn" disabled>Buy Data</button><div class="status" id="dataMsg"></div>
+</div>
 <div class="panel" id="airtimePanel"><h3>Buy Airtime</h3>
 <div class="field"><label>Network</label><select id="airNetwork">
-<option value="01">MTN</option><option value="04">Airtel</option>
-<option value="02">Glo</option><option value="03">9mobile</option></select></div>
+<option value="01">MTN</option><option value="04">【entity-Airtel¦canonical_name=Airtel】</option><option value="02">Glo</option><option value="03">9mobile</option>
+</select></div>
 <div class="field"><label>Phone number</label><input id="airPhone" type="tel" maxlength="11" placeholder="08031234567"></div>
 <div class="field"><label>Amount (50 - 1000)</label><input id="airAmount" type="number" min="50" max="1000" placeholder="50"></div>
-<button class="primary full" id="buyAirBtn">Buy Airtime</button>
-<div class="status" id="airMsg"></div></div>
+<button class="primary full" id="buyAirBtn">Buy Airtime</button><div class="status" id="airMsg"></div>
+</div>
 <div class="panel"><h3>Order Status</h3>
 <div class="field"><label>Request ID</label><input id="statusRequestId"></div>
-<button class="secondary" id="statusBtn">Check Order Status</button>
-<div class="status" id="statusMsg"></div></div>
+<button class="secondary" id="statusBtn">Check Order Status</button><div class="status" id="statusMsg"></div>
+</div>
 </section>
-<section id="page-wallet" class="page"><h2>My Wallet</h2>
+
+<section id="page-wallet" class="page">
+<h2>My Wallet</h2>
 <div class="panel">Available Balance<div class="big gold" id="walletBalance2">₦...</div>
-<p class="muted">Fund Wallet coming soon.</p>
-<button class="secondary" id="refreshBtn2">Refresh Balance</button></div></section>
-<section id="page-transactions" class="page"><h2>Wallet Transactions</h2>
-<div class="panel muted">Transaction history coming soon.</div></section>
-<section id="page-orders" class="page"><h2>My Orders</h2>
-<div class="panel muted">Order history coming soon. Use Order Status in Buy Services.</div></section>
-<section id="page-referrals" class="page"><h2>Referral &amp; Commission</h2>
-<div class="panel muted">Referral tracking coming soon.</div></section>
+<button class="secondary" id="refreshBtn2">Refresh Balance</button></div>
+
+<div class="panel" id="fundPanel">
+<h3 class="gold">Fund Wallet</h3><p class="muted">Choose your preferred funding method.</p>
+
+<div class="fund-info">
+<h4>Automatic Bank Transfer (Monnify)</h4>
+<p>Ka danna button din kasa domin samun account number naka na musamman. Duk kudin da ka tura zuwa account din, zai shiga wallet dinka kai tsaye, babu bukatar receipt.</p>
+<button class="primary full" id="monnifyBtn" type="button">Get My Virtual Account</button>
+<div id="monnifyAccounts" style="margin-top:12px"></div>
+<p class="status" id="monnifyMsg"></p>
+</div>
+
+<div class="fund-info">
+<h4>Manual Bank Transfer</h4>
+<p>Ka tura kudi zuwa account din da ke kasa. Bayan transfer, ka turo receipt ta WhatsApp domin admin ya tabbatar da biyan kudin ya saka maka a wallet.</p>
+<div class="fund-bank" id="bankInfo">Bank: SAKA SUNAN BANK<br>Account Number: SAKA NUMBER<br>Account Name: XERCKSON GLOBAL SERVICE</div>
+</div>
+<div class="field"><label>Transfer Amount (NGN)</label><input id="manualAmount" type="number" min="100" placeholder="e.g. 500"></div>
+<a class="whatsapp" id="manualWhatsApp" href="https://wa.me/2348061217720" target="_blank" rel="noopener">Send Transfer Receipt on WhatsApp</a>
+<div class="test-note">Manual transfer ba ya saka kudi kai tsaye. Admin zai tabbatar da receipt sannan ya yi credit.</div>
+
+<hr style="border:0;border-top:1px solid #eee;margin:22px 0">
+<h3>Paystack Funding</h3><p class="muted">Fund your wallet using Paystack test payment.</p>
+<div class="field"><label>Amount (NGN)</label><input id="fundAmount" type="number" min="100" step="1" placeholder="e.g. 500"></div>
+<button class="primary full" id="paystackBtn">Pay with Paystack (Test)</button>
+<button class="secondary full" id="retryFundingBtn" style="margin-top:10px" disabled>Retry Payment Verification</button>
+<p class="status" id="fundMsg"></p>
+<p class="test-note">Test mode only. Wannan ba live payment ba ne. Kada ka yi amfani da katin bankinka na gaske a test mode.</p>
+</div>
+</section>
+
+<section id="page-transactions" class="page"><h2>Wallet Transactions</h2><div class="panel muted">Transaction history coming soon.</div></section>
+<section id="page-orders" class="page"><h2>My Orders</h2><div class="panel muted">Order history coming soon. Use Order Status in Buy Services.</div></section>
+<section id="page-referrals" class="page"><h2>Referral &amp; Commission</h2><div class="panel muted">Referral tracking coming soon.</div></section>
 <section id="page-profile" class="page"><h2>My Profile</h2><div class="panel">
 <div class="field"><label>Name</label><input id="profileName" readonly></div>
 <div class="field"><label>Email</label><input id="profileEmail" readonly></div>
@@ -146,110 +156,205 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}
 <button class="primary" id="logoutBtn2">Logout</button></div></section>
 <section id="page-admin" class="page"><h2>Admin Dashboard</h2>
 <div class="panel muted">Admin actions coming soon. Admin access is verified by the server.</div></section>
+
 <p class="muted" style="text-align:center">© Xerckson Global Service</p>
 </main></div></div>
+
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,sendEmailVerification,updateProfile,signOut}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
 const BACKEND="https://script.google.com/macros/s/AKfycbw0Ei0jOR2vOP_JhZtNeCpbZ8Soe5jANSdpg4OSsARApaooYc2X2eGgiDRD9SN1_Xld/exec";
 const app=initializeApp({apiKey:"AIzaSyDakYFb2TXWb-Qp4wTwEy0vq69eHYOANZ0",authDomain:"xerckson-global-service.firebaseapp.com",projectId:"xerckson-global-service",storageBucket:"xerckson-global-service.firebasestorage.app",messagingSenderId:"372139979585",appId:"1:372139979585:web:69762377fbf519eb81e7c0"});
-const auth=getAuth(app),$=i=>document.getElementById(i);
+const auth=getAuth(app);const $=i=>document.getElementById(i);
 const money=v=>"₦"+Number(v||0).toLocaleString("en-NG",{minimumFractionDigits:2,maximumFractionDigits:2});
-let user=null,plan=null;
+let user=null,plan=null,fundingReference=null,fundingAmount=null;
+
 const SVC=[["📶","Buy Data","All networks","data"],["📱","Airtime","All networks","airtime"],["📺","Cable TV","Coming soon",""],["💡","Electricity","Coming soon",""],["🎓","Exam Pins","Coming soon",""],["✉️","Bulk SMS","Coming soon",""],["🎟️","Recharge PIN","Coming soon",""],["🔁","Airtime Swap","Coming soon",""]];
 function render(el){SVC.forEach(s=>{const b=document.createElement("button");b.className="service";b.disabled=!s[3];
 b.innerHTML='<span class="ico">'+s[0]+"</span><strong>"+s[1]+"</strong><small>"+s[2]+"</small>";
-if(s[3])b.onclick=()=>{showPage("services");$(s[3]==="data"?"dataPanel":"airtimePanel").scrollIntoView({behavior:"smooth"})};
-el.appendChild(b)})}
+if(s[3])b.onclick=()=>{showPage("services");$(s[3]==="data"?"dataPanel":"airtimePanel").scrollIntoView({behavior:"smooth"});};
+el.appendChild(b);});}
 render($("dashServices"));render($("allServices"));
+
 function showPage(n){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
 $("page-"+n).classList.add("active");
 document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===n));
-$("sidebar").classList.remove("open");scrollTo(0,0)}
+$("sidebar").classList.remove("open");window.scrollTo(0,0);}
 document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 $("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
-function showAuth(login){$("loginForm").classList.toggle("hidden",!login);
-$("signupForm").classList.toggle("hidden",login);
-$("showLogin").classList.toggle("active",login);$("showSignup").classList.toggle("active",!login)}
+
+function showAuth(login){$("loginForm").classList.toggle("hidden",!login);$("signupForm").classList.toggle("hidden",login);
+$("showLogin").classList.toggle("active",login);$("showSignup").classList.toggle("active",!login);}
 $("showLogin").onclick=()=>showAuth(true);$("showSignup").onclick=()=>showAuth(false);
+
 $("loginForm").onsubmit=async e=>{e.preventDefault();$("authStatus").textContent="Signing in...";
-try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value)}
-catch(x){$("authStatus").textContent="Login failed: "+(x.code||x.message)}};
+try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);}
+catch(x){$("authStatus").textContent="Login failed: "+(x.code||x.message);}};
+
 $("signupForm").onsubmit=async e=>{e.preventDefault();
 try{const c=await createUserWithEmailAndPassword(auth,$("signupEmail").value.trim(),$("signupPassword").value);
 await updateProfile(c.user,{displayName:$("signupName").value.trim()});
-try{await sendEmailVerification(c.user)}catch(_){}}
-catch(x){$("authStatus").textContent="Registration failed: "+(x.code||x.message)}};
+try{await sendEmailVerification(c.user);}catch(_){}}
+catch(x){$("authStatus").textContent="Registration failed: "+(x.code||x.message);}};
+
 async function reset(){const em=($("loginEmail").value||user?.email||"").trim();
-if(!em)return $("authStatus").textContent="Enter email first.";
-try{await sendPasswordResetEmail(auth,em);$("authStatus").textContent="Reset email sent.";alert("Reset email sent.")}
-catch(x){alert(x.code||x.message)}}
+if(!em){$("authStatus").textContent="Enter email first.";return;}
+try{await sendPasswordResetEmail(auth,em);$("authStatus").textContent="Reset email sent.";alert("Reset email sent.");}
+catch(x){alert(x.code||x.message);}}
 $("forgotBtn").onclick=reset;$("resetBtn").onclick=reset;
-$("verifyBtn").onclick=async()=>{try{await sendEmailVerification(user);alert("Verification sent.")}catch(x){alert(x.code)}};
+$("verifyBtn").onclick=async()=>{try{await sendEmailVerification(user);alert("Verification sent.");}catch(x){alert(x.code);}};
 $("logoutBtn").onclick=()=>signOut(auth);$("logoutBtn2").onclick=()=>signOut(auth);
-async function post(p){const idToken=await user.getIdToken(true);
+
+async function post(p){if(!user)throw new Error("Please login first.");
+const idToken=await user.getIdToken(true);
 const r=await fetch(BACKEND,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...p,idToken})});
-const d=await r.json();if(!d.success)throw new Error(d.error||"Failed");return d}
+const d=await r.json();if(!d.success)throw new Error(d.error||"Request failed");return d;}
+
 async function wallet(){const d=await post({action:"getWallet"});
-$("walletBalance").textContent=money(d.balance);$("walletBalance2").textContent=money(d.balance)}
+$("walletBalance").textContent=money(d.balance);$("walletBalance2").textContent=money(d.balance);return d;}
 $("refreshBtn").onclick=()=>wallet().catch(e=>alert(e.message));
 $("refreshBtn2").onclick=()=>wallet().catch(e=>alert(e.message));
-function reqId(k){let s=null;try{s=JSON.parse(localStorage.getItem(k))}catch(e){}
+
+function reqId(k){let s=null;try{s=JSON.parse(localStorage.getItem(k));}catch(e){}
 if(s&&Date.now()-s.at<900000)return s.id;
 const id="XRK_"+Date.now()+"_"+Math.random().toString(36).slice(2,8).toUpperCase();
-localStorage.setItem(k,JSON.stringify({id,at:Date.now()}));return id}
-$("dataNetwork").onchange=()=>{plan=null;$("plans").innerHTML="";$("buyDataBtn").disabled=true;$("selectedPlan").textContent="Zabi plan a sama.";$("dataMsg").textContent="Danna Load Plans."};
+localStorage.setItem(k,JSON.stringify({id,at:Date.now()}));return id;}
+
+$("dataNetwork").onchange=()=>{plan=null;$("plans").innerHTML="";$("buyDataBtn").disabled=true;
+$("selectedPlan").textContent="Zabi plan a sama.";$("dataMsg").textContent="Danna Load Plans.";};
+
 $("plansBtn").onclick=async()=>{$("dataMsg").textContent="Loading...";
-try{const d=await post({action:"catalogue",networkId:$("dataNetwork").value});$("plans").innerHTML="";plan=null;$("buyDataBtn").disabled=true;
+try{const d=await post({action:"catalogue",networkId:$("dataNetwork").value});
+$("plans").innerHTML="";plan=null;$("buyDataBtn").disabled=true;
 (d.plans||[]).forEach(p=>{const b=document.createElement("button");b.className="secondary plan";
 b.innerHTML="<span></span><b></b>";b.children[0].textContent=p.name;b.children[1].textContent=money(p.amount);
-b.onclick=()=>{plan=p;$("buyDataBtn").disabled=false;$("selectedPlan").textContent="Selected: "+p.name+" - "+money(p.amount)};
-$("plans").appendChild(b)});
-$("dataMsg").textContent=(d.plans||[]).length+" plans loaded."}
-catch(e){$("dataMsg").textContent=e.message}};
-$("buyDataBtn").onclick=async()=>{if(!plan)return;
-const phone=$("dataPhone").value.trim();
-if(!/^0\d{10}$/.test(phone))return $("dataMsg").textContent="Enter valid 11-digit number.";
+b.onclick=()=>{plan=p;$("buyDataBtn").disabled=false;$("selectedPlan").textContent="Selected: "+p.name+" - "+money(p.amount);};
+$("plans").appendChild(b);});
+$("dataMsg").textContent=(d.plans||[]).length+" plans loaded.";}
+catch(e){$("dataMsg").textContent=e.message;}};
+
+$("buyDataBtn").onclick=async()=>{if(!plan)return;const phone=$("dataPhone").value.trim();
+if(!/^0\d{10}$/.test(phone)){$("dataMsg").textContent="Enter valid 11-digit number.";return;}
 if(!confirm("Buy "+$("dataNetwork").selectedOptions[0].textContent+" "+plan.name+" for "+phone+" at "+money(plan.amount)+"?"))return;
-const k="d_"+user.uid+"_"+$("dataNetwork").value+"_"+plan.code+"_"+phone,id=reqId(k);$("statusRequestId").value=id;
-$("buyDataBtn").disabled=true;$("dataMsg").textContent="Processing, do not press again. "+id;
+const k="d_"+user.uid+"_"+$("dataNetwork").value+"_"+plan.code+"_"+phone;const id=reqId(k);
+$("statusRequestId").value=id;$("buyDataBtn").disabled=true;
+$("dataMsg").textContent="Processing, do not press again. "+id;
 try{const d=await post({action:"purchase",networkId:$("dataNetwork").value,planCode:plan.code,phone,requestId:id});
 if(d.status==="SUCCESS"||d.status==="FAILED")localStorage.removeItem(k);
-$("dataMsg").textContent="Status: "+d.status+"\nAmount: "+money(d.amount)+"\nRequest ID: "+id;wallet().catch(()=>{})}
-catch(e){$("dataMsg").textContent="UNKNOWN: "+e.message+"\nCheck Order Status. "+id}};
-$("buyAirBtn").onclick=async()=>{
-const networkId=$("airNetwork").value,name=$("airNetwork").selectedOptions[0].textContent;
-const phone=$("airPhone").value.trim(),amount=Number($("airAmount").value);
-if(!/^0\d{10}$/.test(phone))return $("airMsg").textContent="Enter valid 11-digit number.";
-if(!Number.isInteger(amount)||amount<50||amount>1000)return $("airMsg").textContent="Amount 50 to 1000.";
+$("dataMsg").textContent="Status: "+d.status+"\nAmount: "+money(d.amount)+"\nRequest ID: "+id;
+wallet().catch(()=>{});}
+catch(e){$("dataMsg").textContent="UNKNOWN: "+e.message+"\nCheck Order Status. "+id;}
+finally{$("buyDataBtn").disabled=!plan;}};
+
+$("buyAirBtn").onclick=async()=>{const networkId=$("airNetwork").value;
+const name=$("airNetwork").selectedOptions[0].textContent;
+const phone=$("airPhone").value.trim();const amount=Number($("airAmount").value);
+if(!/^0\d{10}$/.test(phone)){$("airMsg").textContent="Enter valid 11-digit number.";return;}
+if(!Number.isInteger(amount)||amount<50||amount>1000){$("airMsg").textContent="Amount 50 to 1000.";return;}
 if(!confirm("Buy "+name+" airtime "+money(amount)+" for "+phone+"?"))return;
-const k="a_"+user.uid+"_"+networkId+"_"+amount+"_"+phone,id=reqId(k);$("statusRequestId").value=id;
-$("buyAirBtn").disabled=true;$("airMsg").textContent="Processing, do not press again. "+id;
+const k="a_"+user.uid+"_"+networkId+"_"+amount+"_"+phone;const id=reqId(k);
+$("statusRequestId").value=id;$("buyAirBtn").disabled=true;
+$("airMsg").textContent="Processing, do not press again. "+id;
 try{const d=await post({action:"buyAirtime",networkId,amount,phone,requestId:id});
 if(d.status==="SUCCESS"||d.status==="FAILED")localStorage.removeItem(k);
-$("airMsg").textContent="Status: "+d.status+"\nAmount: "+money(d.amount)+"\nRequest ID: "+id;wallet().catch(()=>{})}
-catch(e){$("airMsg").textContent="UNKNOWN: "+e.message+"\nCheck Order Status. "+id}
-finally{$("buyAirBtn").disabled=false}};
+$("airMsg").textContent="Status: "+d.status+"\nAmount: "+money(d.amount)+"\nRequest ID: "+id;
+wallet().catch(()=>{});}
+catch(e){$("airMsg").textContent="UNKNOWN: "+e.message+"\nCheck Order Status. "+id;}
+finally{$("buyAirBtn").disabled=false;}};
+
 $("statusBtn").onclick=async()=>{const id=$("statusRequestId").value.trim();if(!id)return;
 try{const d=await post({action:"orderStatus",requestId:id});
-$("statusMsg").textContent="Status: "+d.status+"\nPlan: "+d.planCode+"\nAmount: "+money(d.amount)+"\nStage: "+d.stage;wallet().catch(()=>{})}
-catch(e){$("statusMsg").textContent=e.message}};
+$("statusMsg").textContent="Status: "+d.status+"\nPlan: "+d.planCode+"\nAmount: "+money(d.amount)+"\nStage: "+d.stage;
+wallet().catch(()=>{});}catch(e){$("statusMsg").textContent=e.message;}};
+
 onAuthStateChanged(auth,u=>{user=u;
 $("authScreen").classList.toggle("hidden",!!u);$("appScreen").classList.toggle("hidden",!u);
 if(u){const n=u.displayName||u.email.split("@")[0];$("welcomeName").textContent=n;
 $("profileName").value=u.displayName||"";$("profileEmail").value=u.email;
 $("profileVerified").value=u.emailVerified?"Verified":"Not verified";
-showPage("dashboard");wallet().catch(e=>$("walletBalance").textContent="Error")}});
+showPage("dashboard");
+wallet().catch(()=>{$("walletBalance").textContent="Error";$("walletBalance2").textContent="Error";});
+restorePendingFunding();}});
 
+/* MONNIFY VIRTUAL ACCOUNT */
+$("monnifyBtn").onclick=async()=>{
+$("monnifyBtn").disabled=true;
+$("monnifyMsg").textContent="Loading your virtual account...";
+try{
+const d=await post({action:"getVirtualAccount"});
+const box=$("monnifyAccounts");box.innerHTML="";
+(d.accounts||[]).forEach(a=>{
+const div=document.createElement("div");div.className="fund-bank";div.style.marginBottom="12px";
+const b=document.createElement("div");b.textContent="Bank: "+(a.bankName||"");
+const n=document.createElement("div");n.textContent="Account Number: "+(a.accountNumber||"");
+const nm=document.createElement("div");nm.textContent="Account Name: "+(a.accountName||"");
+const cp=document.createElement("button");cp.className="secondary";cp.type="button";
+cp.textContent="Copy Account Number";
+cp.onclick=()=>{navigator.clipboard.writeText(String(a.accountNumber||""));
+cp.textContent="Copied";setTimeout(()=>cp.textContent="Copy Account Number",2000);};
+div.appendChild(b);div.appendChild(n);div.appendChild(nm);div.appendChild(cp);
+box.appendChild(div);});
+$("monnifyMsg").textContent=(d.accounts||[]).length
+?"Ka tura kudi zuwa account din sama. Wallet dinka zai karu kai tsaye."
+:"No account returned. Try again.";
+}catch(e){$("monnifyMsg").textContent="Error: "+e.message;}
+finally{$("monnifyBtn").disabled=false;}};
+
+/* FUNDING SETTINGS */
 const PAYSTACK_PUBLIC_KEY="pk_test_SAKA_NAKA_ANAN";
+
+$("manualWhatsApp").onclick=e=>{const amount=Number($("manualAmount").value);
+if(!Number.isInteger(amount)||amount<100){e.preventDefault();alert("Enter a valid amount of at least N100.");return;}
+const message="Hello Xerckson Global Service.\nI have made a manual wallet funding transfer.\nAmount: NGN "+amount+"\nEmail: "+(user?.email||"")+"\nPlease verify my payment. I will attach my receipt.";
+$("manualWhatsApp").href="https://wa.me/2348061217720?text="+encodeURIComponent(message);};
+
+function saveFunding(ref,amount){fundingReference=ref;fundingAmount=amount;
+try{localStorage.setItem("xerckson_pending_funding_"+user.uid,JSON.stringify({reference:ref,amount:amount}));}catch(e){}
+$("retryFundingBtn").disabled=false;}
+function clearFunding(){fundingReference=null;fundingAmount=null;
+try{localStorage.removeItem("xerckson_pending_funding_"+user.uid);}catch(e){}
+$("retryFundingBtn").disabled=true;}
+
+async function verifyWalletFunding(ref,amount){
+if(!user)throw new Error("Please login first.");
+if(!ref||!amount)throw new Error("Missing payment reference or amount.");
+$("fundMsg").textContent="Verifying payment. Please wait...";
+try{const result=await post({action:"verifyFunding",reference:ref,amount:amount});
+$("fundMsg").textContent=result.message||"Payment verification completed.";
+clearFunding();await wallet();return result;}
+catch(e){$("fundMsg").textContent="Verification pending.\nReference: "+ref+"\n"+e.message+"\nDo not pay again. Use Retry Payment Verification.";throw e;}}
+
+function restorePendingFunding(){if(!user)return;
+try{const saved=JSON.parse(localStorage.getItem("xerckson_pending_funding_"+user.uid));
+if(saved&&saved.reference&&saved.amount){fundingReference=saved.reference;fundingAmount=saved.amount;
+$("retryFundingBtn").disabled=false;
+$("fundMsg").textContent="An samu payment verification da bai kammala ba.\nReference: "+saved.reference+"\nDanna Retry Payment Verification.";}}catch(e){}}
+
+$("retryFundingBtn").onclick=async()=>{
+if(!fundingReference||!fundingAmount)restorePendingFunding();
+if(!fundingReference||!fundingAmount){$("fundMsg").textContent="No pending payment found.";return;}
+$("retryFundingBtn").disabled=true;
+try{await verifyWalletFunding(fundingReference,fundingAmount);}
+catch(e){$("retryFundingBtn").disabled=false;}};
+
 $("paystackBtn").onclick=()=>{
- const amt=Number($("fundAmount").value);
- if(!(amt>=100)){$("fundMsg").textContent="Saka amount daga N100 zuwa sama.";return}
- if(PAYSTACK_PUBLIC_KEY.indexOf("SAKA")>-1){$("fundMsg").textContent="Admin bai saka Paystack public key ba tukuna. Yi manual transfer.";return}
- const ref="XRK_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
- PaystackPop.setup({key:PAYSTACK_PUBLIC_KEY,email:user.email,amount:amt*100,ref:ref,currency:"NGN",
-  callback:function(r){$("fundMsg").textContent="Ana tabbatarwa...";
-   post({action:"verifyFunding",reference:r.reference}).then(x=>{$("fundMsg").textContent=x.message||"An saka kudin.";refreshWallet()}).catch(e=>$("fundMsg").textContent=e.message)},
-  onClose:function(){$("fundMsg").textContent="An rufe biyan."}}).openIframe();
-};
-</script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
+if(!user){$("fundMsg").textContent="Please login first.";return;}
+const amt=Number($("fundAmount").value);
+if(!Number.isInteger(amt)||amt<100){$("fundMsg").textContent="Saka amount daga N100 zuwa sama.";return;}
+if(PAYSTACK_PUBLIC_KEY.indexOf("SAKA")>-1){$("fundMsg").textContent="Admin bai saka Paystack test public key ba tukuna. Yi manual transfer.";return;}
+if(!PAYSTACK_PUBLIC_KEY.startsWith("pk_test_")){$("fundMsg").textContent="An hana wannan checkout: ana bukatar Paystack TEST public key.";return;}
+if(typeof PaystackPop==="undefined"){$("fundMsg").textContent="Paystack bai loda ba. Duba internet connection.";return;}
+const ref="XRK_"+Date.now()+"_"+Math.random().toString(36).slice(2,8).toUpperCase();
+saveFunding(ref,amt);$("paystackBtn").disabled=true;
+$("fundMsg").textContent="Opening Paystack test checkout...";
+try{const handler=PaystackPop.setup({key:PAYSTACK_PUBLIC_KEY,email:user.email,amount:amt*100,ref:ref,currency:"NGN",
+callback:function(response){saveFunding(response.reference,amt);
+verifyWalletFunding(response.reference,amt).catch(()=>{}).finally(()=>{$("paystackBtn").disabled=false;});},
+onClose:function(){$("fundMsg").textContent="An rufe Paystack checkout.\nIdan an kammala biyan kuɗi, yi Retry Payment Verification.";$("paystackBtn").disabled=false;}});
+handler.openIframe();}
+catch(e){$("fundMsg").textContent="Paystack error: "+e.message;$("paystackBtn").disabled=false;}};
+
+document.querySelector('[data-page="wallet"]').addEventListener("click",()=>{if(user)restorePendingFunding();});
+</script>
+</body></html>
