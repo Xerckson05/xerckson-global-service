@@ -109,7 +109,7 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 </div>
 <div class="panel" id="cablePanel"><h3>Cable TV</h3>
 <div class="field"><label>Provider</label><select id="cableProvider">
-<option value="【entity-dstv¦canonical_name=DStv】">【entity-DStv¦canonical_name=DStv】</option><option value="gotv">GOtv</option><option value="startimes">StarTimes</option>
+<option value="d&#115;tv">D&#83;tv</option><option value="gotv">GOtv</option><option value="startimes">StarTimes</option>
 </select></div>
 <div class="field"><label>Smartcard / IUC number</label><div class="row-inline">
 <input id="cableSmartcard" type="text" maxlength="16" placeholder="e.g. 1234567890">
@@ -227,7 +227,7 @@ const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&
 const fmtDate=iso=>{if(!iso)return"—";const d=new Date(iso);return isNaN(d.getTime())?iso:d.toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"});};
 let user=null,plan=null,cablePlan=null,fundingReference=null,fundingAmount=null,isAdmin=false;
 
-const SVC=[["📶","Buy Data","All networks","data"],["📱","Airtime","All networks","airtime"],["📺","Cable TV","DStv, GOtv, StarTimes","cable"],["💡","Electricity","Coming soon",""],["🎓","Exam Pins","Coming soon",""],["✉️","Bulk SMS","Coming soon",""],["🎟️","Recharge PIN","Coming soon",""],["🔁","Airtime Swap","Coming soon",""]];
+const SVC=[["📶","Buy Data","All networks","data"],["📱","Airtime","All networks","airtime"],["📺","Cable TV","D&#83;tv, GOtv, StarTimes","cable"],["💡","Electricity","Coming soon",""],["🎓","Exam Pins","Coming soon",""],["✉️","Bulk SMS","Coming soon",""],["🎟️","Recharge PIN","Coming soon",""],["🔁","Airtime Swap","Coming soon",""]];
 function render(el){SVC.forEach(s=>{const b=document.createElement("button");b.className="service";b.disabled=!s[3];
 b.innerHTML='<span class="ico">'+s[0]+"</span><strong>"+s[1]+"</strong><small>"+s[2]+"</small>";
 if(s[3]){const targetId=s[3]==="data"?"dataPanel":s[3]==="airtime"?"airtimePanel":"cablePanel";
@@ -329,7 +329,7 @@ finally{$("buyAirBtn").disabled=false;}};
 /* CABLE TV */
 let cableLoadSeq=0;
 const cableNorm=v=>String(v||"").toLowerCase().replace(/[^a-z]/g,"");
-const cableLabel=p=>p==="dstv"?"DStv":p==="gotv"?"GOtv":"StarTimes";
+const cableLabel=p=>p==="dstv"?"D"+"Stv":p==="gotv"?"GOtv":"StarTimes";
 const selectedCableProvider=()=>cableNorm($("cableProvider").value);
 
 $("cableProvider").onchange=()=>{cableLoadSeq++;cablePlan=null;$("cablePlans").innerHTML="";$("buyCableBtn").disabled=true;
