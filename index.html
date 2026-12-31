@@ -30,7 +30,11 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 .whatsapp{display:block;text-align:center;background:#168b48;color:#fff;padding:13px;border-radius:13px;text-decoration:none;font-weight:800;margin-top:10px}
 .test-note{font-size:12px;color:#68707d;margin-top:8px}
 .userrow{display:flex;justify-content:space-between;width:100%;margin:6px 0;text-align:left;word-break:break-all}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.side{display:none}.side.open{display:block;position:fixed;z-index:9;top:66px;bottom:0;width:250px}.grid{grid-template-columns:repeat(2,1fr)}.services{grid-template-columns:repeat(2,1fr)}}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}.tbl th,.tbl td{padding:10px 8px;border-bottom:1px solid #eceef2;text-align:left;vertical-align:top}
+.tbl th{background:#f7f8fa;font-weight:700}.badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef0f4}
+.badge.ok{background:#dcfce7;color:#166534}.badge.fail{background:#fee2e2;color:#991b1b}.badge.pend{background:#fef3c7;color:#92400e}
+.row-inline{display:flex;gap:8px;flex-wrap:wrap}.row-inline input{flex:1;min-width:180px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{display:none}.side.open{display:block;position:fixed;z-index:9;top:66px;bottom:0;width:250px}.grid{grid-template-columns:repeat(2,1fr)}.services{grid-template-columns:repeat(2,1fr)}.tbl{display:block;overflow-x:auto}}
 </style>
 <script src="https://js.paystack.co/v1/inline.js"></script>
 </head><body>
@@ -77,8 +81,8 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 <h2>Welcome, <span class="gold" id="welcomeName">Customer</span> 👋</h2>
 <div class="grid">
 <div class="panel">Wallet Balance<div class="big gold" id="walletBalance">₦...</div><button class="secondary" id="refreshBtn">Refresh</button></div>
-<div class="panel">Transactions<div class="big">—</div><span class="muted">Coming soon</span></div>
-<div class="panel">Orders<div class="big">—</div><span class="muted">Coming soon</span></div>
+<div class="panel">Transactions<div class="big" id="dashTxCount">—</div><span class="muted">Recent ledger</span></div>
+<div class="panel">Orders<div class="big" id="dashOrderCount">—</div><span class="muted">Recent orders</span></div>
 <div class="panel">Referral<div class="big">₦—</div><span class="muted">Coming soon</span></div>
 </div>
 <h3 class="gold">Our Services</h3><div class="services" id="dashServices"></div>
@@ -102,6 +106,20 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 <div class="field"><label>Phone number</label><input id="airPhone" type="tel" maxlength="11" placeholder="08031234567"></div>
 <div class="field"><label>Amount (50 - 1000)</label><input id="airAmount" type="number" min="50" max="1000" placeholder="50"></div>
 <button class="primary full" id="buyAirBtn">Buy Airtime</button><div class="status" id="airMsg"></div>
+</div>
+<div class="panel" id="cablePanel"><h3>Cable TV</h3>
+<div class="field"><label>Provider</label><select id="cableProvider">
+<option value="dstv">DStv</option><option value="gotv">GOtv</option><option value="startimes">StarTimes</option><option value="showmax">Showmax</option>
+</select></div>
+<div class="field"><label>Smartcard / IUC number</label><div class="row-inline">
+<input id="cableSmartcard" type="text" maxlength="16" placeholder="e.g. 1234567890">
+<button class="secondary" id="cableVerifyBtn" type="button">Verify Smartcard</button>
+</div></div>
+<div class="status" id="cableVerifyMsg"></div>
+<button class="secondary" id="cablePlansBtn" type="button" style="margin-top:8px">Load Packages</button><div id="cablePlans"></div>
+<p class="muted" id="selectedCablePlan">Zabi package a sama.</p>
+<div class="field"><label>Phone number</label><input id="cablePhone" type="tel" maxlength="11" placeholder="08031234567"></div>
+<button class="primary full" id="buyCableBtn" disabled>Buy Cable TV</button><div class="status" id="cableMsg"></div>
 </div>
 <div class="panel"><h3>Order Status</h3>
 <div class="field"><label>Request ID</label><input id="statusRequestId"></div>
@@ -128,7 +146,7 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 <div class="fund-info">
 <h4>Manual Bank Transfer</h4>
 <p>Ka tura kudi zuwa account din da ke kasa. Bayan transfer, ka turo receipt ta WhatsApp domin admin ya tabbatar da biyan kudin ya saka maka a wallet.</p>
-<div class="fund-bank" id="bankInfo">Bank: SAKA SUNAN BANK<br>Account Number: SAKA NUMBER<br>Account Name: XERCKSON GLOBAL SERVICE</div>
+<div class="fund-bank" id="bankInfo">Bank: OPay<br>Account Number: 9126175143<br>Account Name: Zakari Abubakar</div>
 </div>
 <div class="field"><label>Transfer Amount (NGN)</label><input id="manualAmount" type="number" min="100" placeholder="e.g. 500"></div>
 <a class="whatsapp" id="manualWhatsApp" href="https://wa.me/2348061217720" target="_blank" rel="noopener">Send Transfer Receipt on WhatsApp</a>
@@ -144,8 +162,26 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 </div>
 </section>
 
-<section id="page-transactions" class="page"><h2>Wallet Transactions</h2><div class="panel muted">Transaction history coming soon.</div></section>
-<section id="page-orders" class="page"><h2>My Orders</h2><div class="panel muted">Order history coming soon. Use Order Status in Buy Services.</div></section>
+<section id="page-transactions" class="page"><h2>Wallet Transactions</h2>
+<div class="panel">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+<span class="muted">Recent 20 ledger entries (funding, debit, refund, adjustment).</span>
+<button class="secondary" id="txRefreshBtn" type="button">Refresh</button>
+</div>
+<div id="txList"><p class="muted">Loading...</p></div>
+<div class="status" id="txMsg"></div>
+</div></section>
+
+<section id="page-orders" class="page"><h2>My Orders</h2>
+<div class="panel">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+<span class="muted">Recent 20 service orders and statuses.</span>
+<button class="secondary" id="ordersRefreshBtn" type="button">Refresh</button>
+</div>
+<div id="ordersList"><p class="muted">Loading...</p></div>
+<div class="status" id="ordersMsg"></div>
+</div></section>
+
 <section id="page-referrals" class="page"><h2>Referral &amp; Commission</h2><div class="panel muted">Referral tracking coming soon.</div></section>
 <section id="page-profile" class="page"><h2>My Profile</h2><div class="panel">
 <div class="field"><label>Name</label><input id="profileName" readonly></div>
@@ -187,12 +223,15 @@ const BACKEND="https://script.google.com/macros/s/AKfycbw0Ei0jOR2vOP_JhZtNeCpbZ8
 const app=initializeApp({apiKey:"AIzaSyDakYFb2TXWb-Qp4wTwEy0vq69eHYOANZ0",authDomain:"xerckson-global-service.firebaseapp.com",projectId:"xerckson-global-service",storageBucket:"xerckson-global-service.firebasestorage.app",messagingSenderId:"372139979585",appId:"1:372139979585:web:69762377fbf519eb81e7c0"});
 const auth=getAuth(app);const $=i=>document.getElementById(i);
 const money=v=>"₦"+Number(v||0).toLocaleString("en-NG",{minimumFractionDigits:2,maximumFractionDigits:2});
-let user=null,plan=null,fundingReference=null,fundingAmount=null,isAdmin=false;
+const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const fmtDate=iso=>{if(!iso)return"—";const d=new Date(iso);return isNaN(d.getTime())?iso:d.toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"});};
+let user=null,plan=null,cablePlan=null,fundingReference=null,fundingAmount=null,isAdmin=false;
 
-const SVC=[["📶","Buy Data","All networks","data"],["📱","Airtime","All networks","airtime"],["📺","Cable TV","Coming soon",""],["💡","Electricity","Coming soon",""],["🎓","Exam Pins","Coming soon",""],["✉️","Bulk SMS","Coming soon",""],["🎟️","Recharge PIN","Coming soon",""],["🔁","Airtime Swap","Coming soon",""]];
+const SVC=[["📶","Buy Data","All networks","data"],["📱","Airtime","All networks","airtime"],["📺","Cable TV","DStv, GOtv, StarTimes","cable"],["💡","Electricity","Coming soon",""],["🎓","Exam Pins","Coming soon",""],["✉️","Bulk SMS","Coming soon",""],["🎟️","Recharge PIN","Coming soon",""],["🔁","Airtime Swap","Coming soon",""]];
 function render(el){SVC.forEach(s=>{const b=document.createElement("button");b.className="service";b.disabled=!s[3];
 b.innerHTML='<span class="ico">'+s[0]+"</span><strong>"+s[1]+"</strong><small>"+s[2]+"</small>";
-if(s[3])b.onclick=()=>{showPage("services");$(s[3]==="data"?"dataPanel":"airtimePanel").scrollIntoView({behavior:"smooth"});};
+if(s[3]){const targetId=s[3]==="data"?"dataPanel":s[3]==="airtime"?"airtimePanel":"cablePanel";
+b.onclick=()=>{showPage("services");$(targetId).scrollIntoView({behavior:"smooth"});};}
 el.appendChild(b);});}
 render($("dashServices"));render($("allServices"));
 
@@ -200,7 +239,9 @@ function showPage(n){document.querySelectorAll(".page").forEach(p=>p.classList.r
 $("page-"+n).classList.add("active");
 document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===n));
 $("sidebar").classList.remove("open");window.scrollTo(0,0);
-if(n==="admin"&&isAdmin)loadAdmin().catch(e=>$("adminMsg").textContent=e.message);}
+if(n==="admin"&&isAdmin)loadAdmin().catch(e=>$("adminMsg").textContent=e.message);
+if(n==="orders")loadOrders().catch(e=>$("ordersMsg").textContent=e.message);
+if(n==="transactions")loadTransactions().catch(e=>$("txMsg").textContent=e.message);}
 document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 $("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
 
@@ -241,6 +282,7 @@ if(s&&Date.now()-s.at<900000)return s.id;
 const id="XRK_"+Date.now()+"_"+Math.random().toString(36).slice(2,8).toUpperCase();
 localStorage.setItem(k,JSON.stringify({id,at:Date.now()}));return id;}
 
+/* DATA */
 $("dataNetwork").onchange=()=>{plan=null;$("plans").innerHTML="";$("buyDataBtn").disabled=true;
 $("selectedPlan").textContent="Zabi plan a sama.";$("dataMsg").textContent="Danna Load Plans.";};
 
@@ -263,10 +305,11 @@ $("dataMsg").textContent="Processing, do not press again. "+id;
 try{const d=await post({action:"purchase",networkId:$("dataNetwork").value,planCode:plan.code,phone,requestId:id});
 if(d.status==="SUCCESS"||d.status==="FAILED")localStorage.removeItem(k);
 $("dataMsg").textContent="Status: "+d.status+"\nAmount: "+money(d.amount)+"\nRequest ID: "+id;
-wallet().catch(()=>{});}
+wallet().catch(()=>{});loadOrders().catch(()=>{});loadTransactions().catch(()=>{});}
 catch(e){$("dataMsg").textContent="UNKNOWN: "+e.message+"\nCheck Order Status. "+id;}
 finally{$("buyDataBtn").disabled=!plan;}};
 
+/* AIRTIME */
 $("buyAirBtn").onclick=async()=>{const networkId=$("airNetwork").value;
 const name=$("airNetwork").selectedOptions[0].textContent;
 const phone=$("airPhone").value.trim().replace(/\s/g,"");const amount=Number($("airAmount").value);
@@ -279,14 +322,83 @@ $("airMsg").textContent="Processing, do not press again. "+id;
 try{const d=await post({action:"buyAirtime",networkId,amount,phone,requestId:id});
 if(d.status==="SUCCESS"||d.status==="FAILED")localStorage.removeItem(k);
 $("airMsg").textContent="Status: "+d.status+"\nAmount: "+money(d.amount)+"\nRequest ID: "+id;
-wallet().catch(()=>{});}
+wallet().catch(()=>{});loadOrders().catch(()=>{});loadTransactions().catch(()=>{});}
 catch(e){$("airMsg").textContent="UNKNOWN: "+e.message+"\nCheck Order Status. "+id;}
 finally{$("buyAirBtn").disabled=false;}};
+
+/* CABLE TV */
+$("cableProvider").onchange=()=>{cablePlan=null;$("cablePlans").innerHTML="";$("buyCableBtn").disabled=true;
+$("selectedCablePlan").textContent="Zabi package a sama.";$("cableVerifyMsg").textContent="";$("cableMsg").textContent="";};
+
+$("cableVerifyBtn").onclick=async()=>{const provider=$("cableProvider").value;
+const smartcard=$("cableSmartcard").value.replace(/[\s-]/g,"").trim();
+if(!/^[0-9]{8,14}$/.test(smartcard)){$("cableVerifyMsg").textContent="Enter valid smartcard/IUC (8-14 digits).";return;}
+$("cableVerifyBtn").disabled=true;$("cableVerifyMsg").textContent="Verifying smartcard...";
+try{const d=await post({action:"cableVerify",provider,smartcard});
+$("cableVerifyMsg").textContent="Customer: "+(d.customerName||"Verified")+" ("+provider.toUpperCase()+")";}
+catch(e){$("cableVerifyMsg").textContent="Verify failed: "+e.message;}
+finally{$("cableVerifyBtn").disabled=false;}};
+
+$("cablePlansBtn").onclick=async()=>{const provider=$("cableProvider").value;
+$("cableMsg").textContent="Loading packages...";
+try{const d=await post({action:"cableCatalogue",provider});
+$("cablePlans").innerHTML="";cablePlan=null;$("buyCableBtn").disabled=true;
+(d.packages||[]).forEach(p=>{const b=document.createElement("button");b.className="secondary plan";
+b.innerHTML="<span></span><b></b>";b.children[0].textContent=p.name;b.children[1].textContent=money(p.amount);
+b.onclick=()=>{cablePlan=p;$("buyCableBtn").disabled=false;$("selectedCablePlan").textContent="Selected: "+p.name+" - "+money(p.amount);};
+$("cablePlans").appendChild(b);});
+$("cableMsg").textContent=(d.packages||[]).length+" packages loaded.";}
+catch(e){$("cableMsg").textContent=e.message;}};
+
+$("buyCableBtn").onclick=async()=>{if(!cablePlan)return;
+const provider=$("cableProvider").value;
+const smartcard=$("cableSmartcard").value.replace(/[\s-]/g,"").trim();
+const phone=$("cablePhone").value.trim().replace(/\s/g,"");
+if(!/^[0-9]{8,14}$/.test(smartcard)){$("cableMsg").textContent="Enter valid smartcard/IUC number.";return;}
+if(!/^0\d{10}$/.test(phone)){$("cableMsg").textContent="Enter valid 11-digit phone number.";return;}
+if(!confirm("Buy "+provider.toUpperCase()+" "+cablePlan.name+" for "+smartcard+" at "+money(cablePlan.amount)+"?"))return;
+const k="c_"+user.uid+"_"+provider+"_"+cablePlan.code+"_"+smartcard;const id=reqId(k);
+$("statusRequestId").value=id;$("buyCableBtn").disabled=true;
+$("cableMsg").textContent="Processing, do not press again. "+id;
+try{const d=await post({action:"buyCable",provider,packageCode:cablePlan.code,smartcard,phone,requestId:id});
+if(d.status==="SUCCESS"||d.status==="FAILED")localStorage.removeItem(k);
+$("cableMsg").textContent="Status: "+d.status+"\nAmount: "+money(d.amount)+"\nRequest ID: "+id;
+wallet().catch(()=>{});loadOrders().catch(()=>{});loadTransactions().catch(()=>{});}
+catch(e){$("cableMsg").textContent="UNKNOWN: "+e.message+"\nCheck Order Status. "+id;}
+finally{$("buyCableBtn").disabled=!cablePlan;}};
 
 $("statusBtn").onclick=async()=>{const id=$("statusRequestId").value.trim();if(!id)return;
 try{const d=await post({action:"orderStatus",requestId:id});
 $("statusMsg").textContent="Status: "+d.status+"\nPlan: "+d.planCode+"\nAmount: "+money(d.amount)+"\nStage: "+d.stage;
 wallet().catch(()=>{});}catch(e){$("statusMsg").textContent=e.message;}};
+
+/* HISTORY: MY ORDERS & TRANSACTIONS */
+function badgeClass(st){const u=String(st||"").toUpperCase();
+if(u==="SUCCESS"||u==="COMPLETED")return"badge ok";
+if(u==="FAILED"||u==="REJECTED")return"badge fail";
+if(u==="PENDING"||u==="SUBMITTING"||u==="INIT")return"badge pend";
+return"badge";}
+
+async function loadOrders(){$("ordersMsg").textContent="";
+try{const d=await post({action:"myOrders"});const list=d.orders||[];
+$("dashOrderCount").textContent=list.length;
+if(!list.length){$("ordersList").innerHTML='<p class="muted">No orders yet.</p>';return;}
+let html='<table class="tbl"><thead><tr><th>Date</th><th>Service</th><th>Plan</th><th>Recipient</th><th>Amount</th><th>Status</th><th>Request ID</th></tr></thead><tbody>';
+list.forEach(o=>{html+="<tr><td>"+esc(fmtDate(o.date))+"</td><td>"+esc(o.service)+"</td><td>"+esc(o.planCode)+"</td><td>"+esc(o.recipient)+"</td><td>"+money(o.amount)+'</td><td><span class="'+badgeClass(o.status)+'">'+esc(o.status)+"</span></td><td>"+esc(o.requestId)+"</td></tr>";});
+html+="</tbody></table>";$("ordersList").innerHTML=html;}
+catch(e){$("ordersMsg").textContent=e.message;}}
+$("ordersRefreshBtn").onclick=()=>loadOrders();
+
+async function loadTransactions(){$("txMsg").textContent="";
+try{const d=await post({action:"myTransactions"});const list=d.transactions||[];
+$("dashTxCount").textContent=list.length;
+if(!list.length){$("txList").innerHTML='<p class="muted">No transactions yet.</p>';return;}
+let html='<table class="tbl"><thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Tx ID</th></tr></thead><tbody>';
+list.forEach(t=>{const amt=Number(t.amount||0);const sign=amt>0?"+":"";
+html+="<tr><td>"+esc(fmtDate(t.date))+"</td><td>"+esc(t.type)+"</td><td><strong>"+sign+money(amt)+"</strong></td><td>"+esc(t.txId)+"</td></tr>";});
+html+="</tbody></table>";$("txList").innerHTML=html;}
+catch(e){$("txMsg").textContent=e.message;}}
+$("txRefreshBtn").onclick=()=>loadTransactions();
 
 /* ADMIN */
 async function checkAdmin(){isAdmin=false;$("adminNav").classList.add("hidden");
@@ -330,7 +442,7 @@ const afterText=d.balanceAfter!==undefined?money(d.balanceAfter):"—";
 $("adminMsg").textContent=(d.duplicate?"Duplicate: ya riga ya shiga.":"Success.")+
 "\nUser: "+(d.email||target)+"\nBalance before: "+beforeText+
 "\nBalance after: "+afterText;
-wallet().catch(()=>{});loadAdmin().catch(()=>{});}
+wallet().catch(()=>{});loadAdmin().catch(()=>{});loadTransactions().catch(()=>{});}
 catch(e){$("adminMsg").textContent="UNKNOWN: "+e.message+"\nKada ka canza amount ko reason. Sake dannawa da su daya domin requestId daya ya yi aiki. "+id;}
 finally{$("adminCreditBtn").disabled=false;$("adminDebitBtn").disabled=false;}}
 $("adminCreditBtn").onclick=()=>adminAdjust(1);
@@ -343,6 +455,7 @@ $("profileName").value=u.displayName||"";$("profileEmail").value=u.email;
 $("profileVerified").value=u.emailVerified?"Verified":"Not verified";
 showPage("dashboard");
 wallet().catch(()=>{$("walletBalance").textContent="Error";$("walletBalance2").textContent="Error";});
+loadOrders().catch(()=>{});loadTransactions().catch(()=>{});
 checkAdmin();
 restorePendingFunding();}else{isAdmin=false;$("adminNav").classList.add("hidden");}});
 
@@ -368,7 +481,7 @@ $("retryFundingBtn").disabled=true;
 $("fundMsg").textContent="Verifying payment. Please wait...";
 try{const result=await post({action:"verifyFunding",reference:ref,amount:amount});
 $("fundMsg").textContent=result.message||"Payment verification completed.";
-clearFunding();await wallet();return result;}
+clearFunding();await wallet();loadTransactions().catch(()=>{});return result;}
 catch(e){$("retryFundingBtn").disabled=false;
 $("fundMsg").textContent="Verification pending.\nReference: "+ref+"\n"+e.message+"\nDo not pay again. Use Retry Payment Verification.";throw e;}}
 
