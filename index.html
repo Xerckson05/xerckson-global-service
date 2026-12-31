@@ -25,9 +25,15 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 .service{background:#fff;border:1px solid #e1e3e8;border-top:5px solid #e50924;border-radius:18px;padding:18px 10px;text-align:center;color:#17191f}
 .service .ico{font-size:26px;display:block}.service small{color:#68707d;display:block}
 .plan{display:flex;justify-content:space-between;width:100%;margin:6px 0;text-align:left}
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.plan-card{background:#fff;color:#17191f;border:1px solid #e1e3e8;border-radius:14px;padding:14px 6px;text-align:center;min-height:92px}
+.plan-card b{display:block;font-size:15px;margin-bottom:6px;word-break:break-word}
+.plan-card span{display:block;color:#68707d;font-size:12px;margin-bottom:6px}
+.plan-card strong{color:#e50924}
+.plan-card.active{border:2px solid #e50924;background:#fff4f5}
 .fund-info{background:#fff4f5;border:1px solid #ffd5da;padding:13px;border-radius:13px;margin:12px 0}
 .fund-bank{font-weight:700;line-height:1.8}
-.whatsapp{display:block;text-align:center;background:#168b48;color:#fff;padding:13px;border-radius:13px;text-decoration:none;font-weight:800;margin-top:10px}
+.【entity-whatsapp¦canonical_name=WhatsApp】{display:block;text-align:center;background:#168b48;color:#fff;padding:13px;border-radius:13px;text-decoration:none;font-weight:800;margin-top:10px}
 .receipt{background:#ecfdf5;border:1px dashed #168b48;border-radius:14px;padding:16px;margin-top:14px}
 .receipt-text{white-space:pre-wrap;line-height:1.7;font-weight:700;color:#14532d}
 .test-note{font-size:12px;color:#68707d;margin-top:8px}
@@ -93,25 +99,34 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 <section id="page-services" class="page">
 <h2>Buy Services</h2><div class="services" id="allServices"></div>
 <div class="panel" id="dataPanel" style="margin-top:18px"><h3>Buy Data</h3>
-<div class="field"><label>Network</label><select id="dataNetwork">
-<option value="01">MTN</option><option value="04">【entity-Airtel¦canonical_name=Airtel】</option><option value="02">Glo</option><option value="03">T2 (9mobile)</option>
+<div class="field"><label>Phone Number</label><input id="dataPhone" type="tel" maxlength="11" placeholder="08031234567"></div>
+<div class="field"><label>Select Network</label><select id="dataNetwork">
+<option value="01">MTN</option><option value="04"> 【entity-Airtel¦canonical_name=Airtel】</option><option value="02">Glo</option><option value="03">T2 (9mobile)</option>
 </select></div>
-<button class="secondary" id="plansBtn">Load Plans</button><div id="plans"></div>
+<div class="field"><label>Data Types</label><select id="dataType">
+<option value="ALL">ALL</option>
+<option value="SME">SME</option>
+<option value="CG">CORPORATE GIFTING</option>
+<option value="GIFTING">GIFTING</option>
+<option value="AWOOF">AWOOF</option>
+<option value="DIRECT">DIRECT</option>
+<option value="OTHER">OTHER</option>
+</select></div>
+<button class="secondary" id="plansBtn">Load Plans</button><div id="plans" class="plans-grid"></div>
 <p class="muted" id="selectedPlan">Zabi plan a sama.</p>
-<div class="field"><label>Phone number</label><input id="dataPhone" type="tel" maxlength="11" placeholder="08031234567"></div>
-<button class="primary full" id="buyDataBtn" disabled>Buy Data</button><div class="status" id="dataMsg"></div>
+<button class="primary full" id="buyDataBtn" disabled>Buy Now</button><div class="status" id="dataMsg"></div>
 <div id="dataReceipt" class="receipt hidden"><div class="receipt-text"></div>
-<a class="whatsapp" target="_blank" rel="noopener">Send Receipt to Recipient on WhatsApp</a></div>
+<a class="【entity-whatsapp¦canonical_name=WhatsApp】" target="_blank" rel="noopener">Send Receipt to Recipient on 【entity-WhatsApp¦canonical_name=WhatsApp】</a></div>
 </div>
 <div class="panel" id="airtimePanel"><h3>Buy Airtime</h3>
 <div class="field"><label>Network</label><select id="airNetwork">
-<option value="01">MTN</option><option value="04">【entity-Airtel¦canonical_name=Airtel】</option><option value="02">Glo</option><option value="03">9mobile</option>
+<option value="01">MTN</option><option value="04"> 【entity-Airtel¦canonical_name=Airtel】</option><option value="02">Glo</option><option value="03">9mobile</option>
 </select></div>
 <div class="field"><label>Phone number</label><input id="airPhone" type="tel" maxlength="11" placeholder="08031234567"></div>
 <div class="field"><label>Amount (50 - 1000)</label><input id="airAmount" type="number" min="50" max="1000" placeholder="50"></div>
 <button class="primary full" id="buyAirBtn">Buy Airtime</button><div class="status" id="airMsg"></div>
 <div id="airReceipt" class="receipt hidden"><div class="receipt-text"></div>
-<a class="whatsapp" target="_blank" rel="noopener">Send Receipt to Recipient on WhatsApp</a></div>
+<a class="【entity-whatsapp¦canonical_name=WhatsApp】" target="_blank" rel="noopener">Send Receipt to Recipient on 【entity-WhatsApp¦canonical_name=WhatsApp】</a></div>
 </div>
 <div class="panel" id="cablePanel"><h3>Cable TV</h3>
 <div class="field"><label>Provider</label><select id="cableProvider">
@@ -127,7 +142,7 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 <div class="field"><label>Phone number</label><input id="cablePhone" type="tel" maxlength="11" placeholder="08031234567"></div>
 <button class="primary full" id="buyCableBtn" disabled>Buy Cable TV</button><div class="status" id="cableMsg"></div>
 <div id="cableReceipt" class="receipt hidden"><div class="receipt-text"></div>
-<a class="whatsapp" target="_blank" rel="noopener">Send Receipt to Recipient on WhatsApp</a></div>
+<a class="【entity-whatsapp¦canonical_name=WhatsApp】" target="_blank" rel="noopener">Send Receipt to Recipient on 【entity-WhatsApp¦canonical_name=WhatsApp】</a></div>
 </div>
 <div class="panel"><h3>Order Status</h3>
 <div class="field"><label>Request ID</label><input id="statusRequestId"></div>
@@ -139,10 +154,8 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 <h2>My Wallet</h2>
 <div class="panel">Available Balance<div class="big gold" id="walletBalance2">₦...</div>
 <button class="secondary" id="refreshBtn2">Refresh Balance</button></div>
-
 <div class="panel" id="fundPanel">
 <h3 class="gold">Fund Wallet</h3><p class="muted">Choose your preferred funding method.</p>
-
 <div class="fund-info">
 <h4>Automatic Bank Transfer (Monnify)</h4>
 <p>Coming soon. Ana jiran amincewar Monnify. Yi amfani da manual transfer a yanzu.</p>
@@ -150,7 +163,6 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 <div id="monnifyAccounts" style="margin-top:12px"></div>
 <p class="status" id="monnifyMsg"></p>
 </div>
-
 <div class="fund-info">
 <h4>Manual Bank Transfer</h4>
 <p>Ka tura kudi zuwa account din da ke kasa. Bayan transfer, ka turo receipt ta WhatsApp domin admin ya tabbatar da biyan kudin ya saka maka a wallet.</p>
@@ -159,7 +171,6 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 <div class="field"><label>Transfer Amount (NGN)</label><input id="manualAmount" type="number" min="100" placeholder="e.g. 500"></div>
 <a class="whatsapp" id="manualWhatsApp" href="https://wa.me/2348061217720" target="_blank" rel="noopener">Send Transfer Receipt on WhatsApp</a>
 <div class="test-note">Manual transfer ba ya saka kudi kai tsaye. Admin zai tabbatar da receipt sannan ya yi credit.</div>
-
 <hr style="border:0;border-top:1px solid #eee;margin:22px 0">
 <h3>Paystack Funding</h3><p class="muted">Fund your wallet using Paystack test payment.</p>
 <div class="field"><label>Amount (NGN)</label><input id="fundAmount" type="number" min="100" step="1" placeholder="e.g. 500"></div>
@@ -233,7 +244,7 @@ const auth=getAuth(app);const $=i=>document.getElementById(i);
 const money=v=>"₦"+Number(v||0).toLocaleString("en-NG",{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const fmtDate=iso=>{if(!iso)return"—";const d=new Date(iso);return isNaN(d.getTime())?iso:d.toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"});};
-let user=null,plan=null,cablePlan=null,fundingReference=null,fundingAmount=null,isAdmin=false;
+let user=null,plan=null,cablePlan=null,fundingReference=null,fundingAmount=null,isAdmin=false,loadedPlans=[];
 
 function showReceipt(id,msg,phone){const box=$(id);box.classList.remove("hidden");
 box.querySelector(".receipt-text").textContent=msg;
@@ -296,18 +307,38 @@ if(s&&Date.now()-s.at<900000)return s.id;
 const id="XRK_"+Date.now()+"_"+Math.random().toString(36).slice(2,8).toUpperCase();
 localStorage.setItem(k,JSON.stringify({id,at:Date.now()}));return id;}
 
-/* DATA */
-$("dataNetwork").onchange=()=>{plan=null;$("plans").innerHTML="";$("buyDataBtn").disabled=true;hideReceipt("dataReceipt");
+/* DATA TYPES */
+function planType(p){const n=String(p.name||"").toUpperCase();
+if(n.includes("SME"))return"SME";
+if(n.includes("CORPORATE")||n.includes("(CG)")||n.includes(" CG"))return"CG";
+if(n.includes("AWOOF"))return"AWOOF";
+if(n.includes("DIRECT"))return"DIRECT";
+if(n.includes("GIFTING")||n.includes("GIFT"))return"GIFTING";
+return"OTHER";}
+function renderDataPlans(){const type=$("dataType").value;
+const list=loadedPlans.filter(p=>type==="ALL"||planType(p)===type);
+$("plans").innerHTML="";plan=null;$("buyDataBtn").disabled=true;
+$("selectedPlan").textContent="Zabi plan a sama.";
+list.forEach(p=>{const b=document.createElement("button");b.className="plan-card";b.type="button";
+b.innerHTML="<b></b><span></span><strong></strong>";
+b.children[0].textContent=p.name;
+b.children[1].textContent=planType(p)==="CG"?"CORPORATE GIFTING":planType(p);
+b.children[2].textContent=money(p.amount);
+b.onclick=()=>{plan=p;$("buyDataBtn").disabled=false;
+document.querySelectorAll(".plan-card").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+$("selectedPlan").textContent="Selected: "+p.name+" - "+money(p.amount);};
+$("plans").appendChild(b);});
+$("dataMsg").textContent=list.length+" plans loaded ("+$("dataType").selectedOptions[0].textContent+").";
+if(!list.length)$("dataMsg").textContent="Babu plan a wannan Data Type din. Zabi ALL ko wani type.";}
+
+$("dataNetwork").onchange=()=>{loadedPlans=[];plan=null;$("plans").innerHTML="";$("buyDataBtn").disabled=true;hideReceipt("dataReceipt");
 $("selectedPlan").textContent="Zabi plan a sama.";$("dataMsg").textContent="Danna Load Plans.";};
+$("dataType").onchange=()=>{if(loadedPlans.length)renderDataPlans();};
 
 $("plansBtn").onclick=async()=>{$("dataMsg").textContent="Loading...";hideReceipt("dataReceipt");
 try{const d=await post({action:"catalogue",networkId:$("dataNetwork").value});
-$("plans").innerHTML="";plan=null;$("buyDataBtn").disabled=true;
-(d.plans||[]).forEach(p=>{const b=document.createElement("button");b.className="secondary plan";
-b.innerHTML="<span></span><b></b>";b.children[0].textContent=p.name;b.children[1].textContent=money(p.amount);
-b.onclick=()=>{plan=p;$("buyDataBtn").disabled=false;$("selectedPlan").textContent="Selected: "+p.name+" - "+money(p.amount);};
-$("plans").appendChild(b);});
-$("dataMsg").textContent=(d.plans||[]).length+" plans loaded.";}
+loadedPlans=d.plans||[];renderDataPlans();}
 catch(e){$("dataMsg").textContent=e.message;}};
 
 $("buyDataBtn").onclick=async()=>{if(!plan)return;const phone=$("dataPhone").value.trim().replace(/\s/g,"");
@@ -352,7 +383,7 @@ finally{$("buyAirBtn").disabled=false;}};
 /* CABLE TV */
 let cableLoadSeq=0;
 const cableNorm=v=>String(v||"").toLowerCase().replace(/[^a-z]/g,"");
-const cableLabel=p=>p==="【entity-dstv¦canonical_name=DStv】"?"D"+"Stv":p==="gotv"?"GOtv":"StarTimes";
+const cableLabel=p=>p===" dstv"?"D"+"Stv":p==="gotv"?"GOtv":"StarTimes";
 const selectedCableProvider=()=>cableNorm($("cableProvider").value);
 
 $("cableProvider").onchange=()=>{cableLoadSeq++;cablePlan=null;$("cablePlans").innerHTML="";$("buyCableBtn").disabled=true;hideReceipt("cableReceipt");
@@ -419,7 +450,7 @@ try{const d=await post({action:"orderStatus",requestId:id});
 $("statusMsg").textContent="Status: "+d.status+"\nPlan: "+d.planCode+"\nAmount: "+money(d.amount)+"\nStage: "+d.stage;
 wallet().catch(()=>{});}catch(e){$("statusMsg").textContent=e.message;}};
 
-/* HISTORY: MY ORDERS & TRANSACTIONS */
+/* HISTORY */
 function badgeClass(st){const u=String(st||"").toUpperCase();
 if(u==="SUCCESS"||u==="COMPLETED")return"badge ok";
 if(u==="FAILED"||u==="REJECTED")return"badge fail";
@@ -506,21 +537,18 @@ loadOrders().catch(()=>{});loadTransactions().catch(()=>{});
 checkAdmin();
 restorePendingFunding();}else{isAdmin=false;$("adminNav").classList.add("hidden");}});
 
-/* FUNDING SETTINGS */
+/* FUNDING */
 const PAYSTACK_PUBLIC_KEY="pk_test_SAKA_NAKA_ANAN";
-
 $("manualWhatsApp").onclick=e=>{const amount=Number($("manualAmount").value);
 if(!Number.isInteger(amount)||amount<100){e.preventDefault();alert("Enter a valid amount of at least N100.");return;}
 const message="Hello Xerckson Global Service.\nI have made a manual wallet funding transfer.\nAmount: NGN "+amount+"\nEmail: "+(user?.email||"")+"\nPlease verify my payment. I will attach my receipt.";
 $("manualWhatsApp").href="https://wa.me/2348061217720?text="+encodeURIComponent(message);};
-
 function saveFunding(ref,amount){fundingReference=ref;fundingAmount=amount;
 try{localStorage.setItem("xerckson_pending_funding_"+user.uid,JSON.stringify({reference:ref,amount:amount}));}catch(e){}
 $("retryFundingBtn").disabled=false;}
 function clearFunding(){fundingReference=null;fundingAmount=null;
 try{localStorage.removeItem("xerckson_pending_funding_"+user.uid);}catch(e){}
 $("retryFundingBtn").disabled=true;}
-
 async function verifyWalletFunding(ref,amount){
 if(!user)throw new Error("Please login first.");
 if(!ref||!amount)throw new Error("Missing payment reference or amount.");
@@ -531,19 +559,15 @@ $("fundMsg").textContent=result.message||"Payment verification completed.";
 clearFunding();await wallet();loadTransactions().catch(()=>{});return result;}
 catch(e){$("retryFundingBtn").disabled=false;
 $("fundMsg").textContent="Verification pending.\nReference: "+ref+"\n"+e.message+"\nDo not pay again. Use Retry Payment Verification.";throw e;}}
-
 function restorePendingFunding(){if(!user)return;
 try{const saved=JSON.parse(localStorage.getItem("xerckson_pending_funding_"+user.uid));
 if(saved&&saved.reference&&saved.amount){fundingReference=saved.reference;fundingAmount=saved.amount;
 $("retryFundingBtn").disabled=false;
 $("fundMsg").textContent="An samu payment verification da bai kammala ba.\nReference: "+saved.reference+"\nDanna Retry Payment Verification.";}}catch(e){}}
-
 $("retryFundingBtn").onclick=async()=>{
 if(!fundingReference||!fundingAmount)restorePendingFunding();
 if(!fundingReference||!fundingAmount){$("fundMsg").textContent="No pending payment found.";return;}
-try{await verifyWalletFunding(fundingReference,fundingAmount);}
-catch(e){}};
-
+try{await verifyWalletFunding(fundingReference,fundingAmount);}catch(e){}};
 $("paystackBtn").onclick=()=>{
 if(!user){$("fundMsg").textContent="Please login first.";return;}
 const amt=Number($("fundAmount").value);
@@ -560,7 +584,6 @@ verifyWalletFunding(response.reference,amt).catch(()=>{}).finally(()=>{$("paysta
 onClose:function(){$("fundMsg").textContent="An rufe Paystack checkout.\nIdan an kammala biyan kuɗi, yi Retry Payment Verification.";$("paystackBtn").disabled=false;}});
 handler.openIframe();}
 catch(e){$("fundMsg").textContent="Paystack error: "+e.message;$("paystackBtn").disabled=false;}};
-
 document.querySelector('[data-page="wallet"]').addEventListener("click",()=>{if(user)restorePendingFunding();});
 </script>
 </body></html>
