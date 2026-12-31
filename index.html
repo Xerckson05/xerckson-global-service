@@ -33,7 +33,7 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 .plan-card.active{border:2px solid #e50924;background:#fff4f5}
 .fund-info{background:#fff4f5;border:1px solid #ffd5da;padding:13px;border-radius:13px;margin:12px 0}
 .fund-bank{font-weight:700;line-height:1.8}
-.【entity-whatsapp¦canonical_name=WhatsApp】{display:block;text-align:center;background:#168b48;color:#fff;padding:13px;border-radius:13px;text-decoration:none;font-weight:800;margin-top:10px}
+.whatsapp{display:block;text-align:center;background:#168b48;color:#fff;padding:13px;border-radius:13px;text-decoration:none;font-weight:800;margin-top:10px}
 .receipt{background:#ecfdf5;border:1px dashed #168b48;border-radius:14px;padding:16px;margin-top:14px}
 .receipt-text{white-space:pre-wrap;line-height:1.7;font-weight:700;color:#14532d}
 .test-note{font-size:12px;color:#68707d;margin-top:8px}
@@ -101,7 +101,7 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 <div class="panel" id="dataPanel" style="margin-top:18px"><h3>Buy Data</h3>
 <div class="field"><label>Phone Number</label><input id="dataPhone" type="tel" maxlength="11" placeholder="08031234567"></div>
 <div class="field"><label>Select Network</label><select id="dataNetwork">
-<option value="01">MTN</option><option value="04"> 【entity-Airtel¦canonical_name=Airtel】</option><option value="02">Glo</option><option value="03">T2 (9mobile)</option>
+<option value="01">MTN</option><option value="04">Airtel</option><option value="02">Glo</option><option value="03">T2 (9mobile)</option>
 </select></div>
 <div class="field"><label>Data Types</label><select id="dataType">
 <option value="ALL">ALL</option>
@@ -116,21 +116,21 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 <p class="muted" id="selectedPlan">Zabi plan a sama.</p>
 <button class="primary full" id="buyDataBtn" disabled>Buy Now</button><div class="status" id="dataMsg"></div>
 <div id="dataReceipt" class="receipt hidden"><div class="receipt-text"></div>
-<a class="【entity-whatsapp¦canonical_name=WhatsApp】" target="_blank" rel="noopener">Send Receipt to Recipient on 【entity-WhatsApp¦canonical_name=WhatsApp】</a></div>
+<a class="whatsapp" target="_blank" rel="noopener">Send Receipt to Recipient on WhatsApp</a></div>
 </div>
 <div class="panel" id="airtimePanel"><h3>Buy Airtime</h3>
 <div class="field"><label>Network</label><select id="airNetwork">
-<option value="01">MTN</option><option value="04"> 【entity-Airtel¦canonical_name=Airtel】</option><option value="02">Glo</option><option value="03">9mobile</option>
+<option value="01">MTN</option><option value="04">Airtel</option><option value="02">Glo</option><option value="03">9mobile</option>
 </select></div>
 <div class="field"><label>Phone number</label><input id="airPhone" type="tel" maxlength="11" placeholder="08031234567"></div>
 <div class="field"><label>Amount (50 - 1000)</label><input id="airAmount" type="number" min="50" max="1000" placeholder="50"></div>
 <button class="primary full" id="buyAirBtn">Buy Airtime</button><div class="status" id="airMsg"></div>
 <div id="airReceipt" class="receipt hidden"><div class="receipt-text"></div>
-<a class="【entity-whatsapp¦canonical_name=WhatsApp】" target="_blank" rel="noopener">Send Receipt to Recipient on 【entity-WhatsApp¦canonical_name=WhatsApp】</a></div>
+<a class="whatsapp" target="_blank" rel="noopener">Send Receipt to Recipient on WhatsApp</a></div>
 </div>
 <div class="panel" id="cablePanel"><h3>Cable TV</h3>
 <div class="field"><label>Provider</label><select id="cableProvider">
-<option value="d&#115;tv">D&#83;tv</option><option value="gotv">GOtv</option><option value="startimes">StarTimes</option>
+<option value="【entity-dstv¦canonical_name=DStv】">【entity-DStv¦canonical_name=DStv】</option><option value="gotv">GOtv</option><option value="startimes">StarTimes</option>
 </select></div>
 <div class="field"><label>Smartcard / IUC number</label><div class="row-inline">
 <input id="cableSmartcard" type="text" maxlength="16" placeholder="e.g. 1234567890">
@@ -142,7 +142,7 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 <div class="field"><label>Phone number</label><input id="cablePhone" type="tel" maxlength="11" placeholder="08031234567"></div>
 <button class="primary full" id="buyCableBtn" disabled>Buy Cable TV</button><div class="status" id="cableMsg"></div>
 <div id="cableReceipt" class="receipt hidden"><div class="receipt-text"></div>
-<a class="【entity-whatsapp¦canonical_name=WhatsApp】" target="_blank" rel="noopener">Send Receipt to Recipient on 【entity-WhatsApp¦canonical_name=WhatsApp】</a></div>
+<a class="whatsapp" target="_blank" rel="noopener">Send Receipt to Recipient on WhatsApp</a></div>
 </div>
 <div class="panel"><h3>Order Status</h3>
 <div class="field"><label>Request ID</label><input id="statusRequestId"></div>
@@ -252,7 +252,7 @@ box.querySelector("a").href="https://wa.me/234"+phone.slice(1)+"?text="+encodeUR
 box.scrollIntoView({behavior:"smooth",block:"center"});}
 function hideReceipt(id){$(id).classList.add("hidden");}
 
-const SVC=[["📶","Buy Data","All networks","data"],["📱","Airtime","All networks","airtime"],["📺","Cable TV","D&#83;tv, GOtv, StarTimes","cable"],["💡","Electricity","Coming soon",""],["🎓","Exam Pins","Coming soon",""],["✉️","Bulk SMS","Coming soon",""],["🎟️","Recharge PIN","Coming soon",""],["🔁","Airtime Swap","Coming soon",""]];
+const SVC=[["📶","Buy Data","All networks","data"],["📱","Airtime","All networks","airtime"],["📺","Cable TV","DStv, GOtv, StarTimes","cable"],["💡","Electricity","Coming soon",""],["🎓","Exam Pins","Coming soon",""],["✉️","Bulk SMS","Coming soon",""],["🎟️","Recharge PIN","Coming soon",""],["🔁","Airtime Swap","Coming soon",""]];
 function render(el){SVC.forEach(s=>{const b=document.createElement("button");b.className="service";b.disabled=!s[3];
 b.innerHTML='<span class="ico">'+s[0]+"</span><strong>"+s[1]+"</strong><small>"+s[2]+"</small>";
 if(s[3]){const targetId=s[3]==="data"?"dataPanel":s[3]==="airtime"?"airtimePanel":"cablePanel";
@@ -307,10 +307,17 @@ if(s&&Date.now()-s.at<900000)return s.id;
 const id="XRK_"+Date.now()+"_"+Math.random().toString(36).slice(2,8).toUpperCase();
 localStorage.setItem(k,JSON.stringify({id,at:Date.now()}));return id;}
 
-/* DATA TYPES */
-function planType(p){const n=String(p.name||"").toUpperCase();
+/* DATA TYPES: backend dataType first, then plan name */
+function planType(p){
+const t=String(p.dataType||p.type||p.planType||"").toUpperCase().replace(/[^A-Z]/g,"");
+if(t==="CG"||t.includes("CORPORATE"))return"CG";
+if(t.includes("SME"))return"SME";
+if(t.includes("AWOOF"))return"AWOOF";
+if(t.includes("DIRECT"))return"DIRECT";
+if(t.includes("GIFT"))return"GIFTING";
+const n=String(p.name||"").toUpperCase();
 if(n.includes("SME"))return"SME";
-if(n.includes("CORPORATE")||n.includes("(CG)")||n.includes(" CG"))return"CG";
+if(n.includes("CORPORATE")||n.includes("(CG)")||n.includes(" CG")||n.endsWith("CG"))return"CG";
 if(n.includes("AWOOF"))return"AWOOF";
 if(n.includes("DIRECT"))return"DIRECT";
 if(n.includes("GIFTING")||n.includes("GIFT"))return"GIFTING";
@@ -383,7 +390,7 @@ finally{$("buyAirBtn").disabled=false;}};
 /* CABLE TV */
 let cableLoadSeq=0;
 const cableNorm=v=>String(v||"").toLowerCase().replace(/[^a-z]/g,"");
-const cableLabel=p=>p===" dstv"?"D"+"Stv":p==="gotv"?"GOtv":"StarTimes";
+const cableLabel=p=>p==="dstv"?"DStv":p==="gotv"?"GOtv":"StarTimes";
 const selectedCableProvider=()=>cableNorm($("cableProvider").value);
 
 $("cableProvider").onchange=()=>{cableLoadSeq++;cablePlan=null;$("cablePlans").innerHTML="";$("buyCableBtn").disabled=true;hideReceipt("cableReceipt");
