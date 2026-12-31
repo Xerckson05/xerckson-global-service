@@ -1,26 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><style>
-@font-face {
-  font-family: "Optimistic";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Optimistic Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
-}
-:where(html) {
-  font-family: "Optimistic", system-ui, sans-serif;
-}
-:where(code, pre, kbd, samp) {
-  font-family: "Optimistic Mono", ui-monospace, monospace;
-}
-</style>
+<html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Xerckson Global Service</title>
 <style>
@@ -63,28 +42,110 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 .badge.ok{background:#dcfce7;color:#166534}.badge.fail{background:#fee2e2;color:#991b1b}.badge.pend{background:#fef3c7;color:#92400e}
 .row-inline{display:flex;gap:8px;flex-wrap:wrap}.row-inline input{flex:1;min-width:180px}
 @media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.side{display:none}.side.open{display:block;position:fixed;z-index:9;top:66px;bottom:0;width:250px}.grid{grid-template-columns:repeat(2,1fr)}.services{grid-template-columns:repeat(2,1fr)}.tbl{display:block;overflow-x:auto}}
+
+/* XERCKSON premium sign-in / passcode visual system */
+.auth{
+ position:relative;isolation:isolate;overflow:hidden;min-height:100vh;min-height:100svh;
+ display:grid;place-items:center;padding:28px 18px;
+ background:radial-gradient(ellipse at 50% -12%,rgba(229,9,36,.27),transparent 45%),
+            radial-gradient(ellipse at 0% 100%,rgba(229,9,36,.12),transparent 35%),#08090c;
+}
+.auth-glow{position:absolute;z-index:-1;border-radius:50%;filter:blur(2px);pointer-events:none}
+.auth-glow-one{width:330px;height:330px;top:-190px;right:-90px;border:1px solid rgba(255,45,69,.18);box-shadow:0 0 90px rgba(229,9,36,.13)}
+.auth-glow-two{width:260px;height:260px;bottom:-175px;left:-110px;border:1px solid rgba(255,255,255,.08);box-shadow:0 0 80px rgba(229,9,36,.12)}
+.auth-card{
+ position:relative;width:min(100%,455px);padding:34px 32px 23px;overflow:hidden;
+ color:#fff;background:linear-gradient(155deg,rgba(29,30,36,.98),rgba(13,14,18,.99) 72%);
+ border:1px solid rgba(255,255,255,.12);border-top:3px solid #f01835;border-radius:28px;
+ box-shadow:0 28px 85px rgba(0,0,0,.62),0 0 45px rgba(229,9,36,.12),inset 0 1px rgba(255,255,255,.07);
+}
+.auth-card:before{content:"";position:absolute;top:0;left:12%;width:76%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.48),transparent)}
+.auth-brand-row{display:flex;justify-content:center;align-items:center;gap:15px;margin-bottom:25px}
+.auth-brand-copy{display:flex;flex-direction:column;line-height:1.05;letter-spacing:1.6px}
+.auth-overline{font-size:9px;font-weight:800;color:#aeb2ba;letter-spacing:3px;margin-bottom:5px}
+.auth-brand-copy strong{font-size:25px;font-weight:950;color:#fff;letter-spacing:1.2px}
+.auth-brand-sub{font-size:11px;font-weight:900;color:#ff334e;letter-spacing:4px;margin-top:5px}
+.auth-card .logo{
+ width:68px;height:68px;flex:0 0 68px;margin:0;border-radius:50%;position:relative;
+ display:grid;place-items:center;font-size:32px;font-weight:950;font-style:italic;color:#fff;
+ background:radial-gradient(circle at 35% 25%,#41434a,#17191f 62%,#090a0d);
+ border:2px solid #f12643;box-shadow:0 0 0 4px rgba(229,9,36,.10),0 0 26px rgba(229,9,36,.34),inset 0 0 18px rgba(255,255,255,.08);
+}
+.auth-card .logo:after{content:"";position:absolute;inset:7px;border:1px solid rgba(255,255,255,.26);border-radius:50%}
+.auth-heading{text-align:center;margin-bottom:22px}
+.auth-heading h1{font-size:23px;line-height:1.25;letter-spacing:-.45px;color:#fff;margin:0 0 8px;text-align:center}
+.auth-heading p{margin:0;color:#aeb2ba;font-size:12px;letter-spacing:1.2px}
+.auth-heading p i{font-style:normal;color:#f12744;padding:0 4px}
+.auth-card .tabs{display:flex;gap:7px;padding:5px;margin:0 0 23px;background:#090a0e;border:1px solid rgba(255,255,255,.08);border-radius:14px}
+.auth-card .tabs button{flex:1;min-height:43px;padding:11px 8px;border-radius:10px;background:transparent;color:#aeb2ba;font-size:11px;font-weight:900;letter-spacing:1px;transition:background .2s,color .2s,box-shadow .2s}
+.auth-card .tabs button.active{background:linear-gradient(110deg,#e50924,#ff334e);color:#fff;box-shadow:0 6px 17px rgba(229,9,36,.28)}
+.auth-form .field{margin:15px 0 17px}
+.auth-form .field label{display:block;margin:0 0 8px;color:#e8e9ec;font-size:10px;font-weight:900;letter-spacing:1.35px}
+.auth-form .field label span{color:#9398a2;font-size:9px;letter-spacing:.5px}
+.auth-form .field input{
+ width:100%;min-height:51px;padding:14px 15px;border-radius:12px;
+ border:1px solid #373a43;background:#0b0c10;color:#fff;outline:none;
+ box-shadow:inset 0 1px 5px rgba(0,0,0,.22);transition:border-color .2s,box-shadow .2s;
+}
+.auth-form .field input::placeholder{color:#737985;font-size:13px}
+.auth-form .field input:focus{border-color:#f02a45;box-shadow:0 0 0 3px rgba(229,9,36,.14),inset 0 1px 5px rgba(0,0,0,.2)}
+.auth-card .primary{background:linear-gradient(105deg,#d90824,#f51e3b 58%,#c9001d);color:#fff;border:1px solid rgba(255,255,255,.14);font-weight:900;letter-spacing:.5px;border-radius:13px;box-shadow:0 9px 22px rgba(229,9,36,.25),inset 0 1px rgba(255,255,255,.18);transition:transform .2s,box-shadow .2s}
+.auth-card .primary:hover{transform:translateY(-2px);box-shadow:0 13px 27px rgba(229,9,36,.34),inset 0 1px rgba(255,255,255,.18)}
+.auth-card .auth-submit{min-height:52px;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:12px}
+.auth-card .auth-submit span{font-size:20px;line-height:1}
+.auth-forgot{text-align:center;margin:15px 0 0}
+.auth-card .link{color:#ff5268;font-size:13px;font-weight:700;padding:7px 12px}
+.auth-card .link:hover{text-decoration:underline;color:#ff8796}
+.auth-card .status{color:#ff9aa8;text-align:center;font-size:12px;margin-top:12px}
+.auth-security{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:23px;padding-top:17px;border-top:1px solid rgba(255,255,255,.09);font-size:8px;font-weight:800;letter-spacing:1px;color:#a9adb5}
+.auth-security-icon{width:16px;height:16px;display:grid;place-items:center;border-radius:50%;background:rgba(30,180,112,.16);color:#51e0a1;font-size:11px}
+.auth-security-dot{color:#ed2945}
+.auth-copyright{text-align:center;color:#666c77;font-size:9px;letter-spacing:1px;margin:14px 0 0}
+
+/* The app's six-digit lock screen uses the same premium login appearance. */
+.lock-overlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;color:#fff;
+ background:radial-gradient(ellipse at 50% 0%,rgba(229,9,36,.24),transparent 48%),rgba(5,6,9,.97);backdrop-filter:blur(12px)}
+.lock-card{width:min(100%,390px);padding:31px 27px 25px;text-align:center;background:linear-gradient(155deg,#202127,#0d0e12 75%);border:1px solid rgba(255,255,255,.13);border-top:3px solid #ed1735;border-radius:25px;box-shadow:0 25px 75px rgba(0,0,0,.62),0 0 38px rgba(229,9,36,.14)}
+.lock-logo{width:67px;height:67px;display:grid;place-items:center;margin:0 auto 16px;border-radius:50%;font-size:30px;font-weight:950;font-style:italic;background:radial-gradient(circle at 35% 25%,#45474e,#17191f 65%,#08090c);border:2px solid #f12643;box-shadow:0 0 0 4px rgba(229,9,36,.1),0 0 25px rgba(229,9,36,.28)}
+.lock-kicker{color:#aeb2ba;font-size:9px;font-weight:900;letter-spacing:3px;margin-bottom:7px}
+.lock-card h2{font-size:20px;letter-spacing:.8px;margin:0;color:#fff}
+.lock-card h2 span{display:block;color:#ff334e;font-size:11px;letter-spacing:3.5px;margin-top:6px}
+.lock-card p{color:#b5bac3;font-size:13px;margin:21px 0 13px}
+.lock-input{width:100%;min-height:55px;padding:14px;font-size:23px;letter-spacing:12px;text-align:center;color:#fff;background:#090a0e;border:1px solid #464953;border-radius:13px;outline:none}
+.lock-input:focus{border-color:#ef2945;box-shadow:0 0 0 3px rgba(229,9,36,.14)}
+.lock-card .primary{width:100%;min-height:51px;margin-top:13px;background:linear-gradient(105deg,#d90824,#f51e3b 58%,#c9001d);color:#fff;border-radius:13px;font-weight:900;letter-spacing:.5px;box-shadow:0 9px 22px rgba(229,9,36,.25)}
+.lock-msg{min-height:18px;margin-top:12px;color:#ff9aa8;font-size:12px;white-space:pre-wrap}
+@media(max-width:480px){.auth{padding:18px 13px}.auth-card{padding:28px 21px 20px;border-radius:23px}.auth-brand-copy strong{font-size:22px}.auth-card .logo{width:62px;height:62px;flex-basis:62px}.auth-heading h1{font-size:21px}.auth-security{font-size:7px;letter-spacing:.7px}.lock-card{padding:27px 21px 22px}}
 </style>
 <script src="https://js.paystack.co/v1/inline.js"></script>
 </head><body>
-<section id="authScreen" class="auth"><div class="card">
-<div class="logo">X</div><h1>XERCKSON <span class="gold">GLOBAL SERVICE</span></h1>
-<p class="muted" style="text-align:center">Your digital services dashboard</p>
-<div class="tabs"><button id="showLogin" class="active">Login</button><button id="showSignup">Create Account</button></div>
-<form id="loginForm">
-<div class="field"><label>Email</label><input id="loginEmail" type="email" required></div>
-<div class="field"><label>Password</label><input id="loginPassword" type="password" required></div>
-<button class="primary full">Login to Account</button>
-<p style="text-align:center"><button class="link" id="forgotBtn" type="button">Forgot password?</button></p>
-</form>
-<form id="signupForm" class="hidden">
-<div class="field"><label>Full name</label><input id="signupName" required></div>
-<div class="field"><label>Email</label><input id="signupEmail" type="email" required></div>
-<div class="field"><label>Phone (optional)</label><input id="signupPhone" type="tel"></div>
-<div class="field"><label>Password (min 8)</label><input id="signupPassword" type="password" minlength="8" required></div>
-<button class="primary full">Create Account</button>
-</form>
-<div id="authStatus" class="status"></div>
-</div></section>
+<section id="authScreen" class="auth">
+ <div class="auth-glow auth-glow-one"></div><div class="auth-glow auth-glow-two"></div>
+ <div class="card auth-card">
+  <div class="auth-brand-row">
+   <div class="logo" aria-label="Xerckson logo">X</div>
+   <div class="auth-brand-copy"><span class="auth-overline">WELCOME TO</span><strong>XERCKSON</strong><span class="auth-brand-sub">GLOBAL SERVICE</span></div>
+  </div>
+  <div class="auth-heading"><h1 id="authHeading">Sign in to your account</h1><p class="muted">Fast <i>•</i> Secure <i>•</i> Reliable</p></div>
+  <div class="tabs"><button id="showLogin" class="active" type="button">LOGIN</button><button id="showSignup" type="button">CREATE ACCOUNT</button></div>
+  <form id="loginForm" class="auth-form">
+   <div class="field"><label for="loginEmail">EMAIL ADDRESS</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="Enter your email address"></div>
+   <div class="field"><label for="loginPassword">PASSWORD</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Enter your password"></div>
+   <button class="primary full auth-submit">LOGIN TO ACCOUNT <span aria-hidden="true">→</span></button>
+   <p class="auth-forgot"><button class="link" id="forgotBtn" type="button">Forgot password?</button></p>
+  </form>
+  <form id="signupForm" class="hidden auth-form">
+   <div class="field"><label for="signupName">FULL NAME</label><input id="signupName" required autocomplete="name" placeholder="Enter your full name"></div>
+   <div class="field"><label for="signupEmail">EMAIL ADDRESS</label><input id="signupEmail" type="email" autocomplete="email" required placeholder="Enter your email address"></div>
+   <div class="field"><label for="signupPhone">PHONE NUMBER <span>(OPTIONAL)</span></label><input id="signupPhone" type="tel" autocomplete="tel" placeholder="080XXXXXXXX"></div>
+   <div class="field"><label for="signupPassword">PASSWORD <span>(MINIMUM 8 CHARACTERS)</span></label><input id="signupPassword" type="password" minlength="8" autocomplete="new-password" required placeholder="Create a password"></div>
+   <button class="primary full auth-submit">CREATE YOUR ACCOUNT <span aria-hidden="true">→</span></button>
+  </form>
+  <div id="authStatus" class="status" role="status" aria-live="polite"></div>
+  <div class="auth-security"><span class="auth-security-icon">✓</span><span>SECURE ACCOUNT ACCESS</span><span class="auth-security-dot">•</span><span>24/7 DIGITAL SERVICES</span></div>
+  <p class="auth-copyright">© 2026 XERCKSON GLOBAL SERVICE</p>
+ </div>
+</section>
 <div id="appScreen" class="hidden">
 <header class="top"><div><button class="secondary" id="menuBtn">☰</button>
 <span class="brand">XERCKSON <span>GLOBAL SERVICE</span></span></div>
@@ -857,10 +918,15 @@ box.querySelector("#aiForm").onsubmit=function(e){e.preventDefault();
  setTimeout(function(){t.remove();add(reply(q),"bot");},600);};
 })();
 </script>
-<div id="lockOverlay" style="display:none;position:fixed;inset:0;z-index:9999;background:#0b1220;color:#fff;align-items:center;justify-content:center;padding:20px">
-<div style="max-width:340px;width:100%;text-align:center"><h2>🔑 Xerckson Global Service</h2>
-<p>Enter your 6-digit login passcode</p>
-<input id="lockPasscode" type="password" inputmode="numeric" maxlength="6" placeholder="******" style="width:100%;padding:14px;font-size:22px;text-align:center;border-radius:10px;border:1px solid #555">
-<button id="unlockBtn" style="width:100%;margin-top:12px;padding:14px;border-radius:10px;border:0;background:#d4af37;font-weight:bold">Unlock</button>
-<div id="lockMsg" style="margin-top:10px;color:#ff9"></div></div></div>
-<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
+<div id="lockOverlay" class="lock-overlay">
+ <div class="lock-card">
+  <div class="lock-logo">X</div>
+  <div class="lock-kicker">SECURE ACCESS</div>
+  <h2>XERCKSON <span>GLOBAL SERVICE</span></h2>
+  <p>Enter your 6-digit login passcode</p>
+  <input id="lockPasscode" class="lock-input" type="password" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••" aria-label="Six digit login passcode">
+  <button id="unlockBtn" class="primary" type="button">UNLOCK ACCOUNT <span aria-hidden="true">→</span></button>
+  <div id="lockMsg" class="lock-msg" role="status" aria-live="polite"></div>
+ </div>
+</div>
+</body></html>
