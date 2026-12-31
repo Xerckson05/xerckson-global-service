@@ -19,8 +19,8 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 .brand{font-weight:900}.brand span{color:#ff344e}.layout{display:grid;grid-template-columns:230px 1fr}
 .side{background:#1d2027;color:#fff;padding:18px 12px;min-height:calc(100vh - 66px)}
 .nav{width:100%;text-align:left;background:none;color:#eee;padding:12px;border-radius:10px}.nav.active{background:rgba(229,9,36,.3)}
-.main{padding:22px;max-width:1300px;width:100%;margin:auto}.page{display:none}.page.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.panel{background:#fff;border:1px solid #e1e3e8;border-radius:20px;padding:18px;margin-bottom:16px}
+.main{padding:22px;max-width:1300px;width:100%;margin:auto;min-width:0}.page{display:none}.page.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.panel{background:#fff;border:1px solid #e1e3e8;border-radius:20px;padding:18px;margin-bottom:16px;max-width:100%}
 .big{font-size:26px;font-weight:800}.services{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
 .service{background:#fff;border:1px solid #e1e3e8;border-top:5px solid #e50924;border-radius:18px;padding:18px 10px;text-align:center;color:#17191f}
 .service .ico{font-size:26px;display:block}.service small{color:#68707d;display:block}
@@ -28,13 +28,15 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 .fund-info{background:#fff4f5;border:1px solid #ffd5da;padding:13px;border-radius:13px;margin:12px 0}
 .fund-bank{font-weight:700;line-height:1.8}
 .whatsapp{display:block;text-align:center;background:#168b48;color:#fff;padding:13px;border-radius:13px;text-decoration:none;font-weight:800;margin-top:10px}
+.receipt{background:#ecfdf5;border:1px dashed #168b48;border-radius:14px;padding:16px;margin-top:14px}
+.receipt-text{white-space:pre-wrap;line-height:1.7;font-weight:700;color:#14532d}
 .test-note{font-size:12px;color:#68707d;margin-top:8px}
 .userrow{display:flex;justify-content:space-between;width:100%;margin:6px 0;text-align:left;word-break:break-all}
 .tbl{width:100%;border-collapse:collapse;font-size:13px}.tbl th,.tbl td{padding:10px 8px;border-bottom:1px solid #eceef2;text-align:left;vertical-align:top}
 .tbl th{background:#f7f8fa;font-weight:700}.badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef0f4}
 .badge.ok{background:#dcfce7;color:#166534}.badge.fail{background:#fee2e2;color:#991b1b}.badge.pend{background:#fef3c7;color:#92400e}
 .row-inline{display:flex;gap:8px;flex-wrap:wrap}.row-inline input{flex:1;min-width:180px}
-@media(max-width:760px){.layout{grid-template-columns:1fr}.side{display:none}.side.open{display:block;position:fixed;z-index:9;top:66px;bottom:0;width:250px}.grid{grid-template-columns:repeat(2,1fr)}.services{grid-template-columns:repeat(2,1fr)}.tbl{display:block;overflow-x:auto}}
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.side{display:none}.side.open{display:block;position:fixed;z-index:9;top:66px;bottom:0;width:250px}.grid{grid-template-columns:repeat(2,1fr)}.services{grid-template-columns:repeat(2,1fr)}.tbl{display:block;overflow-x:auto}}
 </style>
 <script src="https://js.paystack.co/v1/inline.js"></script>
 </head><body>
@@ -98,6 +100,8 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 <p class="muted" id="selectedPlan">Zabi plan a sama.</p>
 <div class="field"><label>Phone number</label><input id="dataPhone" type="tel" maxlength="11" placeholder="08031234567"></div>
 <button class="primary full" id="buyDataBtn" disabled>Buy Data</button><div class="status" id="dataMsg"></div>
+<div id="dataReceipt" class="receipt hidden"><div class="receipt-text"></div>
+<a class="whatsapp" target="_blank" rel="noopener">Send Receipt to Recipient on WhatsApp</a></div>
 </div>
 <div class="panel" id="airtimePanel"><h3>Buy Airtime</h3>
 <div class="field"><label>Network</label><select id="airNetwork">
@@ -106,6 +110,8 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 <div class="field"><label>Phone number</label><input id="airPhone" type="tel" maxlength="11" placeholder="08031234567"></div>
 <div class="field"><label>Amount (50 - 1000)</label><input id="airAmount" type="number" min="50" max="1000" placeholder="50"></div>
 <button class="primary full" id="buyAirBtn">Buy Airtime</button><div class="status" id="airMsg"></div>
+<div id="airReceipt" class="receipt hidden"><div class="receipt-text"></div>
+<a class="whatsapp" target="_blank" rel="noopener">Send Receipt to Recipient on WhatsApp</a></div>
 </div>
 <div class="panel" id="cablePanel"><h3>Cable TV</h3>
 <div class="field"><label>Provider</label><select id="cableProvider">
@@ -120,6 +126,8 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 <p class="muted" id="selectedCablePlan">Zabi package a sama.</p>
 <div class="field"><label>Phone number</label><input id="cablePhone" type="tel" maxlength="11" placeholder="08031234567"></div>
 <button class="primary full" id="buyCableBtn" disabled>Buy Cable TV</button><div class="status" id="cableMsg"></div>
+<div id="cableReceipt" class="receipt hidden"><div class="receipt-text"></div>
+<a class="whatsapp" target="_blank" rel="noopener">Send Receipt to Recipient on WhatsApp</a></div>
 </div>
 <div class="panel"><h3>Order Status</h3>
 <div class="field"><label>Request ID</label><input id="statusRequestId"></div>
@@ -227,6 +235,12 @@ const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&
 const fmtDate=iso=>{if(!iso)return"—";const d=new Date(iso);return isNaN(d.getTime())?iso:d.toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"});};
 let user=null,plan=null,cablePlan=null,fundingReference=null,fundingAmount=null,isAdmin=false;
 
+function showReceipt(id,msg,phone){const box=$(id);box.classList.remove("hidden");
+box.querySelector(".receipt-text").textContent=msg;
+box.querySelector("a").href="https://wa.me/234"+phone.slice(1)+"?text="+encodeURIComponent(msg);
+box.scrollIntoView({behavior:"smooth",block:"center"});}
+function hideReceipt(id){$(id).classList.add("hidden");}
+
 const SVC=[["📶","Buy Data","All networks","data"],["📱","Airtime","All networks","airtime"],["📺","Cable TV","D&#83;tv, GOtv, StarTimes","cable"],["💡","Electricity","Coming soon",""],["🎓","Exam Pins","Coming soon",""],["✉️","Bulk SMS","Coming soon",""],["🎟️","Recharge PIN","Coming soon",""],["🔁","Airtime Swap","Coming soon",""]];
 function render(el){SVC.forEach(s=>{const b=document.createElement("button");b.className="service";b.disabled=!s[3];
 b.innerHTML='<span class="ico">'+s[0]+"</span><strong>"+s[1]+"</strong><small>"+s[2]+"</small>";
@@ -283,10 +297,10 @@ const id="XRK_"+Date.now()+"_"+Math.random().toString(36).slice(2,8).toUpperCase
 localStorage.setItem(k,JSON.stringify({id,at:Date.now()}));return id;}
 
 /* DATA */
-$("dataNetwork").onchange=()=>{plan=null;$("plans").innerHTML="";$("buyDataBtn").disabled=true;
+$("dataNetwork").onchange=()=>{plan=null;$("plans").innerHTML="";$("buyDataBtn").disabled=true;hideReceipt("dataReceipt");
 $("selectedPlan").textContent="Zabi plan a sama.";$("dataMsg").textContent="Danna Load Plans.";};
 
-$("plansBtn").onclick=async()=>{$("dataMsg").textContent="Loading...";
+$("plansBtn").onclick=async()=>{$("dataMsg").textContent="Loading...";hideReceipt("dataReceipt");
 try{const d=await post({action:"catalogue",networkId:$("dataNetwork").value});
 $("plans").innerHTML="";plan=null;$("buyDataBtn").disabled=true;
 (d.plans||[]).forEach(p=>{const b=document.createElement("button");b.className="secondary plan";
@@ -297,31 +311,40 @@ $("dataMsg").textContent=(d.plans||[]).length+" plans loaded.";}
 catch(e){$("dataMsg").textContent=e.message;}};
 
 $("buyDataBtn").onclick=async()=>{if(!plan)return;const phone=$("dataPhone").value.trim().replace(/\s/g,"");
+const networkName=$("dataNetwork").selectedOptions[0].textContent.trim();
 if(!/^0\d{10}$/.test(phone)){$("dataMsg").textContent="Enter valid 11-digit number.";return;}
-if(!confirm("Buy "+$("dataNetwork").selectedOptions[0].textContent+" "+plan.name+" for "+phone+" at "+money(plan.amount)+"?"))return;
+if(!confirm("Buy "+networkName+" "+plan.name+" for "+phone+" at "+money(plan.amount)+"?"))return;
 const k="d_"+user.uid+"_"+$("dataNetwork").value+"_"+plan.code+"_"+phone;const id=reqId(k);
-$("statusRequestId").value=id;$("buyDataBtn").disabled=true;
+$("statusRequestId").value=id;$("buyDataBtn").disabled=true;hideReceipt("dataReceipt");
 $("dataMsg").textContent="Processing, do not press again. "+id;
 try{const d=await post({action:"purchase",networkId:$("dataNetwork").value,planCode:plan.code,phone,requestId:id});
 if(d.status==="SUCCESS"||d.status==="FAILED")localStorage.removeItem(k);
 $("dataMsg").textContent="Status: "+d.status+"\nAmount: "+money(d.amount)+"\nRequest ID: "+id;
+if(d.status==="SUCCESS")showReceipt("dataReceipt",
+"✅ You have received "+plan.name+" "+networkName+" data from Xerckson Global Service.\n"+
+"Phone: "+phone+"\nAmount: "+money(d.amount)+"\nRequest ID: "+id+
+"\nThank you for choosing Xerckson Global Service.",phone);
 wallet().catch(()=>{});loadOrders().catch(()=>{});loadTransactions().catch(()=>{});}
 catch(e){$("dataMsg").textContent="UNKNOWN: "+e.message+"\nCheck Order Status. "+id;}
 finally{$("buyDataBtn").disabled=!plan;}};
 
 /* AIRTIME */
 $("buyAirBtn").onclick=async()=>{const networkId=$("airNetwork").value;
-const name=$("airNetwork").selectedOptions[0].textContent;
+const name=$("airNetwork").selectedOptions[0].textContent.trim();
 const phone=$("airPhone").value.trim().replace(/\s/g,"");const amount=Number($("airAmount").value);
 if(!/^0\d{10}$/.test(phone)){$("airMsg").textContent="Enter valid 11-digit number.";return;}
 if(!Number.isInteger(amount)||amount<50||amount>1000){$("airMsg").textContent="Amount 50 to 1000.";return;}
 if(!confirm("Buy "+name+" airtime "+money(amount)+" for "+phone+"?"))return;
 const k="a_"+user.uid+"_"+networkId+"_"+amount+"_"+phone;const id=reqId(k);
-$("statusRequestId").value=id;$("buyAirBtn").disabled=true;
+$("statusRequestId").value=id;$("buyAirBtn").disabled=true;hideReceipt("airReceipt");
 $("airMsg").textContent="Processing, do not press again. "+id;
 try{const d=await post({action:"buyAirtime",networkId,amount,phone,requestId:id});
 if(d.status==="SUCCESS"||d.status==="FAILED")localStorage.removeItem(k);
 $("airMsg").textContent="Status: "+d.status+"\nAmount: "+money(d.amount)+"\nRequest ID: "+id;
+if(d.status==="SUCCESS")showReceipt("airReceipt",
+"✅ You have received "+money(amount)+" "+name+" airtime from Xerckson Global Service.\n"+
+"Phone: "+phone+"\nRequest ID: "+id+
+"\nThank you for choosing Xerckson Global Service.",phone);
 wallet().catch(()=>{});loadOrders().catch(()=>{});loadTransactions().catch(()=>{});}
 catch(e){$("airMsg").textContent="UNKNOWN: "+e.message+"\nCheck Order Status. "+id;}
 finally{$("buyAirBtn").disabled=false;}};
@@ -329,10 +352,10 @@ finally{$("buyAirBtn").disabled=false;}};
 /* CABLE TV */
 let cableLoadSeq=0;
 const cableNorm=v=>String(v||"").toLowerCase().replace(/[^a-z]/g,"");
-const cableLabel=p=>p==="dstv"?"D"+"Stv":p==="gotv"?"GOtv":"StarTimes";
+const cableLabel=p=>p==="【entity-dstv¦canonical_name=DStv】"?"D"+"Stv":p==="gotv"?"GOtv":"StarTimes";
 const selectedCableProvider=()=>cableNorm($("cableProvider").value);
 
-$("cableProvider").onchange=()=>{cableLoadSeq++;cablePlan=null;$("cablePlans").innerHTML="";$("buyCableBtn").disabled=true;
+$("cableProvider").onchange=()=>{cableLoadSeq++;cablePlan=null;$("cablePlans").innerHTML="";$("buyCableBtn").disabled=true;hideReceipt("cableReceipt");
 $("selectedCablePlan").textContent="Zabi package a sama.";$("cableVerifyMsg").textContent="";
 $("cableMsg").textContent="Danna Load Packages na "+cableLabel(selectedCableProvider())+".";};
 
@@ -348,7 +371,7 @@ finally{$("cableVerifyBtn").disabled=false;}};
 
 $("cablePlansBtn").onclick=async()=>{const provider=selectedCableProvider();
 const seq=++cableLoadSeq;
-$("cablePlansBtn").disabled=true;
+$("cablePlansBtn").disabled=true;hideReceipt("cableReceipt");
 $("cablePlans").innerHTML="";cablePlan=null;$("buyCableBtn").disabled=true;
 $("selectedCablePlan").textContent="Zabi package a sama.";
 $("cableMsg").textContent="Loading "+cableLabel(provider)+" packages...";
@@ -378,11 +401,15 @@ if(!/^[0-9]{8,14}$/.test(smartcard)){$("cableMsg").textContent="Enter valid smar
 if(!/^0\d{10}$/.test(phone)){$("cableMsg").textContent="Enter valid 11-digit phone number.";return;}
 if(!confirm("Buy "+cableLabel(provider)+" "+cablePlan.name+" for "+smartcard+" at "+money(cablePlan.amount)+"?"))return;
 const k="c_"+user.uid+"_"+provider+"_"+cablePlan.code+"_"+smartcard;const id=reqId(k);
-$("statusRequestId").value=id;$("buyCableBtn").disabled=true;
+$("statusRequestId").value=id;$("buyCableBtn").disabled=true;hideReceipt("cableReceipt");
 $("cableMsg").textContent="Processing, do not press again. "+id;
 try{const d=await post({action:"buyCable",provider,cableProvider:provider,providerName:cableLabel(provider),packageCode:cablePlan.code,smartcard,phone,requestId:id});
 if(d.status==="SUCCESS"||d.status==="FAILED")localStorage.removeItem(k);
 $("cableMsg").textContent="Status: "+d.status+"\nAmount: "+money(d.amount)+"\nRequest ID: "+id;
+if(d.status==="SUCCESS")showReceipt("cableReceipt",
+"✅ You have received "+cableLabel(provider)+" "+cablePlan.name+" from Xerckson Global Service.\n"+
+"Smartcard/IUC: "+smartcard+"\nAmount: "+money(d.amount)+"\nRequest ID: "+id+
+"\nThank you for choosing Xerckson Global Service.",phone);
 wallet().catch(()=>{});loadOrders().catch(()=>{});loadTransactions().catch(()=>{});}
 catch(e){$("cableMsg").textContent="UNKNOWN: "+e.message+"\nCheck Order Status. "+id;}
 finally{$("buyCableBtn").disabled=!cablePlan||cablePlan._provider!==selectedCableProvider();}};
