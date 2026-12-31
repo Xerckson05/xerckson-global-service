@@ -92,7 +92,7 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 <h2>Buy Services</h2><div class="services" id="allServices"></div>
 <div class="panel" id="dataPanel" style="margin-top:18px"><h3>Buy Data</h3>
 <div class="field"><label>Network</label><select id="dataNetwork">
-<option value="01">MTN</option><option value="04">Airtel</option><option value="02">Glo</option><option value="03">T2 (9mobile)</option>
+<option value="01">MTN</option><option value="04">【entity-Airtel¦canonical_name=Airtel】</option><option value="02">Glo</option><option value="03">T2 (9mobile)</option>
 </select></div>
 <button class="secondary" id="plansBtn">Load Plans</button><div id="plans"></div>
 <p class="muted" id="selectedPlan">Zabi plan a sama.</p>
@@ -101,7 +101,7 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 </div>
 <div class="panel" id="airtimePanel"><h3>Buy Airtime</h3>
 <div class="field"><label>Network</label><select id="airNetwork">
-<option value="01">MTN</option><option value="04">Airtel</option><option value="02">Glo</option><option value="03">9mobile</option>
+<option value="01">MTN</option><option value="04">【entity-Airtel¦canonical_name=Airtel】</option><option value="02">Glo</option><option value="03">9mobile</option>
 </select></div>
 <div class="field"><label>Phone number</label><input id="airPhone" type="tel" maxlength="11" placeholder="08031234567"></div>
 <div class="field"><label>Amount (50 - 1000)</label><input id="airAmount" type="number" min="50" max="1000" placeholder="50"></div>
@@ -109,7 +109,7 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 </div>
 <div class="panel" id="cablePanel"><h3>Cable TV</h3>
 <div class="field"><label>Provider</label><select id="cableProvider">
-<option value="dstv">DStv</option><option value="gotv">GOtv</option><option value="startimes">StarTimes</option><option value="showmax">Showmax</option>
+<option value="【entity-dstv¦canonical_name=DStv】">【entity-DStv¦canonical_name=DStv】</option><option value="gotv">GOtv</option><option value="startimes">StarTimes</option>
 </select></div>
 <div class="field"><label>Smartcard / IUC number</label><div class="row-inline">
 <input id="cableSmartcard" type="text" maxlength="16" placeholder="e.g. 1234567890">
@@ -146,7 +146,7 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 <div class="fund-info">
 <h4>Manual Bank Transfer</h4>
 <p>Ka tura kudi zuwa account din da ke kasa. Bayan transfer, ka turo receipt ta WhatsApp domin admin ya tabbatar da biyan kudin ya saka maka a wallet.</p>
-<div class="fund-bank" id="bankInfo">Bank: OPay<br>Account Number: 9126175143<br>Account Name: Zakari Abubakar</div>
+<div class="fund-bank" id="bankInfo">Bank: 【entity-OPay¦canonical_name=OPay】<br>Account Number: 9126175143<br>Account Name: Zakari Abubakar</div>
 </div>
 <div class="field"><label>Transfer Amount (NGN)</label><input id="manualAmount" type="number" min="100" placeholder="e.g. 500"></div>
 <a class="whatsapp" id="manualWhatsApp" href="https://wa.me/2348061217720" target="_blank" rel="noopener">Send Transfer Receipt on WhatsApp</a>
@@ -327,45 +327,65 @@ catch(e){$("airMsg").textContent="UNKNOWN: "+e.message+"\nCheck Order Status. "+
 finally{$("buyAirBtn").disabled=false;}};
 
 /* CABLE TV */
-$("cableProvider").onchange=()=>{cablePlan=null;$("cablePlans").innerHTML="";$("buyCableBtn").disabled=true;
-$("selectedCablePlan").textContent="Zabi package a sama.";$("cableVerifyMsg").textContent="";$("cableMsg").textContent="";};
+let cableLoadSeq=0;
+const cableNorm=v=>String(v||"").toLowerCase().replace(/[^a-z]/g,"");
+const cableLabel=p=>p==="dstv"?"DStv":p==="gotv"?"GOtv":"StarTimes";
+const selectedCableProvider=()=>cableNorm($("cableProvider").value);
 
-$("cableVerifyBtn").onclick=async()=>{const provider=$("cableProvider").value;
+$("cableProvider").onchange=()=>{cableLoadSeq++;cablePlan=null;$("cablePlans").innerHTML="";$("buyCableBtn").disabled=true;
+$("selectedCablePlan").textContent="Zabi package a sama.";$("cableVerifyMsg").textContent="";
+$("cableMsg").textContent="Danna Load Packages na "+cableLabel(selectedCableProvider())+".";};
+
+$("cableVerifyBtn").onclick=async()=>{const provider=selectedCableProvider();
 const smartcard=$("cableSmartcard").value.replace(/[\s-]/g,"").trim();
 if(!/^[0-9]{8,14}$/.test(smartcard)){$("cableVerifyMsg").textContent="Enter valid smartcard/IUC (8-14 digits).";return;}
-$("cableVerifyBtn").disabled=true;$("cableVerifyMsg").textContent="Verifying smartcard...";
-try{const d=await post({action:"cableVerify",provider,smartcard});
-$("cableVerifyMsg").textContent="Customer: "+(d.customerName||"Verified")+" ("+provider.toUpperCase()+")";}
-catch(e){$("cableVerifyMsg").textContent="Verify failed: "+e.message;}
+$("cableVerifyBtn").disabled=true;$("cableVerifyMsg").textContent="Verifying "+cableLabel(provider)+" smartcard...";
+try{const d=await post({action:"cableVerify",provider,cableProvider:provider,providerName:cableLabel(provider),smartcard});
+if(provider!==selectedCableProvider())return;
+$("cableVerifyMsg").textContent="Customer: "+(d.customerName||"Verified")+" ("+cableLabel(provider)+")";}
+catch(e){if(provider===selectedCableProvider())$("cableVerifyMsg").textContent="Verify failed: "+e.message;}
 finally{$("cableVerifyBtn").disabled=false;}};
 
-$("cablePlansBtn").onclick=async()=>{const provider=$("cableProvider").value;
-$("cableMsg").textContent="Loading packages...";
-try{const d=await post({action:"cableCatalogue",provider});
+$("cablePlansBtn").onclick=async()=>{const provider=selectedCableProvider();
+const seq=++cableLoadSeq;
+$("cablePlansBtn").disabled=true;
 $("cablePlans").innerHTML="";cablePlan=null;$("buyCableBtn").disabled=true;
-(d.packages||[]).forEach(p=>{const b=document.createElement("button");b.className="secondary plan";
+$("selectedCablePlan").textContent="Zabi package a sama.";
+$("cableMsg").textContent="Loading "+cableLabel(provider)+" packages...";
+try{const d=await post({action:"cableCatalogue",provider,cableProvider:provider,providerName:cableLabel(provider),service:provider});
+if(seq!==cableLoadSeq||provider!==selectedCableProvider())return;
+let list=[];
+if(d.providers&&Array.isArray(d.providers[provider]))list=d.providers[provider];
+else if(Array.isArray(d.packages))list=d.packages.filter(p=>!p.provider||cableNorm(p.provider)===provider);
+else if(Array.isArray(d.catalogue))list=d.catalogue.filter(p=>!p.provider||cableNorm(p.provider)===provider);
+if(!list.length)throw new Error("No "+cableLabel(provider)+" packages returned. Provider mismatch a backend.");
+list.forEach(p=>{const b=document.createElement("button");b.className="secondary plan";
 b.innerHTML="<span></span><b></b>";b.children[0].textContent=p.name;b.children[1].textContent=money(p.amount);
-b.onclick=()=>{cablePlan=p;$("buyCableBtn").disabled=false;$("selectedCablePlan").textContent="Selected: "+p.name+" - "+money(p.amount);};
+b.onclick=()=>{cablePlan={...p,_provider:provider};$("buyCableBtn").disabled=false;
+$("selectedCablePlan").textContent="Selected: "+cableLabel(provider)+" "+p.name+" - "+money(p.amount);};
 $("cablePlans").appendChild(b);});
-$("cableMsg").textContent=(d.packages||[]).length+" packages loaded.";}
-catch(e){$("cableMsg").textContent=e.message;}};
+$("cableMsg").textContent=list.length+" "+cableLabel(provider)+" packages loaded.";}
+catch(e){if(seq===cableLoadSeq&&provider===selectedCableProvider())$("cableMsg").textContent=e.message;}
+finally{if(seq===cableLoadSeq)$("cablePlansBtn").disabled=false;}};
 
-$("buyCableBtn").onclick=async()=>{if(!cablePlan)return;
-const provider=$("cableProvider").value;
+$("buyCableBtn").onclick=async()=>{const provider=selectedCableProvider();
+if(!cablePlan||cablePlan._provider!==provider){
+$("cableMsg").textContent="Package din ba na "+cableLabel(provider)+" ba ne. Sake Load Packages.";
+$("buyCableBtn").disabled=true;return;}
 const smartcard=$("cableSmartcard").value.replace(/[\s-]/g,"").trim();
 const phone=$("cablePhone").value.trim().replace(/\s/g,"");
 if(!/^[0-9]{8,14}$/.test(smartcard)){$("cableMsg").textContent="Enter valid smartcard/IUC number.";return;}
 if(!/^0\d{10}$/.test(phone)){$("cableMsg").textContent="Enter valid 11-digit phone number.";return;}
-if(!confirm("Buy "+provider.toUpperCase()+" "+cablePlan.name+" for "+smartcard+" at "+money(cablePlan.amount)+"?"))return;
+if(!confirm("Buy "+cableLabel(provider)+" "+cablePlan.name+" for "+smartcard+" at "+money(cablePlan.amount)+"?"))return;
 const k="c_"+user.uid+"_"+provider+"_"+cablePlan.code+"_"+smartcard;const id=reqId(k);
 $("statusRequestId").value=id;$("buyCableBtn").disabled=true;
 $("cableMsg").textContent="Processing, do not press again. "+id;
-try{const d=await post({action:"buyCable",provider,packageCode:cablePlan.code,smartcard,phone,requestId:id});
+try{const d=await post({action:"buyCable",provider,cableProvider:provider,providerName:cableLabel(provider),packageCode:cablePlan.code,smartcard,phone,requestId:id});
 if(d.status==="SUCCESS"||d.status==="FAILED")localStorage.removeItem(k);
 $("cableMsg").textContent="Status: "+d.status+"\nAmount: "+money(d.amount)+"\nRequest ID: "+id;
 wallet().catch(()=>{});loadOrders().catch(()=>{});loadTransactions().catch(()=>{});}
 catch(e){$("cableMsg").textContent="UNKNOWN: "+e.message+"\nCheck Order Status. "+id;}
-finally{$("buyCableBtn").disabled=!cablePlan;}};
+finally{$("buyCableBtn").disabled=!cablePlan||cablePlan._provider!==selectedCableProvider();}};
 
 $("statusBtn").onclick=async()=>{const id=$("statusRequestId").value.trim();if(!id)return;
 try{const d=await post({action:"orderStatus",requestId:id});
