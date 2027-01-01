@@ -2664,5 +2664,59 @@ setInterval(build,800);build();
   }
 })();
 </script>
-<!-- END GYARAN GET STARTED POPUP -->
+<!-- END GYARAN GET STARTED POPUP --><!-- GYARAN WURIN BANNER + BOYE TSHON REFERRAL -->
+<style>
+#xrkEarn{padding-left:70px !important;padding-right:70px !important}
+#xrkBanner,#xrkEarn{margin-top:14px !important}
+</style>
+<script>
+(function(){
+  function cardOf(text){
+    var els=document.querySelectorAll("div,section,article");
+    for(var i=0;i<els.length;i++){
+      if((els[i].textContent||"").trim().indexOf(text)===0 &&
+         els[i].children.length<8){
+        return els[i];
+      }
+    }
+    return null;
+  }
+  function fix(){
+    var banner=document.getElementById("xrkBanner");
+    var dots=document.getElementById("xrkDots");
+    var earn=document.getElementById("xrkEarn");
+    var ref=document.getElementById("xrkRef");
+    if(!banner||!earn)return;
+
+    /* boye tsohon Referral Coming soon */
+    var old=cardOf("Referral");
+    if(old && (old.textContent||"").indexOf("Coming soon")>-1){
+      var box=old;
+      while(box.parentElement && box.parentElement.children.length===1){
+        box=box.parentElement;
+      }
+      box.style.display="none";
+    }
+
+    /* mayar da banner + Earn sama, kafin Transactions/Orders */
+    var tx=cardOf("Transactions");
+    if(!tx)return;
+    var grid=tx;
+    while(grid.parentElement &&
+          (grid.parentElement.textContent||"").indexOf("Orders")>-1 &&
+          grid.parentElement.children.length<=4){
+      grid=grid.parentElement;
+    }
+    if(banner.nextElementSibling!==dots || dots.nextElementSibling!==earn){
+      grid.parentNode.insertBefore(banner,grid);
+      grid.parentNode.insertBefore(dots,grid);
+      grid.parentNode.insertBefore(earn,grid);
+      if(ref)grid.parentNode.insertBefore(ref,grid);
+    }
+  }
+  setInterval(fix,700);
+  fix();
+})();
+</script>
+<!-- END GYARAN WURIN BANNER -->
 </body></html>
