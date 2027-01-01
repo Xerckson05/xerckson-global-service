@@ -2627,5 +2627,42 @@ async function openRef(){
 setInterval(build,800);build();
 })();
 </script>
-<!-- END BANNER + EARN/REFERRAL -->
+<!-- END BANNER + EARN/REFERRAL --><!-- GYARAN GET STARTED POPUP -->
+<script>
+(function(){
+  function closePopup(){
+    document.querySelectorAll("body *").forEach(function(el){
+      var t=(el.textContent||"");
+      if(t.indexOf("Happy New Year 2027")>-1){
+        var box=el;
+        while(box && box!==document.body){
+          var s=getComputedStyle(box);
+          if(s.position==="fixed"||s.position==="absolute"){
+            box.style.display="none";
+            box.style.pointerEvents="none";
+            break;
+          }
+          box=box.parentElement;
+        }
+      }
+    });
+    localStorage.setItem("xgsNewYear2027Seen","1");
+  }
+
+  document.addEventListener("click",function(e){
+    var btn=e.target.closest("button,a,div");
+    if(btn && (btn.textContent||"").indexOf("Get Started")>-1){
+      e.preventDefault();
+      e.stopPropagation();
+      closePopup();
+    }
+  },true);
+
+  /* Idan ya riga ya gani a baya, kada popup ya sake tsayawa a hanya */
+  if(localStorage.getItem("xgsNewYear2027Seen")==="1"){
+    setTimeout(closePopup,300);
+  }
+})();
+</script>
+<!-- END GYARAN GET STARTED POPUP -->
 </body></html>
