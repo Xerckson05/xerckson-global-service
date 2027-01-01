@@ -2099,7 +2099,7 @@ enableServices();
 setInterval(enableServices,1000);
 })();
 </script>
-<!-- END XERCKSON SERVICES FIX ONLY --><!-- XERCKSON MORE SERVICES v2: Bulk SMS, Social, Canva Pro, eSIM, Game Top-up, Gift Card, Virtual Number -->
+<!-- END XERCKSON SERVICES FIX ONLY --><!-- XERCKSON MORE SERVICES v3: Bulk SMS, Social, Canva Pro, eSIM, Game Top-up, Gift Card, Virtual Number -->
 <!-- Saka wannan duka kafin </body> sau daya. Design/login ba a taba su ba. -->
 <script>
 (function(){
@@ -2282,6 +2282,12 @@ function addButtons(){
  ["dashServices","allServices"].forEach(function(gid){
   var g=$(gid);if(!g)return;
   if(g.dataset.more){
+   var kids=Array.prototype.slice.call(g.children);
+   var sorted=kids.slice().sort(function(a,b){
+    function ix(el){for(var i=0;i<ORDER.length;i++)if(el.textContent.indexOf(ORDER[i])>-1)return i;return 99;}
+    return ix(a)-ix(b);});
+   if(kids.some(function(el,i){return el!==sorted[i];}))
+    sorted.forEach(function(el){g.appendChild(el);});
    g.querySelectorAll(".service").forEach(function(b){
     if(b.textContent.toLowerCase().indexOf("bulk sms")>-1&&b.disabled){
      b.disabled=false;var sm=b.querySelector("small");if(sm)sm.textContent="Available";
