@@ -1746,6 +1746,79 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 setInterval(run,800);
 })();
 </script>
-<!-- END GYARA v5 -->
+<!-- END GYARA v5 --><!-- XERCKSON SUPPORT HANDOFF ONLY: paste before </body>. Dashboard colours ba a taba su ba. -->
+<script>
+(function(){
+var adminMode=false,pollTimer=null,lastReply="",lastUserMsg="";
+function msgs(){return document.getElementById("gemMsgs");}
+function add(t){var m=msgs();if(!m)return;var d=document.createElement("div");d.className="gemM gemBot";d.textContent=t;m.appendChild(d);m.scrollTop=m.scrollHeight;}
+function post(p){return window._geminiPost(p);}
+function startPoll(){if(pollTimer)return;poll();pollTimer=setInterval(poll,8000);}
+async function poll(){try{var r=await post({action:"supportPoll"});if(r.adminReply&&r.adminReply!==lastReply){lastReply=r.adminReply;add("👤 Admin: "+r.adminReply);}}catch(e){}}
+async function sendAdmin(q){await post({action:"supportSend",message:q});add("✅ Sent to Admin. Please wait, Admin will reply in this same chat.");startPoll();}
+// idan Gemini ya ce handoff, a mika wa Admin kai tsaye
+var orig=window._geminiPost;
+if(orig&&!orig._xrkWrapped){var wrapped=async function(p){var r=await orig(p);try{if(p&&p.action==="aiChat"){lastUserMsg=p.message||lastUserMsg;if(r&&r.handoff){adminMode=true;updateBtn();await orig({action:"supportSend",message:lastUserMsg});setTimeout(function(){add("✅ I have passed you to Admin directly in this chat. Please stay here.");},300);startPoll();}}}catch(e){}return r;};wrapped._xrkWrapped=1;window._geminiPost=wrapped;}
+function updateBtn(){var b=document.getElementById("xrkTalkAdmin");if(b)b.textContent=adminMode?"👤 Talking to Admin (tap for AI)":"👤 Talk to Admin";}
+function setupChat(){
+ var box=document.getElementById("gemBox"),form=document.getElementById("gemForm"),input=document.getElementById("gemInput");
+ if(!box||!form||document.getElementById("xrkTalkAdmin"))return;
+ var b=document.createElement("button");b.id="xrkTalkAdmin";b.type="button";b.textContent="👤 Talk to Admin";
+ b.style.cssText="width:calc(100% - 18px);margin:9px;padding:10px;border:0;border-radius:10px;background:#17191f;color:#fff;font-weight:800;border:1px solid #e50924";
+ form.parentNode.insertBefore(b,form);
+ b.onclick=async function(){
+   adminMode=!adminMode;updateBtn();
+   if(adminMode){add("👤 You are now talking to Admin. Type your message below.");startPoll();
+     try{await sendAdmin(lastUserMsg||"I need help from Admin.");}catch(e){add("Admin connection failed: "+e.message);}
+   }else{add("✦ Back to Xerckson AI.");}
+ };
+ form.addEventListener("submit",function(e){
+   if(!adminMode)return;
+   e.preventDefault();e.stopImmediatePropagation();
+   var q=input.value.trim();if(!q)return;
+   var m=msgs();var d=document.createElement("div");d.className="gemM gemUser";d.textContent=q;m.appendChild(d);m.scrollTop=m.scrollHeight;
+   input.value="";lastUserMsg=q;
+   sendAdmin(q).catch(function(err){add("Failed: "+err.message);});
+ },true);
+}
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+async function loadInbox(){
+ var list=document.getElementById("xrkSupportList"),msg=document.getElementById("xrkSupportMsg");
+ if(!list)return;msg.textContent="Loading...";
+ try{var r=await post({action:"adminSupportList"});var t=r.tickets||[];
+  if(!t.length){list.innerHTML='<p class="muted">No support messages yet.</p>';msg.textContent="";return;}
+  list.innerHTML="";
+  t.forEach(function(x){
+   var d=document.createElement("div");d.className="panel";
+   d.innerHTML="<b>"+esc(x.email)+"</b> <span class='muted'>"+esc(x.status)+"</span><p>"+esc(x.message)+"</p>"+
+   (x.adminReply?"<p><b>Your reply:</b> "+esc(x.adminReply)+"</p>":"")+
+   '<div class="field"><input placeholder="Type reply to customer"></div><button class="primary full" type="button">Send Reply</button>';
+   d.querySelector("button").onclick=async function(){
+     var v=d.querySelector("input").value.trim();if(!v)return;
+     this.disabled=true;
+     try{await post({action:"adminSupportReply",ticketId:x.ticketId,reply:v});msg.textContent="Reply sent to "+x.email;loadInbox();}
+     catch(e){msg.textContent=e.message;this.disabled=false;}
+   };
+   list.appendChild(d);
+  });msg.textContent=t.length+" ticket(s)";
+ }catch(e){msg.textContent=e.message;}
+}
+function setupInbox(){
+ var page=document.getElementById("page-admin");
+ if(!page||document.getElementById("xrkSupportInbox"))return;
+ var box=document.createElement("div");box.className="panel";box.id="xrkSupportInbox";box.style.marginTop="16px";
+ box.innerHTML="<h3>💬 Support Inbox</h3><button class='secondary' id='xrkSupportRefresh' type='button'>Refresh Support</button><div id='xrkSupportList' style='margin-top:12px'></div><p class='muted' id='xrkSupportMsg'></p>";
+ page.appendChild(box);
+ document.getElementById("xrkSupportRefresh").onclick=loadInbox;
+ var nav=document.getElementById("adminNav");
+ if(nav)nav.addEventListener("click",function(){setTimeout(loadInbox,600);});
+}
+function run(){setupChat();setupInbox();}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+setInterval(run,1000);
+})();
+</script>
+<!-- END SUPPORT HANDOFF ONLY -->
+
 
 </body></html>  
