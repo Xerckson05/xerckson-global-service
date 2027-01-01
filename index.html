@@ -1827,5 +1827,50 @@ Phone / WhatsApp: <a href="tel:+2348061217720" style="color:#ff5268;font-weight:
 Email: <a href="mailto:xerckson05@gmail.com" style="color:#ff5268;font-weight:800">xerckson05@gmail.com</a>
 </footer>
 <!-- END BUSINESS CONTACT FOOTER -->
-
+<!-- XERCKSON PROVIDER BALANCES ONLY: paste before </body> -->
+<script>
+(function(){
+function money(v){return "₦"+Number(v||0).toLocaleString("en-NG",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function setup(){
+  var page=document.getElementById("page-admin");
+  if(!page||document.getElementById("xrkProviderBalances"))return;
+  var box=document.createElement("div");
+  box.className="panel"; box.id="xrkProviderBalances"; box.style.marginTop="16px";
+  box.innerHTML="<h3>Provider Balances</h3>"+
+  "<p><b>ClubKonnect:</b> <span id='ckBalance'>₦—</span> <small class='muted' id='ckBalanceMsg'></small></p>"+
+  "<p><b>Gsubz:</b> <span id='gsubzBalance'>₦—</span> <small class='muted' id='gsubzBalanceMsg'></small></p>"+
+  "<button class='secondary' id='xrkProviderRefresh' type='button'>Refresh Provider Balances</button>"+
+  "<p class='muted' id='providerBalanceChecked'></p>";
+  var firstPanel=page.querySelector(".panel");
+  if(firstPanel) page.insertBefore(box, firstPanel.nextSibling);
+  else page.appendChild(box);
+  document.getElementById("xrkProviderRefresh").onclick=load;
+  var nav=document.getElementById("adminNav");
+  if(nav) nav.addEventListener("click",function(){setTimeout(load,700);});
+  var refresh=document.getElementById("adminRefreshBtn");
+  if(refresh) refresh.addEventListener("click",function(){setTimeout(load,300);});
+}
+async function load(){
+  var checked=document.getElementById("providerBalanceChecked");
+  try{
+    if(checked)checked.textContent="Checking provider balances...";
+    var d=await window._geminiPost({action:"adminProviderBalances"});
+    (d.providers||[]).forEach(function(p){
+      var isCk=p.name==="ClubKonnect";
+      var el=document.getElementById(isCk?"ckBalance":"gsubzBalance");
+      var msg=document.getElementById(isCk?"ckBalanceMsg":"gsubzBalanceMsg");
+      if(el)el.textContent=p.ok?money(p.balance):"₦—";
+      if(msg)msg.textContent=p.ok?"":(p.error||"Unavailable");
+    });
+    if(checked&&d.checkedAt)checked.textContent="Provider balances checked: "+new Date(d.checkedAt).toLocaleString("en-NG");
+  }catch(e){
+    if(checked)checked.textContent="Provider balances failed: "+e.message;
+  }
+}
+function run(){setup();}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+setInterval(run,1000);
+})();
+</script>
+<!-- END PROVIDER BALANCES ONLY -->
 </body></html>  
