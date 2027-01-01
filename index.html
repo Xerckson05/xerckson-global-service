@@ -2506,5 +2506,126 @@ document.addEventListener("click",function(e){
 })();
 </script>
 <!-- END WELCOME BACK + FINGERPRINT -->
+<!-- XERCKSON BANNER + EARN/REFERRAL -->
+<style>
+#xrkBanner{margin:14px 0;border-radius:22px;padding:22px;color:#fff;min-height:118px;transition:background .5s;cursor:pointer}
+#xrkBanner h3{margin:0 0 6px;font-size:22px}
+#xrkBanner p{margin:0;opacity:.92;font-size:14px;line-height:1.45}
+#xrkDots{text-align:center;margin:-6px 0 10px}
+#xrkDots span{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ccc;margin:0 3px}
+#xrkDots span.on{background:#d9001f;width:22px;border-radius:6px}
+#xrkEarn{margin:0 0 14px;border-radius:22px;padding:20px;color:#fff;background:linear-gradient(120deg,#7b2ff7,#b04df0);cursor:pointer}
+#xrkEarn h3{margin:0 0 5px;font-size:20px}
+#xrkEarn p{margin:0;font-size:13px;opacity:.94}
+#xrkRef{display:none;margin:0 0 14px;border:1px solid #eee;border-radius:22px;padding:18px;background:#fff}
+#xrkRef .code{font-size:24px;font-weight:900;letter-spacing:2px;color:#d9001f}
+#xrkRef input{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:10px 0;font-size:13px}
+#xrkRef button{padding:12px 16px;border:0;border-radius:12px;background:#d9001f;color:#fff;font-weight:800;margin-right:8px}
+#xrkRef .wa{background:#25d366}
+#xrkRef .stat{display:flex;gap:10px;margin-top:14px}
+#xrkRef .stat div{flex:1;background:#f6f6f8;border-radius:14px;padding:12px;text-align:center}
+#xrkRef .stat b{display:block;font-size:18px}
+</style>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
 
+/* --- referral link da aka shigo da shi: ?ref=CODE --- */
+var ref=new URLSearchParams(location.search).get("ref");
+if(ref)localStorage.setItem("xrkRefCode",ref.trim().toUpperCase());
+var refTried=false;
+setInterval(async function(){
+  var code=localStorage.getItem("xrkRefCode");
+  if(!code||refTried||!window._xToken)return;
+  refTried=true;
+  try{
+    await window._geminiPost({action:"setReferral",code:code});
+    localStorage.removeItem("xrkRefCode");
+  }catch(e){ /* already set / own code: kada mu sake damuwa */
+    localStorage.removeItem("xrkRefCode");
+  }
+},1500);
+
+var slides=[
+ {bg:"linear-gradient(120deg,#7b2ff7,#9d4edd)",t:"✨ Welcome to Xerckson",
+  p:"Fast, secure VTU services at your fingertips",go:""},
+ {bg:"linear-gradient(120deg,#f59e0b,#f97316)",t:"📈 Earn with Referrals",
+  p:"Share your link and earn on every transaction",go:"earn"},
+ {bg:"linear-gradient(120deg,#e11d48,#dc2626)",t:"⚡ Instant Delivery",
+  p:"All services delivered in seconds",go:""},
+ {bg:"linear-gradient(120deg,#059669,#10b981)",t:"🎁 Gift Voucher",
+  p:"Buy data or airtime as a gift, send the link to anybody",go:"gift"}
+];
+var i=0,banner,earn,refBox;
+function build(){
+  var grid=$("dashServices"); if(!grid||$("xrkBanner"))return;
+  banner=document.createElement("div");banner.id="xrkBanner";
+  var dots=document.createElement("div");dots.id="xrkDots";
+  dots.innerHTML=slides.map(function(_,n){return '<span'+(n===0?' class="on"':'')+'></span>';}).join("");
+  earn=document.createElement("div");earn.id="xrkEarn";
+  earn.innerHTML="<h3>🎁 Earn Rewards ✨</h3><p>Refer friends &amp; earn commissions on every transaction</p>";
+  refBox=document.createElement("div");refBox.id="xrkRef";
+  refBox.innerHTML='<b>Your Referral Code</b><div class="code" id="xrkRefCode">...</div>'+
+    '<input id="xrkRefLink" readonly>'+
+    '<button id="xrkRefCopy">Copy Link</button>'+
+    '<button class="wa" id="xrkRefWa">WhatsApp</button>'+
+    '<div class="stat"><div><b id="xrkRefPeople">0</b>People</div>'+
+    '<div><b id="xrkRefEarned">₦0</b>Earned</div>'+
+    '<div><b id="xrkRefPending">₦0</b>Pending</div></div>'+
+    '<p id="xrkRefMsg" style="font-size:13px;color:#666"></p>';
+  grid.parentNode.insertBefore(banner,grid);
+  grid.parentNode.insertBefore(dots,grid);
+  grid.parentNode.insertBefore(earn,grid);
+  grid.parentNode.insertBefore(refBox,grid);
+  show(0);
+  setInterval(function(){show((i+1)%slides.length);},4000);
+  banner.onclick=function(){
+    if(slides[i].go==="earn")openRef();
+    if(slides[i].go==="gift"){
+      var b=document.querySelector('[data-page="services"],[data-bpage="services"]');
+      if(b)b.click();
+    }
+  };
+  earn.onclick=openRef;
+  $("xrkRefCopy").onclick=function(){
+    var inp=$("xrkRefLink");inp.select();
+    navigator.clipboard.writeText(inp.value);
+    $("xrkRefMsg").textContent="✅ Link copied";
+  };
+  $("xrkRefWa").onclick=function(){
+    var txt="Buy cheap data & airtime on Xerckson Global Service: "+$("xrkRefLink").value;
+    window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");
+  };
+}
+function show(n){
+  i=n;if(!banner)return;
+  banner.style.background=slides[n].bg;
+  banner.innerHTML="<h3>"+slides[n].t+"</h3><p>"+slides[n].p+"</p>";
+  document.querySelectorAll("#xrkDots span").forEach(function(d,k){
+    d.className=k===n?"on":"";
+  });
+}
+async function openRef(){
+  refBox.style.display=refBox.style.display==="block"?"none":"block";
+  if(refBox.style.display!=="block")return;
+  refBox.scrollIntoView({behavior:"smooth",block:"center"});
+  try{
+    var r=await window._geminiPost({action:"agentInfo"});
+    var code=r.agentCode||r.referralCode||r.code||"";
+    if(!code){
+      await window._geminiPost({action:"becomeAgent"});
+      r=await window._geminiPost({action:"agentInfo"});
+      code=r.agentCode||r.referralCode||r.code||"";
+    }
+    $("xrkRefCode").textContent=code||"—";
+    $("xrkRefLink").value=location.origin+location.pathname+"?ref="+encodeURIComponent(code);
+    $("xrkRefPeople").textContent=r.referrals||r.people||r.totalReferrals||0;
+    $("xrkRefEarned").textContent="₦"+Number(r.earned||r.totalEarned||r.commission||0).toLocaleString();
+    $("xrkRefPending").textContent="₦"+Number(r.pending||r.pendingCommission||0).toLocaleString();
+  }catch(e){$("xrkRefMsg").textContent=e.message;}
+}
+setInterval(build,800);build();
+})();
+</script>
+<!-- END BANNER + EARN/REFERRAL -->
 </body></html>
