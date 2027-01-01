@@ -2322,138 +2322,189 @@ setInterval(addButtons,1000);
 })();
 </script>
 <!-- END XERCKSON MORE SERVICES -->
-<!-- XERCKSON FINAL FIX: passcode nan take + Buy Data a sama + service a wurinsa -->
+ <!-- XERCKSON WELCOME BACK + FINGERPRINT + SERVICE A GURINSA -->
+<style>
+#xrkWelcome{position:fixed;inset:0;z-index:999999;background:#f4f4f6;display:flex;flex-direction:column;font-family:Arial,sans-serif}
+#xrkWelcome .top{background:linear-gradient(180deg,#ff5a00,#d9001f 70%,#b3001b);color:#fff;text-align:center;padding:64px 20px 46px;border-radius:0 0 0 0}
+#xrkWelcome .ava{width:118px;height:118px;margin:0 auto 18px;border-radius:50%;background:#fff;border:5px solid #fff;overflow:hidden;display:grid;place-items:center;font-size:52px;font-weight:900;color:#d9001f}
+#xrkWelcome .ava img{width:100%;height:100%;object-fit:cover}
+#xrkWelcome h1{margin:0;font-size:34px}
+#xrkWelcome .uname{font-size:19px;margin-top:6px;opacity:.95}
+#xrkWelcome .body{padding:38px 26px;text-align:center}
+#xrkWelcome input{width:100%;padding:17px;border:0;border-radius:14px;background:#fff;box-shadow:0 6px 22px rgba(0,0,0,.10);font-size:20px;letter-spacing:8px;text-align:center;outline:none}
+#xrkWelcome .finger{margin:24px auto 4px;background:none;border:0;font-size:21px;font-weight:800;color:#17191f}
+#xrkWelcome .signin{width:100%;margin-top:18px;padding:18px;border:0;border-radius:14px;background:linear-gradient(90deg,#c4001d,#7d0011);color:#fff;font-size:17px;font-weight:900;letter-spacing:1px}
+#xrkWelcome .msg{min-height:20px;color:#c4001d;font-size:13px;margin-top:12px;white-space:pre-wrap}
+#xrkWelcome .forgot{color:#68707d;margin-top:22px;font-size:15px}
+#xrkWelcome .signout{background:none;border:0;color:#d9001f;font-weight:800;font-size:16px;margin-top:14px}
+#xrkWelcome .enable{background:none;border:0;color:#68707d;font-size:13px;text-decoration:underline;margin-top:8px}
+.service-form-slot{grid-column:1/-1;width:100%}
+</style>
+<div id="xrkWelcome">
+  <div class="top">
+    <div class="ava"><img src="logo.png" onerror="this.remove();this.parentNode.textContent='X'"></div>
+    <h1>Welcome Back</h1>
+    <div class="uname" id="xrkWelcomeName">Xerckson</div>
+  </div>
+  <div class="body">
+    <input id="xrkWelcomePass" type="password" inputmode="numeric" maxlength="6" placeholder="Passcode">
+    <div><button class="finger" id="xrkFingerBtn" type="button">☝ Fingerprint / Face ID</button></div>
+    <button class="signin" id="xrkWelcomeBtn" type="button">SIGN IN</button>
+    <div class="msg" id="xrkWelcomeMsg">Ana dubawa...</div>
+    <div class="forgot">Forgot your Passcode or this is not you?</div>
+    <button class="signout" id="xrkWelcomeOut" type="button">Signout</button><br>
+    <button class="enable" id="xrkEnableFinger" type="button">Enable Fingerprint / Face ID on this phone</button>
+  </div>
+</div>
 <script>
 (function(){
+var $=function(id){return document.getElementById(id);};
+var GRACE=5*60*1000; /* interval: minti 5 */
+var box=$("xrkWelcome"),msg=$("xrkWelcomeMsg");
+var hint=localStorage.getItem("xrkWelcomeUser")||"";
+if(hint)$("xrkWelcomeName").textContent=hint;
+var lastUnlock=Number(localStorage.getItem("xrkLastUnlock")||0);
+var grace=Date.now()-lastUnlock<GRACE;
+var done=false,pendingEnroll=false;
 
-/* 1) PASSCODE: goge "unlocked" na tsohon session nan take,
-      kafin checkLock na cikin app ya fara (yana jira sakan 1).
-      Saboda haka passcode zai fito da shiga, ba sai refresh ba. */
-try{
-  Object.keys(sessionStorage).forEach(function(k){
-    if(k.indexOf("xerckson_unlocked_")===0) sessionStorage.removeItem(k);
-  });
-}catch(e){}
-
-/* Idan sabon login ne ma, passcode ya fito.
-   Muna duba duk sakan 1: idan app ya bayyana, akwai passcode,
-   kuma ba a bude shi a wannan shigar ba, mu nuna lock. */
-var lockShown=false;
-setInterval(async function(){
-  var app=document.getElementById("appScreen");
-  var lock=document.getElementById("lockOverlay");
-  if(!app||!lock||lockShown)return;
-  if(app.classList.contains("hidden"))return;
-  if(lock.style.display==="flex"){lockShown=true;return;}
-  try{
-    var s=await window._geminiPost({action:"securityStatus"});
-    if(s&&s.hasPasscode){
-      lockShown=true;
-      lock.style.display="flex";
-      setTimeout(function(){
-        var i=document.getElementById("lockPasscode");
-        if(i)i.focus();
-      },100);
-    }else{
-      lockShown=true; /* babu passcode, kada mu sake tambaya */
-    }
-  }catch(e){/* token bai shirya ba tukuna, za mu sake gwadawa */}
-},1000);
-
-/* 2) SERVICE ORDER: Buy Data a sama koyaushe, tun farko */
-var ORDER=["Buy Data","Airtime","Cable TV","Electricity","Exam Pins",
-"Bulk SMS","Recharge PIN","Social Media","Canva Pro","eSIM",
-"Game Top-up","Gift Card","Virtual Number","Airtime Swap"];
-function rank(el){
-  var name=(el.querySelector("strong")||el).textContent.trim();
-  var i=ORDER.indexOf(name);
-  return i<0?99:i;
+function enter(){
+  done=true;
+  localStorage.setItem("xrkLastUnlock",String(Date.now()));
+  var lock=$("lockOverlay"); if(lock)lock.style.display="none";
+  box.remove();
+  if(pendingEnroll)enrollFinger();
 }
-var sorting=false;
-function sortServices(){
-  if(sorting)return; sorting=true;
-  ["dashServices","allServices"].forEach(function(id){
-    var g=document.getElementById(id); if(!g)return;
-    var kids=Array.prototype.slice.call(g.children);
-    var sorted=kids.slice().sort(function(a,b){return rank(a)-rank(b);});
-    if(kids.some(function(el,i){return el!==sorted[i];}))
-      sorted.forEach(function(el){g.appendChild(el);});
-  });
-  sorting=false;
-}
-sortServices();
-new MutationObserver(sortServices).observe(document.body,{childList:true,subtree:true});
-setInterval(sortServices,700);
-
-/* 3) SERVICE A WURINSA: panel daya kadai, a saman page,
-      ba taruwa a kasa ba */
-var PANELS=["dataPanel","airtimePanel","cablePanel","svcPanel","morePanel"];
-function orderStatusPanel(){
-  var found=null;
-  document.querySelectorAll("#page-services .panel").forEach(function(p){
-    if(!found&&/Order Status/.test(p.textContent)&&!p.id)found=p;
-  });
-  return found;
-}
-function placePanels(){
-  var grid=document.getElementById("allServices");
-  if(!grid)return;
-  /* svcPanel da morePanel su koma nan take bayan grid din services,
-     ba a karshen page ba */
-  ["morePanel","svcPanel"].forEach(function(id){
-    var p=document.getElementById(id);
-    if(p&&grid.nextSibling!==p)grid.parentNode.insertBefore(p,grid.nextSibling);
-  });
-}
-function showOnly(id){
-  placePanels();
-  PANELS.forEach(function(p){
-    var e=document.getElementById(p);
-    if(e)e.style.display=(p===id?"block":"none");
-  });
-  var osp=orderStatusPanel();
-  if(osp)osp.style.display="none";
-  var target=document.getElementById(id);
-  if(target){
-    target.classList.remove("hidden");
-    window.scrollTo(0,0);
-    setTimeout(function(){
-      target.scrollIntoView({behavior:"smooth",block:"start"});
-    },60);
+function saveHint(){
+  var n=$("welcomeName"),e=$("profileEmail");
+  var name=n?n.textContent.trim():"";
+  if(name&&name!=="Customer"){
+    localStorage.setItem("xrkWelcomeUser",name);
+    $("xrkWelcomeName").textContent=name;
+  }else if(e&&e.value){
+    localStorage.setItem("xrkWelcomeUser",e.value.split("@")[0]);
   }
 }
-function hideAllPanels(){
-  PANELS.forEach(function(p){
-    var e=document.getElementById(p);
-    if(e)e.style.display="none";
-  });
-  var osp=orderStatusPanel();
-  if(osp)osp.style.display="none";
+/* Duba: idan ba a yi login ba, a cire Welcome a nuna login na asali.
+   Idan an yi login amma babu passcode, a cire shi.
+   Idan akwai passcode kuma interval ya wuce, ya tsaya a nan. */
+var tries=0;
+var iv=setInterval(async function(){
+  if(done){clearInterval(iv);return;}
+  tries++; saveHint();
+  var auth=$("authScreen"),app=$("appScreen");
+  if(auth&&!auth.classList.contains("hidden")){done=true;box.remove();clearInterval(iv);return;}
+  if(grace){
+    var lock=$("lockOverlay"); if(lock)lock.style.display="none";
+    if(app&&!app.classList.contains("hidden")){enter();clearInterval(iv);}
+    return;
+  }
+  if(app&&!app.classList.contains("hidden")&&window._xToken){
+    try{
+      var s=await window._geminiPost({action:"securityStatus"});
+      clearInterval(iv);
+      if(s&&s.hasPasscode){msg.textContent="Saka passcode dinka ko ka yi Fingerprint.";}
+      else enter();
+    }catch(e){ if(tries>40){clearInterval(iv);msg.textContent="Saka passcode dinka.";} }
+  }
+  if(tries>60){clearInterval(iv);if(!done)msg.textContent="Saka passcode dinka ko ka yi Signout ka shiga da password.";}
+},250);
+
+$("xrkWelcomeBtn").onclick=async function(){
+  var p=$("xrkWelcomePass").value.trim();
+  if(p.length!==6){msg.textContent="Passcode lambobi 6 ne.";return;}
+  msg.textContent="Ana tabbatarwa...";
+  try{
+    await window._geminiPost({action:"verifyPasscode",passcode:p});
+    enter();
+  }catch(e){msg.textContent=e.message;}
+};
+$("xrkWelcomePass").addEventListener("keydown",function(e){
+  if(e.key==="Enter")$("xrkWelcomeBtn").click();
+});
+$("xrkWelcomeOut").onclick=function(){
+  localStorage.removeItem("xrkWelcomeUser");
+  localStorage.removeItem("xrkLastUnlock");
+  done=true;box.remove();
+  var b=$("logoutBtn"); if(b)b.click();
+};
+
+/* Fingerprint / Face ID: WebAuthn na wayar kanta */
+function b64(buf){return btoa(String.fromCharCode.apply(null,new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function unb64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var bin=atob(s),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a.buffer;}
+async function enrollFinger(){
+  try{
+    if(!window.PublicKeyCredential)throw new Error("Wannan waya/browser ba ta goyon bayan Fingerprint a website ba.");
+    var cred=await navigator.credentials.create({publicKey:{
+      challenge:crypto.getRandomValues(new Uint8Array(32)),
+      rp:{name:"Xerckson Global Service"},
+      user:{id:crypto.getRandomValues(new Uint8Array(16)),
+            name:hint||"xerckson",displayName:hint||"Xerckson"},
+      pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],
+      authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"},
+      timeout:60000
+    }});
+    localStorage.setItem("xrkFingerId",b64(cred.rawId));
+    alert("✅ Fingerprint / Face ID ya kunna. Gaba zaka iya shiga da shi.");
+  }catch(e){alert("Fingerprint bai kunna ba: "+e.message);}
 }
+$("xrkEnableFinger").onclick=function(){
+  pendingEnroll=true;
+  msg.textContent="Ka fara saka passcode ka danna SIGN IN, sannan Fingerprint zai kunna.";
+  $("xrkWelcomePass").focus();
+};
+$("xrkFingerBtn").onclick=async function(){
+  var id=localStorage.getItem("xrkFingerId");
+  if(!id){msg.textContent="Ba a kunna Fingerprint ba tukuna. Ka danna Enable a kasa, ka saka passcode.";return;}
+  msg.textContent="Saka yatsanka / duba wayar...";
+  try{
+    await navigator.credentials.get({publicKey:{
+      challenge:crypto.getRandomValues(new Uint8Array(32)),
+      allowCredentials:[{type:"public-key",id:unb64(id)}],
+      userVerification:"required",timeout:60000
+    }});
+    enter();
+  }catch(e){msg.textContent="Fingerprint bai yi ba: "+e.message;}
+};
+
+/* Idan ka set passcode yanzu, ba zai kulle nan take ba:
+   interval din minti 5 zai fara daga lokacin set din */
+document.addEventListener("click",function(e){
+  if(e.target.id==="setPasscodeBtn"||e.target.id==="resetPasscodeBtn")
+    setTimeout(function(){localStorage.setItem("xrkLastUnlock",String(Date.now()));},1500);
+},true);
+
+/* SERVICE A GURINSA: form ya bude a karkashin card din da ka danna,
+   ba ya kai ka kasa ba */
 var MAP={"Buy Data":"dataPanel","Airtime":"airtimePanel","Cable TV":"cablePanel",
 "Electricity":"svcPanel","Exam Pins":"svcPanel","Recharge PIN":"svcPanel",
 "Bulk SMS":"morePanel","Social Media":"morePanel","Canva Pro":"morePanel",
 "eSIM":"morePanel","Game Top-up":"morePanel","Gift Card":"morePanel",
 "Virtual Number":"morePanel"};
+var PANELS=["dataPanel","airtimePanel","cablePanel","svcPanel","morePanel"];
 document.addEventListener("click",function(e){
   var b=e.target.closest?e.target.closest(".service"):null;
   if(!b||b.disabled)return;
   var name=(b.querySelector("strong")||b).textContent.trim();
-  var id=MAP[name];
-  if(id)setTimeout(function(){showOnly(id);},80);
+  var id=MAP[name]; if(!id)return;
+  setTimeout(function(){
+    /* idan daga dashboard ka danna, mu nemi card din a Buy Services */
+    var anchor=b;
+    if(b.parentNode&&b.parentNode.id==="dashServices"){
+      document.querySelectorAll("#allServices .service").forEach(function(x){
+        if((x.querySelector("strong")||x).textContent.trim()===name)anchor=x;
+      });
+    }
+    PANELS.forEach(function(p){
+      var el=$(p); if(el)el.style.display=(p===id?"block":"none");
+    });
+    var panel=$(id); if(!panel)return;
+    panel.classList.remove("hidden");
+    panel.classList.add("service-form-slot");
+    anchor.after(panel); /* a gurin, a karkashin card din */
+  },90);
 },true);
-
-/* Danna Buy a kasa / Buy Services a menu: grid kadai ya bayyana,
-   babu panel da ya taru a kasa sai ka zabi service */
-document.addEventListener("click",function(e){
-  var n=e.target.closest?e.target.closest('[data-page="services"],[data-bpage="services"],[data-go="services"]'):null;
-  if(n)setTimeout(hideAllPanels,80);
-},true);
-
-placePanels();
-setInterval(placePanels,1000);
 })();
 </script>
-<!-- END XERCKSON FINAL FIX -->
+<!-- END WELCOME BACK + FINGERPRINT -->
 
 </body></html>
