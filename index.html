@@ -1640,6 +1640,56 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 setTimeout(eng,500);
 })();
 </script>
+<!-- GYARA v4 -->
+<style>
+#xrkHead{background:linear-gradient(135deg,#ff1a2e,#d9001f)!important}
+#xrkNY .card{max-width:360px!important;padding:0!important}
+#xrkNY .card img.xrkFlyer{width:100%!important;height:auto!important;display:block!important;border-radius:0!important;margin:0!important}
+#page-settings .panel{display:none}
+#page-settings .panel.xrkShow{display:block!important}
+</style>
+<script>
+(function(){
+function panels(){return document.querySelectorAll('#page-settings .panel');}
+function showPanel(key){
+  panels().forEach(function(p){
+    var t=p.textContent;
+    var match=(key==='language'&&/Language/.test(t))||(key==='password'&&/Change Password/.test(t))||(key==='pin'&&/Transaction PIN/.test(t))||(key==='passcode'&&/Login Passcode/.test(t))||(key==='logout'&&/Logout/.test(t)&&t.length<80);
+    p.classList.toggle('xrkShow',!!match);
+    if(match)p.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+}
+function fixMenu(){
+  var m=document.getElementById('xrkSetMenu'); if(!m||m.dataset.v4)return; m.dataset.v4='1';
+  if(!m.querySelector('[data-a="language"]')){
+    var b=document.createElement('button');b.dataset.a='language';b.innerHTML='🌐 Language <span>›</span>';
+    m.insertBefore(b,m.querySelector('[data-a="contact"]'));
+  }
+  m.querySelectorAll('button').forEach(function(btn){
+    var a=btn.dataset.a;
+    if(['language','password','pin','passcode'].includes(a)){
+      btn.onclick=function(e){e.preventDefault();showPanel(a);};
+    }
+    if(a==='logout'){btn.onclick=function(){showPanel('logout');};}
+  });
+  // boye duplicate Settings heading na biyu
+  document.querySelectorAll('#page-settings > h1,#page-settings > h2').forEach(function(h){h.style.display='none';});
+}
+function flyer(){
+  var ny=document.getElementById('xrkNY'); if(!ny||ny.dataset.flyer)return; ny.dataset.flyer='1';
+  var card=ny.querySelector('.card'); if(!card)return;
+  card.innerHTML='<img class="xrkFlyer" src="welcome.jpg" alt="Xerckson Global Service">'+
+  '<div style="padding:12px 16px 16px"><div style="font-weight:900;font-size:18px">🎆 Happy New Year 2027!</div>'+
+  '<p style="margin:6px 0;font-size:13.5px;color:#4b515c">Welcome to XGS DATA. We are live: fast Data, Airtime and Cable TV.</p>'+
+  '<button onclick="document.getElementById(\'xrkNY\').remove()" style="margin:8px 0 4px;background:linear-gradient(135deg,#ff1a2e,#b3001b);color:#fff;border:0;border-radius:999px;padding:12px 34px;font-weight:900;font-size:15px">Get Started 🚀</button>'+
+  '<div style="font-size:11.5px;color:#8a9099">WhatsApp / Call: 08061217720</div></div>';
+}
+function run(){fixMenu();flyer();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+setInterval(run,1000);
+})();
+</script>
+<!-- END GYARA v4 -->
 
  
 </body></html>  
