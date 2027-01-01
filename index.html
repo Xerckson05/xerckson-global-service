@@ -117,7 +117,152 @@ background:radial-gradient(ellipse at 50% 0%,rgba(229,9,36,.24),transparent 48%)
 @media(max-width:480px){.auth{padding:18px 13px}.auth-card{padding:28px 21px 20px;border-radius:23px}.auth-brand-copy strong{font-size:22px}.auth-card .logo{width:62px;height:62px;flex-basis:62px}.auth-heading h1{font-size:21px}.auth-security{font-size:7px;letter-spacing:.7px}.lock-card{padding:27px 21px 22px}}
 </style>
 
-<script src="https://js.paystack.co/v1/inline.js"></script>  </head><body>  
+<script src="https://js.paystack.co/v1/inline.js"></script>  </head><body>
+
+<!-- PASSCODE KAFIN DASHBOARD + TRANSACTIONS/ORDERS A HISTORY -->
+<style>
+body:not(.xrk-unlocked) #customerDashboard,
+body:not(.xrk-unlocked) #view-dashboard,
+body:not(.xrk-unlocked) [id*="dashboard" i],
+body:not(.xrk-unlocked) .dashboard{visibility:hidden !important}
+#xrkLock{position:fixed;inset:0;z-index:99999;background:#fff;
+ display:none;flex-direction:column;align-items:center;justify-content:center;
+ padding:28px;text-align:center}
+#xrkLock h2{margin:10px 0 4px;font-size:26px}
+#xrkLock p{color:#666;margin:0 0 20px}
+#xrkLock input{width:210px;text-align:center;font-size:30px;letter-spacing:10px;
+ padding:14px;border:2px solid #eee;border-radius:16px;outline:none}
+#xrkLock input:focus{border-color:#d9001f}
+#xrkLockMsg{color:#d9001f;font-size:14px;min-height:20px;margin-top:12px}
+#xrkHist{margin:14px 0}
+#xrkHist .tabs{display:flex;gap:8px;margin-bottom:12px}
+#xrkHist .tabs button{flex:1;padding:12px;border:0;border-radius:12px;
+ background:#f1f1f4;font-weight:800}
+#xrkHist .tabs button.on{background:#d9001f;color:#fff}
+#xrkHist .row{background:#fff;border:1px solid #f0f0f0;border-radius:14px;
+ padding:13px;margin-bottom:9px;font-size:14px}
+#xrkHist .row small{color:#888;display:block;margin-top:3px}
+</style>
+
+<div id="xrkLock">
+  <div style="font-size:44px">👋</div>
+  <h2>Welcome Back</h2>
+  <p>Enter your 6-digit login passcode</p>
+  <input id="xrkLockPin" type="password" inputmode="numeric"
+         maxlength="6" placeholder="••••••">
+  <div id="xrkLockMsg"></div>
+</div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+var lock=$("xrkLock"),pin=$("xrkLockPin"),msg=$("xrkLockMsg");
+
+/* ---------- PASSCODE KAFIN DASHBOARD ---------- */
+function unlock(){
+  sessionStorage.setItem("xrkUnlocked","1");
+  document.body.classList.add("xrk-unlocked");
+  lock.style.display="none";
+}
+if(sessionStorage.getItem("xrkUnlocked")==="1"){
+  document.body.classList.add("xrk-unlocked");
+}else{
+  /* nuna lock din da zarar an yi login, dashboard a boye yake */
+  var wait=setInterval(function(){
+    if(window._xToken){
+      clearInterval(wait);
+      lock.style.display="flex";
+      setTimeout(function(){pin.focus();},300);
+      /* idan ba a sa passcode ba tukuna, kada mu kulle mutum a waje */
+      window._geminiPost({action:"securityStatus"}).then(function(r){
+        if(r && r.passcodeSet===false)unlock();
+      }).catch(function(){});
+    }
+  },200);
+}
+pin.addEventListener("input",async function(){
+  pin.value=pin.value.replace(/\D/g,"").slice(0,6);
+  if(pin.value.length<6)return;
+  msg.textContent="Checking...";
+  try{
+    await window._geminiPost({action:"verifyPasscode",passcode:pin.value});
+    msg.textContent="";
+    unlock();
+  }catch(e){
+    msg.textContent="Incorrect passcode. Try again.";
+    pin.value="";pin.focus();
+  }
+});
+
+/* ---------- CIRE TRANSACTIONS / ORDERS DAGA HOME ---------- */
+function cardOf(text){
+  var els=document.querySelectorAll("div,section,article");
+  for(var i=0;i<els.length;i++){
+    if((els[i].textContent||"").trim().indexOf(text)===0 &&
+       els[i].children.length<8)return els[i];
+  }
+  return null;
+}
+function hideHomeCards(){
+  ["Transactions","Orders","Referral"].forEach(function(name){
+    var c=cardOf(name);if(!c)return;
+    if(name==="Referral" &&
+       (c.textContent||"").indexOf("Coming soon")===-1)return;
+    var box=c;
+    while(box.parentElement && box.parentElement.children.length===1){
+      box=box.parentElement;
+    }
+    box.style.display="none";
+  });
+  /* idan grid din ya rage babu komai, a boye shi ma */
+  var tx=cardOf("Transactions");
+  if(tx&&tx.parentElement)tx.parentElement.style.display="none";
+}
+setInterval(hideHomeCards,700);
+
+/* ---------- TRANSACTIONS + ORDERS A CIKIN HISTORY ---------- */
+function historyBox(){
+  return document.querySelector(
+    "#page-history,#historyPage,#view-history,#history,"+
+    "[data-page='history'] section,section[data-page='history']");
+}
+function buildHistory(){
+  if($("xrkHist"))return;
+  var host=historyBox();if(!host)return;
+  var d=document.createElement("div");d.id="xrkHist";
+  d.innerHTML='<div class="tabs">'+
+    '<button id="xrkTabTx" class="on">Transactions</button>'+
+    '<button id="xrkTabOrd">Orders</button></div>'+
+    '<div id="xrkHistList">Loading...</div>';
+  host.appendChild(d);
+  $("xrkTabTx").onclick=function(){tab(true);};
+  $("xrkTabOrd").onclick=function(){tab(false);};
+  tab(true);
+}
+async function tab(isTx){
+  $("xrkTabTx").className=isTx?"on":"";
+  $("xrkTabOrd").className=isTx?"":"on";
+  var list=$("xrkHistList");list.textContent="Loading...";
+  try{
+    var r=await window._geminiPost(
+      {action:isTx?"myTransactions":"myOrders"});
+    var rows=r.transactions||r.orders||r.items||r.rows||[];
+    if(!rows.length){list.innerHTML='<div class="row">Nothing here yet.</div>';return;}
+    list.innerHTML=rows.map(function(x){
+      var title=x.description||x.service||x.plan||x.type||x.network||"Record";
+      var amt=x.amount!==undefined?"₦"+Number(x.amount).toLocaleString():"";
+      var sub=[x.phone||x.recipient||"",x.status||"",
+               x.date||x.createdAt||x.time||""].filter(Boolean).join(" • ");
+      return '<div class="row"><b>'+title+'</b> '+amt+
+             '<small>'+sub+'</small></div>';
+    }).join("");
+  }catch(e){list.innerHTML='<div class="row">'+e.message+'</div>';}
+}
+setInterval(buildHistory,900);
+})();
+</script>
+<!-- END PASSCODE + HISTORY -->
+  
 <section id="authScreen" class="auth">  
  <div class="auth-glow auth-glow-one"></div><div class="auth-glow auth-glow-two"></div>  
  <div class="card auth-card">  
