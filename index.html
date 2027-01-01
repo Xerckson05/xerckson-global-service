@@ -1348,6 +1348,214 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <!-- END XERCKSON LIGHT + LANGUAGE -->
+<!-- HADIN GYARA DUKA v2 : paste kafin </body> -->
+<!-- XERCKSON LIGHT DESIGN + LANGUAGE (English default / Hausa in Settings) -->
+<style>
+/* Rage black: ciki white/red kamar hoton, login ba a taba ba */
+#appScreen{background:#f4f4f6!important;color:#17191f!important;min-height:100vh}
+#appScreen .top{background:linear-gradient(120deg,#050505 60%,#a30017)!important;color:#fff!important}
+#appScreen .main,#appScreen .layout{background:#f4f4f6!important}
+#appScreen .panel,#appScreen .service,#appScreen .plan-card{background:#fff!important;color:#17191f!important;border:1px solid #e6e6ea!important;border-top:4px solid #e50924!important;box-shadow:0 4px 16px rgba(0,0,0,.06)!important}
+#appScreen .panel h2,#appScreen .panel h3,#appScreen h2,#appScreen .big{color:#17191f!important}
+#appScreen .muted,#appScreen small{color:#68707d!important}
+#appScreen input,#appScreen select,#appScreen textarea{background:#fff!important;color:#17191f!important;border:1px solid #cfd3da!important}
+#appScreen .side,#appScreen .sidebar{background:#fff!important;color:#17191f!important;border-right:1px solid #e6e6ea}
+#appScreen .nav{color:#17191f!important}
+#appScreen .nav.active{background:#ffe9ec!important;color:#c4001d!important;font-weight:800}
+#appScreen .primary{background:linear-gradient(135deg,#ff1a2e,#b3001b)!important;color:#fff!important}
+#appScreen .secondary{background:#17191f!important;color:#fff!important}
+#appScreen .tbl th{background:#f4f4f6!important;color:#17191f!important}
+#appScreen .tbl td{color:#17191f!important}
+</style>
+<script>
+(function(){
+var HA={
+"Dashboard":"Dashboard","Buy Services":"Saye","My Wallet":"Wallet Dina","Wallet Transactions":"Ma'amalolin Wallet","My Orders":"Orders Dina","Referral & Commission":"Referral da Commission","Profile":"Profile","Settings":"Settings","Admin":"Admin","Logout":"Fita","Welcome":"Barka da zuwa","Notification":"Sanarwa","Wallet Balance":"Kudin Wallet","Refresh":"Sabunta","Transactions":"Ma'amaloli","Recent ledger":"Na baya-bayan nan","Orders":"Orders","Recent orders":"Orders na baya-bayan nan","Referral":"Referral","Coming soon":"Nan gaba","Coming Soon":"Nan Gaba","Our Services":"Services Dinmu","Buy Data":"Sayi Data","All networks":"Duk networks","Airtime":"Airtime","Cable TV":"Cable TV","Electricity":"Wutar Lantarki","Exam Pins":"Exam Pins","Bulk SMS":"Bulk SMS","Recharge PIN":"Recharge PIN","Airtime Swap":"Musayar Airtime","Home":"Gida","Wallet":"Wallet","Buy":"Saye","History":"Tarihi",
+"Select Network":"Zabi Network","Select Provider":"Zabi Provider","Select Plan":"Zabi Plan","Phone Number":"Lambar Waya","Enter phone number":"Sa lambar waya","Buy Now":"Saye Yanzu","Load Plans":"Kawo Plans","Verify":"Tabbatar","Smartcard / IUC Number":"Lambar Smartcard / IUC","Enter amount":"Sa adadi","Amount":"Adadi","Fund Wallet":"Cika Wallet","Manual Funding":"Cikawa da Hannu","Pay with Paystack":"Biya da Paystack","Get Virtual Account":"Sami Virtual Account",
+"Change Password":"Canza Password","Current password":"Password na yanzu","New password":"Sabon password","Reset password by email":"Sake password ta email","Transaction PIN":"PIN na Saye","PIN is required for every purchase.":"Ana bukatar PIN a duk saye.","Current PIN (leave empty if setting for the first time)":"PIN na yanzu (ka bar shi fanko idan farko ne)","New PIN":"Sabon PIN","Set PIN":"Sa PIN","Reset PIN":"Sake PIN","Login Passcode":"Passcode na Shiga","Set Passcode":"Sa Passcode","Reset Passcode":"Sake Passcode","Lock Now":"Kulle Yanzu",
+"Language":"Harshe","English":"Turanci (English)","Hausa":"Hausa","Choose app language. English is the default.":"Zabi harshen app. Turanci ne na asali.",
+"Happy New Year 2027!":"Barka da Sabuwar Shekara 2027!","Na Gode, Mu Fara":"Na Gode, Mu Fara","Contact Us":"Tuntube Mu","About Us":"Game da Mu","Support":"Taimako","Live Chat":"Live Chat","Become an Agent":"Zama Agent","Copy":"Kwafa","Submit Verification":"Tura Tabbatarwa","Verified":"An Tabbatar","Not verified":"Ba a tabbatar ba","Full name":"Cikakken suna","Email":"Email","Phone (optional)":"Waya (idan kana so)","Password":"Password","Login":"Shiga","Create Account":"Bude Account","Forgot password?":"Ka manta password?","Login to Account":"Shiga Account"
+};
+var EN={}; Object.keys(HA).forEach(function(k){EN[HA[k]]=k;});
+function lang(){return localStorage.getItem('xrkLang')||'en';}
+function trText(t){
+  var dict = lang()==='ha'?HA:EN;
+  var trimmed=t.trim();
+  if(dict[trimmed]) return t.replace(trimmed,dict[trimmed]);
+  // partial phrases inside longer text
+  var out=t;
+  Object.keys(dict).sort(function(a,b){return b.length-a.length;}).forEach(function(k){
+    if(k.length>3 && out.indexOf(k)>-1) out=out.split(k).join(dict[k]);
+  });
+  return out;
+}
+function apply(root){
+  root=root||document.body;
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  var nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(function(n){
+    if(n.parentElement && /SCRIPT|STYLE/.test(n.parentElement.tagName)) return;
+    var v=trText(n.nodeValue); if(v!==n.nodeValue) n.nodeValue=v;
+  });
+  root.querySelectorAll && root.querySelectorAll('input[placeholder]').forEach(function(i){i.placeholder=trText(i.placeholder);});
+}
+function addSetting(){
+  var page=document.getElementById('page-settings');
+  if(!page || document.getElementById('xrkLangBox')) return;
+  var box=document.createElement('div'); box.className='panel'; box.id='xrkLangBox';
+  box.innerHTML='<h3>🌐 Language</h3><p class="muted">Choose app language. English is the default.</p>'+
+  '<div class="field"><select id="xrkLangSel"><option value="en">English</option><option value="ha">Hausa</option></select></div>';
+  page.insertBefore(box,page.children[1]||null);
+  var sel=document.getElementById('xrkLangSel'); sel.value=lang();
+  sel.onchange=function(){localStorage.setItem('xrkLang',sel.value); apply(document.body); sel.value=sel.value;};
+}
+function init(){addSetting(); apply(document.body);
+  new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)apply(n);});});})
+  .observe(document.body,{childList:true,subtree:true});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<!-- END XERCKSON LIGHT + LANGUAGE -->
+
+<!-- XERCKSON DASHBOARD HEADER v2 -->
+<style>
+#appScreen .top{display:none!important}
+#xrkHead{background:linear-gradient(135deg,#e50924,#8f0013);color:#fff;padding:18px 16px 54px;border-radius:0 0 28px 28px;position:relative}
+#xrkHead .row{display:flex;align-items:center;gap:12px}
+#xrkHead .avatar{width:52px;height:52px;border-radius:50%;background:#fff;border:3px solid #fff;overflow:hidden;flex:0 0 52px;display:grid;place-items:center;font-weight:900;color:#e50924;font-size:22px}
+#xrkHead .avatar img{width:100%;height:100%;object-fit:cover}
+#xrkHead .welcome{font-size:13px;opacity:.92}
+#xrkHead .username{font-size:20px;font-weight:900;line-height:1.15}
+#xrkHead .bell{margin-left:auto;background:rgba(255,255,255,.18);color:#fff;width:42px;height:42px;border-radius:50%;font-size:19px}
+#xrkBalCard{background:#fff;color:#17191f;margin:-38px 14px 14px;border-radius:20px;padding:16px;box-shadow:0 10px 28px rgba(0,0,0,.16);position:relative;z-index:2}
+#xrkBalCard .lbl{font-size:13px;color:#68707d}
+#xrkBalCard .bal{font-size:30px;font-weight:900;margin:2px 0 8px}
+#xrkBalCard .acct{display:flex;justify-content:space-between;align-items:center;background:#fff4f5;border:1px solid #ffd5da;border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px}
+
+#xrkBalCard .acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:12px}
+#xrkBalCard .acts button{border-radius:999px;padding:11px 6px;font-weight:800;background:#f0f1f4;color:#17191f}
+#xrkBalCard .acts button:first-child{background:linear-gradient(135deg,#ff1a2e,#b3001b);color:#fff}
+#xrkBottom{position:fixed;left:0;right:0;bottom:0;z-index:9990;background:#fff;border-top:1px solid #e6e6ea;display:grid;grid-template-columns:repeat(5,1fr);padding:7px 4px calc(7px + env(safe-area-inset-bottom))}
+#xrkBottom button{background:none;color:#555;font-size:11px;font-weight:700}
+#xrkBottom button span{display:block;font-size:20px}
+#xrkBottom button.active{color:#e50924}
+#appScreen{padding-bottom:78px}
+</style>
+<script>
+(function(){
+function $(s){return document.querySelector(s)}
+function txt(el){return el?el.textContent.trim():''}
+function go(page){
+  var b=document.querySelector('[data-page="'+page+'"]');
+  if(b){b.click();return;}
+  document.querySelectorAll('button,a').forEach(function(x){
+    if(x.textContent.toLowerCase().includes(page)) x.click();
+  });
+}
+function build(){
+  var app=$('#appScreen'); if(!app||$('#xrkHead'))return;
+  var head=document.createElement('div');head.id='xrkHead';
+  var hour=new Date().getHours();
+  var greet=hour<12?'Good Morning':(hour<17?'Good Afternoon':'Good Evening');
+  head.innerHTML='<div class="row"><div class="avatar"><img src="logo.png" onerror="this.remove();this.parentNode.textContent=\'X\'"></div>'+
+  '<div><div class="welcome">Welcome back! • '+greet+'</div><div class="username" id="xrkUser">Xerckson</div></div>'+
+  '<button class="bell" id="xrkBell">🔔</button></div>';
+  app.insertBefore(head,app.firstChild);
+  var card=document.createElement('div');card.id='xrkBalCard';
+  card.innerHTML='<div class="lbl">Available Balance 👁</div><div class="bal" id="xrkBal">₦0.00</div>'+
+  '<div class="acct"><span id="xrkAcct">Account Number: tap Fund</span><button id="xrkCopy" style="background:none;font-size:17px">⧉</button></div>'+
+  '<div class="acts"><button id="xrkFund">＋ Fund</button><button id="xrkSummary">Summary</button><button id="xrkMore">More</button></div>';
+  head.after(card);
+  // boye notification bar daga wajen balance
+  document.querySelectorAll('#appScreen .panel,#appScreen div').forEach(function(d){
+    if(d.children.length<4 && /Notification:/.test(d.textContent) && d.textContent.length<160) d.style.display='none';
+  });
+  $('#xrkFund').onclick=function(){go('wallet')};
+  $('#xrkSummary').onclick=function(){go('transactions')};
+  $('#xrkMore').onclick=function(){go('services')};
+  $('#xrkBell').onclick=function(){alert('Notification: 08061217720')};
+  $('#xrkCopy').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(txt($('#xrkAcct')).replace(/[^0-9]/g,''));};
+  var nav=document.createElement('div');nav.id='xrkBottom';
+  nav.innerHTML='<button data-go="dashboard" class="active"><span>⌂</span>Home</button>'+
+  '<button data-go="wallet"><span>◈</span>Wallet</button>'+
+  '<button data-go="services"><span>▦</span>Buy</button>'+
+  '<button data-go="transactions"><span>↔</span>History</button>'+
+  '<button data-go="profile"><span>👤</span>Me</button>';
+  document.body.appendChild(nav);
+  nav.querySelectorAll('button').forEach(function(b){b.onclick=function(){
+    nav.querySelectorAll('button').forEach(function(x){x.classList.remove('active')});
+    b.classList.add('active'); go(b.dataset.go);
+    var show=(b.dataset.go==='dashboard');
+    head.style.display=show?'':'none'; card.style.display=show?'':'none';
+  };});
+  setInterval(function(){
+    var w=$('#welcomeName')||$('#profileName');
+    if(w&&txt(w)) $('#xrkUser').textContent=txt(w).replace(/^Welcome,?\s*/i,'');
+    var bal=$('#walletBalance');
+    if(bal&&txt(bal)) $('#xrkBal').textContent=txt(bal);
+    var ma=$('#monnifyAccounts');
+    if(ma){var m=txt(ma).match(/\b\d{10}\b/); if(m)$('#xrkAcct').textContent='Account Number: '+m[0];}
+    var appVisible=!app.classList.contains('hidden')&&app.offsetParent!==null;
+    nav.style.display=appVisible?'grid':'none';
+  },800);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
+})();
+</script>
+<!-- END XERCKSON DASHBOARD HEADER v2 -->
+
+
+<!-- XGS DATA LOGO A CIKI + LOGIN -->
+<style>
+.auth-card .logo,.top .logo{background:#000 url('logo.png') center/cover no-repeat!important;color:transparent!important;font-size:0!important;border-radius:50%!important;overflow:hidden!important}
+.auth-card .logo .xrk-data-pill{display:none!important}
+</style>
+<script>
+(function(){function f(){document.querySelectorAll('.auth-card .logo,.top .logo').forEach(function(l){if(!l.querySelector('img')){l.innerHTML='<img src="logo.png" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';}});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f();setTimeout(f,700);})();
+</script>
+
+
+<!-- WELCOME + HAPPY NEW YEAR + TALLA v2 zoom-out -->
+<style>
+#xrkNY{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px;font-family:Arial,sans-serif}
+#xrkNY .card{width:100%;max-width:340px;background:#fff;border-radius:24px;overflow:hidden;text-align:center;color:#17191f;box-shadow:0 18px 50px rgba(0,0,0,.45);animation:xrkPop .35s ease}
+@keyframes xrkPop{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
+#xrkNY .top{background:linear-gradient(150deg,#111 45%,#c4001d);color:#fff;padding:18px 16px 14px}
+#xrkNY .top img{width:82px;height:82px;border-radius:50%;object-fit:cover}
+#xrkNY h1{font-size:21px;margin:8px 0 2px;letter-spacing:.5px}
+#xrkNY h1 span{color:#ff334e}
+#xrkNY .live{display:inline-block;background:#e50924;color:#fff;font-size:11px;font-weight:900;letter-spacing:1.5px;padding:5px 12px;border-radius:999px;margin-top:6px}
+#xrkNY h2{font-size:19px;margin:14px 12px 4px}
+#xrkNY p{font-size:13.5px;line-height:1.55;color:#4b515c;margin:6px 18px}
+#xrkNY .nets{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px 12px 2px}
+#xrkNY .nets span{background:#fff0f2;color:#c4001d;border:1px solid #ffd0d7;font-weight:900;font-size:12px;padding:6px 11px;border-radius:999px}
+#xrkNY .talla{background:#111;color:#fff;margin:12px 16px 0;border-radius:14px;padding:10px;font-size:13px;line-height:1.5}
+#xrkNY .talla b{color:#ff4d61}
+#xrkNY button{margin:14px 0 6px;background:linear-gradient(135deg,#ff1a2e,#b3001b);color:#fff;border:0;border-radius:999px;padding:12px 30px;font-size:15px;font-weight:900}
+#xrkNY .small{font-size:11.5px;color:#8a9099;margin-bottom:14px}
+</style>
+<div id="xrkNY"><div class="card">
+<div class="top"><img src="logo.png" alt="XGS DATA">
+<h1>XERCKSON <span>GLOBAL SERVICE</span></h1>
+<div class="live">🎉 WE ARE LIVE 🎉</div></div>
+<h2>🎆 Happy New Year 2027!</h2>
+<p>Assalamu alaikum, barka da zuwa <b>XGS DATA</b>. Muna murnar sabuwar shekara tare da ku, kuma yau mun bude kofa a hukumance.</p>
+<div class="nets"><span>MTN</span><span>Airtel</span><span>Glo</span><span>T2</span></div>
+<div class="talla">📶 <b>Data mai sauri</b> • 📱 Airtime • 📺 Cable TV<br>Ka cika wallet, ka saya cikin dakika, receipt zai zo nan take.</div>
+<p>Fast • Secure • Reliable<br>Allah ya sa 2027 ta zama shekarar albarka da arziki a gare ku. 🤲</p>
+<button onclick="document.getElementById('xrkNY').remove()">Mu Fara 🚀</button>
+<div class="small">WhatsApp / Call: 08061217720</div>
+</div></div>
+<script>
+(function(){
+var end=new Date('2027-01-04T00:00:00+01:00').getTime();
+if(Date.now()<end){document.getElementById('xrkNY').style.display='flex';}
+else{document.getElementById('xrkNY').remove();}
+})();
+</script>
+<!-- END WELCOME NEW YEAR v2 -->
 
  
 </body></html>  
