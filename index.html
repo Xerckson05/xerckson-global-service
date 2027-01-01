@@ -1556,6 +1556,90 @@ else{document.getElementById('xrkNY').remove();}
 })();
 </script>
 <!-- END WELCOME NEW YEAR v2 -->
+<!-- GYARA v3: cire bibbiyu + Me = Settings -->
+<style>
+#xrkNewYear{display:none!important}
+#xrkNY .top{display:block!important;text-align:center!important}
+#xrkNY .top img{width:82px!important;height:82px!important;display:block!important;margin:0 auto!important}
+#xrkNY h1{font-size:20px!important;line-height:1.25!important;white-space:normal!important}
+#xrkNY .live{display:inline-block!important;white-space:nowrap!important}
+#xrkSetMenu{background:#fff;border:1px solid #e6e6ea;border-top:4px solid #e50924;border-radius:18px;padding:14px;margin:0 0 14px}
+#xrkSetMenu h3{margin:0 0 10px}
+#xrkSetMenu button{display:flex;justify-content:space-between;width:100%;background:#f7f7f9;border:0;border-radius:12px;padding:13px 14px;margin:7px 0;font-weight:800;color:#17191f;text-align:left}
+</style>
+<script>
+(function(){
+function go(p){var b=document.querySelector('[data-page="'+p+'"]');if(b)b.click();}
+function hideDup(){
+  var old=document.getElementById('xrkNewYear'); if(old)old.remove();
+  var dash=document.getElementById('page-dashboard'); if(!dash)return;
+  dash.querySelectorAll('h1,h2,h3').forEach(function(h){
+    if(/^Welcome,/.test(h.textContent.trim())) h.style.display='none';
+  });
+  dash.querySelectorAll('.panel').forEach(function(p){
+    var t=p.textContent;
+    if(/Notification/.test(t)&&/08061217720/.test(t)) p.style.display='none';
+    if(/Wallet Balance/.test(t)&&/Refresh/.test(t)) p.style.display='none';
+  });
+}
+function meSettings(){
+  var nav=document.getElementById('xrkBottom'); if(!nav)return;
+  var me=nav.querySelector('[data-go="profile"]'); if(!me||me.dataset.fixed)return;
+  me.dataset.fixed='1'; me.innerHTML='<span>⚙️</span>Settings';
+  me.onclick=function(){
+    nav.querySelectorAll('button').forEach(function(x){x.classList.remove('active')});
+    me.classList.add('active');
+    var head=document.getElementById('xrkHead'),card=document.getElementById('xrkBalCard');
+    if(head)head.style.display='none'; if(card)card.style.display='none';
+    go('settings'); setTimeout(menu,300);
+  };
+}
+function menu(){
+  var page=document.getElementById('page-settings'); if(!page||document.getElementById('xrkSetMenu'))return;
+  var m=document.createElement('div');m.id='xrkSetMenu';
+  m.innerHTML='<h3>⚙️ Settings</h3>'+
+  '<button data-a="verify">✅ Verification <span>›</span></button>'+
+  '<button data-a="profile">👤 Profile <span>›</span></button>'+
+  '<button data-a="pin">🔢 Transaction PIN <span>›</span></button>'+
+  '<button data-a="passcode">🔐 Login Passcode <span>›</span></button>'+
+  '<button data-a="password">🔑 Change Password <span>›</span></button>'+
+  '<button data-a="contact">📞 Contact Us <span>›</span></button>'+
+  '<button data-a="about">ℹ️ About Us <span>›</span></button>'+
+  '<button data-a="logout">🚪 Logout <span>›</span></button>';
+  page.insertBefore(m,page.firstChild);
+  m.querySelectorAll('button').forEach(function(b){b.onclick=function(){
+    var a=b.dataset.a;
+    if(a==='verify'){go('profile');setTimeout(function(){var v=document.getElementById('verifyBtn');if(v)v.scrollIntoView({behavior:'smooth',block:'center'});},400);}
+    else if(a==='profile'){go('profile');}
+    else if(a==='contact'){go('contact');}
+    else if(a==='about'){go('about');}
+    else if(a==='logout'){document.querySelectorAll('button').forEach(function(x){if(/logout/i.test(x.textContent)&&x.offsetParent)x.click();});}
+    else{var id={pin:'newPin',passcode:'newPasscode',password:'newPass'}[a];var el=document.getElementById(id);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.focus();}}
+  };});
+}
+function run(){hideDup();meSettings();menu();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+setInterval(run,1200);
+})();
+</script>
+<!-- END GYARA v3 -->
+
+<script>
+(function(){
+function eng(){
+ var ny=document.getElementById('xrkNY'); if(!ny||ny.dataset.eng)return; ny.dataset.eng='1';
+ ny.querySelectorAll('p').forEach(function(p){
+  if(/Assalamu/.test(p.textContent))p.innerHTML='Welcome to <b>XGS DATA</b>. We are happy to celebrate the New Year with you, and today we officially open our doors.';
+  if(/Fast/.test(p.textContent))p.innerHTML='Fast • Secure • Reliable<br>May 2027 be a year of blessings and success for you. 🤲';
+ });
+ var t=ny.querySelector('.talla');
+ if(t)t.innerHTML='📶 <b>Fast Data</b> • 📱 Airtime • 📺 Cable TV<br>Fund your wallet, buy in seconds, and get your receipt instantly.';
+ var b=ny.querySelector('button'); if(b)b.textContent='Get Started 🚀';
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',eng);else eng();
+setTimeout(eng,500);
+})();
+</script>
 
  
 </body></html>  
