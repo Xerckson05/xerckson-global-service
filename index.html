@@ -1691,5 +1691,61 @@ setInterval(run,1000);
 </script>
 <!-- END GYARA v4 -->
 
- 
+ <!-- GYARA v5: Admin Dashboard -->
+<style>
+#xrkAdminBtn{display:block;width:calc(100% - 28px);margin:12px 14px 0;background:linear-gradient(135deg,#17191f,#000);color:#fff;border:2px solid #e50924;border-radius:16px;padding:14px;font-weight:900;font-size:15px}
+#xrkSetMenu button[data-a="admin"]{background:#17191f;color:#fff;border:1px solid #e50924}
+</style>
+<script>
+(function(){
+function isAdmin(){
+  var n=document.getElementById('adminNav');
+  return n && !n.classList.contains('hidden');
+}
+function openAdmin(){
+  var head=document.getElementById('xrkHead'),card=document.getElementById('xrkBalCard'),btn=document.getElementById('xrkAdminBtn');
+  if(head)head.style.display='none';
+  if(card)card.style.display='none';
+  if(btn)btn.style.display='none';
+  var nav=document.getElementById('adminNav'); if(nav)nav.click();
+  window.scrollTo(0,0);
+}
+function run(){
+  var admin=isAdmin();
+  var btn=document.getElementById('xrkAdminBtn');
+  if(admin && !btn){
+    btn=document.createElement('button');
+    btn.id='xrkAdminBtn'; btn.type='button';
+    btn.innerHTML='▣ Admin Dashboard ›';
+    btn.onclick=openAdmin;
+    var card=document.getElementById('xrkBalCard');
+    if(card&&card.parentNode)card.parentNode.insertBefore(btn,card.nextSibling);
+    else{var d=document.getElementById('page-dashboard'); if(d)d.insertBefore(btn,d.firstChild);}
+  }
+  if(btn && !admin)btn.remove();
+  if(btn && admin){
+    var dash=document.getElementById('page-dashboard');
+    var onDash=dash&&dash.classList.contains('active');
+    btn.style.display=onDash?'block':'none';
+  }
+  var menu=document.getElementById('xrkSetMenu');
+  if(menu){
+    var item=menu.querySelector('[data-a="admin"]');
+    if(admin && !item){
+      item=document.createElement('button');
+      item.dataset.a='admin';
+      item.innerHTML='▣ Admin Dashboard <span>›</span>';
+      item.onclick=openAdmin;
+      var h=menu.querySelector('h3');
+      if(h&&h.nextSibling)menu.insertBefore(item,h.nextSibling);else menu.appendChild(item);
+    }
+    if(item && !admin)item.remove();
+  }
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+setInterval(run,800);
+})();
+</script>
+<!-- END GYARA v5 -->
+
 </body></html>  
