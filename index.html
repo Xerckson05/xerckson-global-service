@@ -2322,6 +2322,138 @@ setInterval(addButtons,1000);
 })();
 </script>
 <!-- END XERCKSON MORE SERVICES -->
+<!-- XERCKSON FINAL FIX: passcode nan take + Buy Data a sama + service a wurinsa -->
+<script>
+(function(){
 
+/* 1) PASSCODE: goge "unlocked" na tsohon session nan take,
+      kafin checkLock na cikin app ya fara (yana jira sakan 1).
+      Saboda haka passcode zai fito da shiga, ba sai refresh ba. */
+try{
+  Object.keys(sessionStorage).forEach(function(k){
+    if(k.indexOf("xerckson_unlocked_")===0) sessionStorage.removeItem(k);
+  });
+}catch(e){}
+
+/* Idan sabon login ne ma, passcode ya fito.
+   Muna duba duk sakan 1: idan app ya bayyana, akwai passcode,
+   kuma ba a bude shi a wannan shigar ba, mu nuna lock. */
+var lockShown=false;
+setInterval(async function(){
+  var app=document.getElementById("appScreen");
+  var lock=document.getElementById("lockOverlay");
+  if(!app||!lock||lockShown)return;
+  if(app.classList.contains("hidden"))return;
+  if(lock.style.display==="flex"){lockShown=true;return;}
+  try{
+    var s=await window._geminiPost({action:"securityStatus"});
+    if(s&&s.hasPasscode){
+      lockShown=true;
+      lock.style.display="flex";
+      setTimeout(function(){
+        var i=document.getElementById("lockPasscode");
+        if(i)i.focus();
+      },100);
+    }else{
+      lockShown=true; /* babu passcode, kada mu sake tambaya */
+    }
+  }catch(e){/* token bai shirya ba tukuna, za mu sake gwadawa */}
+},1000);
+
+/* 2) SERVICE ORDER: Buy Data a sama koyaushe, tun farko */
+var ORDER=["Buy Data","Airtime","Cable TV","Electricity","Exam Pins",
+"Bulk SMS","Recharge PIN","Social Media","Canva Pro","eSIM",
+"Game Top-up","Gift Card","Virtual Number","Airtime Swap"];
+function rank(el){
+  var name=(el.querySelector("strong")||el).textContent.trim();
+  var i=ORDER.indexOf(name);
+  return i<0?99:i;
+}
+var sorting=false;
+function sortServices(){
+  if(sorting)return; sorting=true;
+  ["dashServices","allServices"].forEach(function(id){
+    var g=document.getElementById(id); if(!g)return;
+    var kids=Array.prototype.slice.call(g.children);
+    var sorted=kids.slice().sort(function(a,b){return rank(a)-rank(b);});
+    if(kids.some(function(el,i){return el!==sorted[i];}))
+      sorted.forEach(function(el){g.appendChild(el);});
+  });
+  sorting=false;
+}
+sortServices();
+new MutationObserver(sortServices).observe(document.body,{childList:true,subtree:true});
+setInterval(sortServices,700);
+
+/* 3) SERVICE A WURINSA: panel daya kadai, a saman page,
+      ba taruwa a kasa ba */
+var PANELS=["dataPanel","airtimePanel","cablePanel","svcPanel","morePanel"];
+function orderStatusPanel(){
+  var found=null;
+  document.querySelectorAll("#page-services .panel").forEach(function(p){
+    if(!found&&/Order Status/.test(p.textContent)&&!p.id)found=p;
+  });
+  return found;
+}
+function placePanels(){
+  var grid=document.getElementById("allServices");
+  if(!grid)return;
+  /* svcPanel da morePanel su koma nan take bayan grid din services,
+     ba a karshen page ba */
+  ["morePanel","svcPanel"].forEach(function(id){
+    var p=document.getElementById(id);
+    if(p&&grid.nextSibling!==p)grid.parentNode.insertBefore(p,grid.nextSibling);
+  });
+}
+function showOnly(id){
+  placePanels();
+  PANELS.forEach(function(p){
+    var e=document.getElementById(p);
+    if(e)e.style.display=(p===id?"block":"none");
+  });
+  var osp=orderStatusPanel();
+  if(osp)osp.style.display="none";
+  var target=document.getElementById(id);
+  if(target){
+    target.classList.remove("hidden");
+    window.scrollTo(0,0);
+    setTimeout(function(){
+      target.scrollIntoView({behavior:"smooth",block:"start"});
+    },60);
+  }
+}
+function hideAllPanels(){
+  PANELS.forEach(function(p){
+    var e=document.getElementById(p);
+    if(e)e.style.display="none";
+  });
+  var osp=orderStatusPanel();
+  if(osp)osp.style.display="none";
+}
+var MAP={"Buy Data":"dataPanel","Airtime":"airtimePanel","Cable TV":"cablePanel",
+"Electricity":"svcPanel","Exam Pins":"svcPanel","Recharge PIN":"svcPanel",
+"Bulk SMS":"morePanel","Social Media":"morePanel","Canva Pro":"morePanel",
+"eSIM":"morePanel","Game Top-up":"morePanel","Gift Card":"morePanel",
+"Virtual Number":"morePanel"};
+document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest(".service"):null;
+  if(!b||b.disabled)return;
+  var name=(b.querySelector("strong")||b).textContent.trim();
+  var id=MAP[name];
+  if(id)setTimeout(function(){showOnly(id);},80);
+},true);
+
+/* Danna Buy a kasa / Buy Services a menu: grid kadai ya bayyana,
+   babu panel da ya taru a kasa sai ka zabi service */
+document.addEventListener("click",function(e){
+  var n=e.target.closest?e.target.closest('[data-page="services"],[data-bpage="services"],[data-go="services"]'):null;
+  if(n)setTimeout(hideAllPanels,80);
+},true);
+
+placePanels();
+setInterval(placePanels,1000);
+})();
+</script>
+<!-- END XERCKSON FINAL FIX -->
 
 </body></html>
