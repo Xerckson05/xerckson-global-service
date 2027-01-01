@@ -1872,5 +1872,84 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 setInterval(run,1000);
 })();
 </script>
-<!-- END PROVIDER BALANCES ONLY -->
+<!-- END PROVIDER BALANCES ONLY --><!-- XERCKSON SERVICES PATCH: paste just before </body> in index.html. No colour/design change. -->
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const svcPanel=document.createElement('div');
+svcPanel.id='svcPanel'; svcPanel.className='hidden';
+svcPanel.innerHTML=`
+<div class="bg-white rounded-3xl shadow p-5 mt-4">
+ <div class="flex justify-between items-center mb-4"><h3 id="svcTitle" class="font-bold text-lg"></h3>
+ <button onclick="document.getElementById('svcPanel').classList.add('hidden')" class="text-gray-400 font-bold">✕</button></div>
+ <div id="svcBody" class="space-y-3"></div>
+ <div id="svcResult" class="hidden mt-4 bg-green-50 border border-green-200 rounded-2xl p-4 text-sm whitespace-pre-wrap break-words"></div>
+</div>`;
+const host=$('servicesPage')||document.body; host.appendChild(svcPanel);
+const inp='w-full border border-gray-300 rounded-xl px-4 py-3 text-sm outline-none focus:border-blue-900';
+const btn='w-full bg-blue-900 text-white font-bold py-3.5 rounded-xl';
+let discos=[],exams=[],verifiedName='';
+function openSvc(t){$('svcTitle').textContent=t;$('svcResult').classList.add('hidden');svcPanel.classList.remove('hidden');svcPanel.scrollIntoView({behavior:'smooth'});}
+function showResult(r,label){
+ const el=$('svcResult');el.classList.remove('hidden');
+ el.textContent=(r.status==='SUCCESS'?'✅ '+label+' successful!':r.status==='PENDING'?'⏳ Processing (PENDING). Do not buy again. Check My Orders.':'❌ Failed. Wallet refunded.')
+  +(r.resultText?'\n\n'+r.resultText:'')+'\n\nRequest ID: '+(r.requestId||'');
+ if(r.resultText){const b=document.createElement('button');b.className=btn+' mt-3';b.textContent='Copy Token / PIN';
+  b.onclick=()=>{navigator.clipboard.writeText(r.resultText);toast('Copied');};el.appendChild(b);}
+ loadWallet();
+}
+async function buy(action,payload,label){
+ const pin=await requirePin(); if(!pin)return;
+ toast('Processing, please wait...');
+ try{const r=await api(Object.assign({action:action,pin:pin,requestId:'REQ-'+Date.now()+'-'+Math.random().toString(36).slice(2,9)},payload));
+  if(!r.success){toast(r.message||'Failed');return;} showResult(r,label);
+ }catch(e){toast('Network error. Check My Orders before buying again.');}
+}
+window.openElectricity=async function(){openSvc('Electricity');verifiedName='';
+ $('svcBody').innerHTML=`<select id="elDisco" class="${inp}"><option value="">Loading discos...</option></select>
+ <select id="elType" class="${inp}"><option value="prepaid">Prepaid</option><option value="postpaid">Postpaid</option></select>
+ <input id="elMeter" class="${inp}" inputmode="numeric" maxlength="13" placeholder="Meter number">
+ <button id="elVerify" class="${btn}">Verify Meter</button><div id="elName" class="text-sm font-bold text-green-700"></div>
+ <input id="elPhone" class="${inp}" inputmode="tel" maxlength="11" placeholder="Phone number">
+ <input id="elAmt" class="${inp}" inputmode="numeric" placeholder="Amount (min 500). Fee 2%, min ₦50">
+ <div id="elTotal" class="text-sm font-bold"></div>
+ <button id="elBuy" class="${btn}">Buy Electricity</button>`;
+ const r=await api({action:'electricityList'}); discos=r.discos||[];
+ $('elDisco').innerHTML='<option value="">Select disco</option>'+discos.map(d=>`<option value="${d.serviceID}">${escapeHtml(d.name)}</option>`).join('');
+ $('elAmt').oninput=()=>{const a=+($('elAmt').value||0);$('elTotal').textContent=a>=500?('Total to pay: ₦'+(a+Math.max(50,Math.ceil(a*.02))).toLocaleString()):'';};
+ $('elVerify').onclick=async()=>{const v=await api({action:'electricityVerify',serviceID:$('elDisco').value,meterType:$('elType').value,meterNumber:$('elMeter').value});
+  if(v.success){verifiedName=v.customerName;$('elName').textContent='✅ '+v.customerName+(v.address?' — '+v.address:'');}else toast(v.message||'Verify failed');};
+ $('elBuy').onclick=()=>{if(!verifiedName)return toast('Verify meter first');
+  buy('buyElectricity',{serviceID:$('elDisco').value,meterType:$('elType').value,meterNumber:$('elMeter').value,phone:$('elPhone').value.trim(),amount:+$('elAmt').value},'Electricity');};
+};
+window.openExam=async function(){openSvc('Exam Pins');
+ $('svcBody').innerHTML=`<select id="exSel" class="${inp}"><option value="">Loading exams...</option></select>
+ <input id="exPhone" class="${inp}" inputmode="tel" maxlength="11" placeholder="Phone number">
+ <button id="exBuy" class="${btn}">Buy Exam PIN</button>`;
+ const r=await api({action:'examList'}); exams=r.exams||[];
+ $('exSel').innerHTML=exams.length?exams.map((e,i)=>`<option value="${i}">${escapeHtml(e.name)} — ₦${Number(e.amount).toLocaleString()}</option>`).join(''):'<option value="">No exam PIN available now</option>';
+ $('exBuy').onclick=()=>{const e=exams[+$('exSel').value];if(!e)return toast('Select exam');
+  buy('buyExam',{serviceID:e.serviceID,phone:$('exPhone').value.trim()},'Exam PIN');};
+};
+window.openRechargePin=async function(){openSvc('Recharge Pins');
+ $('svcBody').innerHTML=`<select id="rpNet" class="${inp}"><option value="mtn">MTN</option><option value="airtel">Airtel</option><option value="glo">Glo</option><option value="9mobile">9mobile</option></select>
+ <select id="rpVal" class="${inp}"><option>100</option><option>200</option><option>400</option><option>500</option></select>
+ <input id="rpQty" class="${inp}" inputmode="numeric" value="10" placeholder="Quantity (min 10 below ₦500)">
+ <input id="rpPhone" class="${inp}" inputmode="tel" maxlength="11" placeholder="Phone number">
+ <div id="rpTotal" class="text-sm font-bold"></div><button id="rpBuy" class="${btn}">Generate PINs</button>`;
+ const upd=()=>{$('rpTotal').textContent='Total: ₦'+((+$('rpVal').value)*(+$('rpQty').value||0)).toLocaleString();};
+ $('rpVal').onchange=upd;$('rpQty').oninput=upd;upd();
+ $('rpBuy').onclick=()=>buy('buyRechargePin',{network:$('rpNet').value,value:+$('rpVal').value,quantity:+$('rpQty').value,phone:$('rpPhone').value.trim()},'Recharge PINs');
+};
+// Enable the three Coming Soon buttons (keep Bulk SMS + Airtime Swap disabled)
+document.querySelectorAll('#servicesPage button').forEach(b=>{
+ const t=b.textContent.toLowerCase();
+ const fn=t.includes('electricity')?'openElectricity':t.includes('exam')?'openExam':t.includes('recharge pin')?'openRechargePin':null;
+ if(!fn)return; b.disabled=false;b.classList.remove('opacity-50');
+ const s=b.querySelector('span'); if(s)s.textContent='Available';
+ b.onclick=()=>window[fn]();
+});
+})();
+</script>
+
 </body></html>  
