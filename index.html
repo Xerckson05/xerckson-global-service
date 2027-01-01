@@ -1019,5 +1019,221 @@ setTimeout(function(){
  });
 },300);
 })();
-</script>  
+</script><!-- XERCKSON HADIN GYARA DUKA: saka wannan duka kafin </body> sau daya. Login ba a taba shi ba. -->
+<script>
+(function(){var of=window.fetch;window._xToken=null;
+window.fetch=function(u,o){try{if(o&&o.body&&String(u).indexOf("script.google.com")>-1){var b=JSON.parse(o.body);if(b.idToken)window._xToken=b.idToken;}}catch(e){}return of.apply(this,arguments);};
+window._geminiPost=async function(p){if(!window._xToken)throw new Error("Ka jira login ya kammala tukuna");
+var r=await of("https://script.google.com/macros/s/AKfycbw0Ei0jOR2vOP_JhZtNeCpbZ8Soe5jANSdpg4OSsARApaooYc2X2eGgiDRD9SN1_Xld/exec",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({},p,{idToken:window._xToken}))});
+var d=await r.json();if(!d.success)throw new Error((d.message||"Request failed")+" ("+(d.error||"")+")");return d;};})();
+</script>
+<!-- XERCKSON INSIDE DESIGN: saka kafin </body> -->
+<style>
+body{background:#08090c;color:#fff;font-size:13px}
+#appScreen{background:radial-gradient(ellipse at 50% -10%,rgba(229,9,36,.25),transparent 45%),#08090c;min-height:100vh}
+.top{height:54px;background:rgba(10,11,15,.96);border-bottom:2px solid #e50924;padding:0 12px}
+.brand{font-size:13px;letter-spacing:1px}.brand span{color:#ff334e}
+#menuBtn,#logoutBtn{padding:7px 10px;font-size:12px;border-radius:10px;background:#17191f;border:1px solid rgba(255,255,255,.15)}
+.layout{grid-template-columns:190px 1fr}
+.side{background:#0d0e12;border-right:1px solid rgba(255,255,255,.08);padding:12px 8px}
+.nav{padding:9px 10px;font-size:12.5px;border-radius:10px;color:#d7dae0}
+.nav.active{background:linear-gradient(110deg,#e50924,#ff334e);color:#fff}
+.main{padding:14px 12px 96px;max-width:980px}
+.main h2{font-size:17px;margin:4px 0 12px}.main h3{font-size:14px;margin:10px 0 8px}
+.gold{color:#ff334e}.muted{color:#aeb2ba}
+.panel{background:linear-gradient(155deg,#1b1c22,#101116 75%);border:1px solid rgba(255,255,255,.1);border-top:2px solid #e50924;border-radius:16px;padding:13px;margin-bottom:11px;color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.grid{grid-template-columns:repeat(4,1fr);gap:9px}.big{font-size:19px}
+.services{grid-template-columns:repeat(4,1fr);gap:9px}
+.service{background:linear-gradient(155deg,#1e1f26,#111218);border:1px solid rgba(255,255,255,.1);border-top:3px solid #e50924;border-radius:15px;padding:12px 4px;color:#fff;font-size:11.5px}
+.service .ico{width:40px;height:40px;margin:0 auto 6px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#e50924,#a80018);font-size:18px}
+.service small{color:#aeb2ba;font-size:10px}.service:disabled{opacity:.45}
+.field{margin:9px 0}.field label{font-size:10px;font-weight:800;letter-spacing:1px;color:#e8e9ec;text-transform:uppercase}
+.field input,.field select{padding:10px 11px;border-radius:11px;border:1px solid #373a43;background:#0b0c10;color:#fff;font-size:13px}
+.field input:focus,.field select:focus{outline:none;border-color:#f02a45;box-shadow:0 0 0 3px rgba(229,9,36,.15)}
+.primary{background:linear-gradient(105deg,#d90824,#f51e3b 58%,#c9001d);padding:11px 14px;border-radius:12px;font-size:13px}
+.secondary{background:#22232b;border:1px solid rgba(255,255,255,.13);padding:9px 12px;border-radius:11px;font-size:12.5px}
+.plans-grid{grid-template-columns:repeat(3,1fr);gap:8px}
+.plan-card{background:#14151b;color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:10px 4px;min-height:74px}
+.plan-card b{font-size:12.5px}.plan-card span{color:#aeb2ba;font-size:10px}.plan-card strong{color:#ff4d64;font-size:12.5px}
+.plan-card.active{border:2px solid #e50924;background:rgba(229,9,36,.14)}
+.fund-info{background:#14151b;border:1px solid rgba(255,51,78,.35);border-radius:13px;padding:11px}
+.tbl{font-size:11.5px}.tbl th{background:#14151b;color:#fff}.tbl th,.tbl td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,.08)}
+.receipt{background:#101a13;border-color:#25D366}.receipt-text{color:#b7f4cd;font-size:12.5px}
+.status{color:#ff9aa8;font-size:12px}a{color:#ff5268}
+#alertBanner{border:1px solid rgba(229,9,36,.5)!important}
+#aiBtn{background:linear-gradient(145deg,#e50924,#a80018)!important;left:12px!important;bottom:78px!important;width:46px!important;height:46px!important;font-size:20px!important}
+#aiBox{bottom:132px!important}#aiHead{background:#14151b!important}
+#bottomNav{display:none}
+@media(max-width:760px){
+.layout{grid-template-columns:minmax(0,1fr)}
+.side.open{top:54px;width:225px;background:#0d0e12;z-index:50}
+.grid{grid-template-columns:repeat(2,1fr)}
+#bottomNav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:900;background:rgba(10,11,15,.97);border-top:1px solid rgba(255,255,255,.12);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+#bottomNav button{flex:1;background:none;color:#aeb2ba;font-size:10px;padding:4px 0;border:0}
+#bottomNav button span{display:block;font-size:17px;line-height:1.1}
+#bottomNav button.active{color:#ff334e;font-weight:800}
+}
+</style>
+
+<script>
+(function(){
+if(!document.getElementById("bottomNav")){var bn=document.createElement("nav");bn.id="bottomNav";bn.innerHTML='<button data-bpage="dashboard" class="active"><span>⌂</span>Home</button><button data-bpage="wallet"><span>◈</span>Wallet</button><button data-bpage="services"><span>▦</span>Buy</button><button data-bpage="orders"><span>↺</span>History</button><button data-bpage="profile"><span>♙</span>Profile</button>';document.body.appendChild(bn);}
+var panels=["dataPanel","airtimePanel","cablePanel"];
+function only(id){panels.forEach(function(p){var e=document.getElementById(p);if(e)e.style.display=(p===id?"block":"none");});window.scrollTo(0,0);}
+function all(){panels.forEach(function(p){var e=document.getElementById(p);if(e)e.style.display="block";});}
+// danna service: ya bude shi kadai a ciki, ba a kasa ba
+document.addEventListener("click",function(e){
+ var b=e.target.closest?e.target.closest(".service"):null;if(!b||b.disabled)return;
+ var t=b.textContent;
+ setTimeout(function(){
+  if(t.indexOf("Buy Data")>-1)only("dataPanel");
+  else if(t.indexOf("Airtime")>-1)only("airtimePanel");
+  else if(t.indexOf("Cable")>-1)only("cablePanel");
+ },0);
+},true);
+// bottom nav: danna nav din sidebar mai page din
+document.querySelectorAll("#bottomNav button").forEach(function(b){
+ b.onclick=function(){
+  document.querySelectorAll("#bottomNav button").forEach(function(x){x.classList.remove("active");});
+  b.classList.add("active");
+  if(b.dataset.bpage==="services")all();
+  var n=document.querySelector('.nav[data-page="'+b.dataset.bpage+'"]');
+  if(n)n.click();
+ };
+});
+// menu na sidebar: idan Buy Services aka danna, duk panels su bayyana
+document.querySelectorAll(".nav").forEach(function(n){
+ n.addEventListener("click",function(){
+  if(n.dataset.page==="services")all();
+  document.querySelectorAll("#bottomNav button").forEach(function(x){x.classList.toggle("active",x.dataset.bpage===n.dataset.page);});
+ });
+});
+// WhatsApp button ya yi karami ya hau sama da bottom nav
+setTimeout(function(){
+ document.querySelectorAll("a").forEach(function(a){
+  if(a.style.position==="fixed"&&a.href.indexOf("wa.me")>-1){
+   a.style.width="46px";a.style.height="46px";a.style.fontSize="21px";
+   a.style.right="12px";a.style.bottom="78px";
+  }
+ });
+},300);
+})();
+</script>
+
+<!-- XERCKSON STEP FLOW + GEMINI: saka kafin </body>, bayan INSIDE-DESIGN patch -->
+<style>
+.stepTag{display:inline-block;background:#e50924;color:#fff;font-size:10px;font-weight:800;letter-spacing:1px;padding:3px 9px;border-radius:999px;margin-bottom:7px}
+#gemBtn{position:fixed;left:12px;bottom:78px;z-index:9998;width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(145deg,#e50924,#a80018);color:#fff;font-size:21px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+#gemBox{display:none;position:fixed;left:12px;right:12px;bottom:132px;z-index:9998;max-width:380px;background:#101116;color:#fff;border:1px solid rgba(255,255,255,.14);border-top:3px solid #e50924;border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.55)}
+#gemHead{background:#14151b;padding:11px 13px;font-weight:800;font-size:13px}
+#gemHead small{display:block;font-weight:400;color:#aeb2ba;font-size:11px}
+#gemMsgs{height:300px;overflow:auto;padding:11px;background:#0b0c10}
+.gemM{margin:7px 0;padding:9px 11px;border-radius:12px;max-width:88%;white-space:pre-wrap;font-size:13px;line-height:1.45}
+.gemBot{background:#1b1c22;border:1px solid rgba(255,255,255,.1)}
+.gemUser{background:linear-gradient(110deg,#e50924,#ff334e);margin-left:auto}
+#gemForm{display:flex;gap:6px;padding:9px;border-top:1px solid rgba(255,255,255,.1)}
+#gemInput{flex:1;padding:10px;border:1px solid #373a43;border-radius:10px;background:#0b0c10;color:#fff}
+#gemSend{background:linear-gradient(105deg,#d90824,#f51e3b);color:#fff;border:0;border-radius:10px;padding:0 15px;font-weight:800}
+</style>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+function tag(el,text){if(!el||el.dataset.step)return;el.dataset.step=1;var s=document.createElement("span");s.className="stepTag";s.textContent=text;el.insertBefore(s,el.firstChild);}
+function fieldOf(id){var e=$(id);return e?e.closest(".field"):null;}
+function placeholder(sel,label){if(!sel)return;var o=document.createElement("option");o.value="";o.textContent=label;sel.insertBefore(o,sel.firstChild);sel.value="";}
+function show(el,on){if(el)el.style.display=on?"":"none";}
+
+/* ===== DATA: 1 Network -> 2 Plan -> 3 Number -> PIN ===== */
+var dp=$("dataPanel");
+if(dp){
+ var phoneF=fieldOf("dataPhone"),netF=fieldOf("dataNetwork"),typeF=fieldOf("dataType");
+ dp.appendChild(netF);dp.appendChild(typeF);dp.appendChild($("plansBtn"));dp.appendChild($("plans"));
+ dp.appendChild($("selectedPlan"));dp.appendChild(phoneF);dp.appendChild($("buyDataBtn"));
+ dp.appendChild($("dataMsg"));dp.appendChild($("dataReceipt"));
+ tag(netF,"STEP 1 • SELECT NETWORK");tag(typeF,"STEP 2 • SELECT PLAN");tag(phoneF,"STEP 3 • PHONE NUMBER");
+ placeholder($("dataNetwork"),"— Zabi Network —");
+ function dataStep(n){
+  show(typeF,n>=2);show($("plansBtn"),n>=2);show($("plans"),n>=2);show($("selectedPlan"),n>=2);
+  show(phoneF,n>=3);show($("buyDataBtn"),n>=3);
+ }
+ dataStep(1);
+ $("dataNetwork").addEventListener("change",function(){
+  if(!$("dataNetwork").value){dataStep(1);return;}
+  dataStep(2);setTimeout(function(){$("plansBtn").click();},150);
+ });
+ document.addEventListener("click",function(e){
+  if(e.target.closest&&e.target.closest("#plans .plan-card")){
+   dataStep(3);setTimeout(function(){phoneF.scrollIntoView({behavior:"smooth",block:"center"});$("dataPhone").focus();},100);
+  }
+ });
+}
+
+/* ===== AIRTIME: 1 Network -> 2 Number + Amount -> PIN ===== */
+var ap=$("airtimePanel");
+if(ap){
+ var aNetF=fieldOf("airNetwork"),aPhoneF=fieldOf("airPhone"),aAmtF=fieldOf("airAmount");
+ tag(aNetF,"STEP 1 • SELECT NETWORK");tag(aPhoneF,"STEP 2 • NUMBER & AMOUNT");
+ placeholder($("airNetwork"),"— Zabi Network —");
+ function airStep(n){show(aPhoneF,n>=2);show(aAmtF,n>=2);show($("buyAirBtn"),n>=2);}
+ airStep(1);
+ $("airNetwork").addEventListener("change",function(){airStep($("airNetwork").value?2:1);});
+}
+
+/* ===== CABLE: 1 Provider -> 2 Smartcard + Package -> 3 Phone -> PIN ===== */
+var cp=$("cablePanel");
+if(cp){
+ var provF=fieldOf("cableProvider"),smartF=fieldOf("cableSmartcard"),cPhoneF=fieldOf("cablePhone");
+ cp.appendChild(provF);cp.appendChild(smartF);cp.appendChild($("cableVerifyMsg"));
+ cp.appendChild($("cablePlansBtn"));cp.appendChild($("cablePlans"));cp.appendChild($("selectedCablePlan"));
+ cp.appendChild(cPhoneF);cp.appendChild($("buyCableBtn"));cp.appendChild($("cableMsg"));cp.appendChild($("cableReceipt"));
+ tag(provF,"STEP 1 • SELECT PROVIDER");tag(smartF,"STEP 2 • SMARTCARD & PACKAGE");tag(cPhoneF,"STEP 3 • PHONE NUMBER");
+ placeholder($("cableProvider"),"— Zabi Provider —");
+ function cableStep(n){
+  show(smartF,n>=2);show($("cableVerifyMsg"),n>=2);show($("cablePlansBtn"),n>=2);
+  show($("cablePlans"),n>=2);show($("selectedCablePlan"),n>=2);
+  show(cPhoneF,n>=3);show($("buyCableBtn"),n>=3);
+ }
+ cableStep(1);
+ $("cableProvider").addEventListener("change",function(){
+  if(!$("cableProvider").value){cableStep(1);return;}
+  cableStep(2);setTimeout(function(){$("cablePlansBtn").click();},150);
+ });
+ document.addEventListener("click",function(e){
+  if(e.target.closest&&e.target.closest("#cablePlans button")){
+   cableStep(3);setTimeout(function(){cPhoneF.scrollIntoView({behavior:"smooth",block:"center"});},100);
+  }
+ });
+}
+
+/* ===== GEMINI AI: boye tsohon robot, saka ✦ ===== */
+setTimeout(function(){
+ var old=$("aiBtn"),oldBox=$("aiBox");
+ if(old)old.style.display="none";if(oldBox)oldBox.style.display="none";
+ var btn=document.createElement("button");btn.id="gemBtn";btn.textContent="✦";btn.title="Xerckson AI (Gemini)";
+ var box=document.createElement("div");box.id="gemBox";
+ box.innerHTML='<div id="gemHead">✦ Xerckson AI <span style="float:right;cursor:pointer" id="gemClose">✕</span><small>Powered by Gemini • Hausa / English</small></div><div id="gemMsgs"></div><form id="gemForm"><input id="gemInput" placeholder="Rubuta tambayarka..."><button id="gemSend">Send</button></form>';
+ document.body.appendChild(btn);document.body.appendChild(box);
+ var msgs=box.querySelector("#gemMsgs"),hist=[];
+ function add(t,who){var d=document.createElement("div");d.className="gemM "+(who==="user"?"gemUser":"gemBot");d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+ var greeted=false;
+ btn.onclick=function(){box.style.display=box.style.display==="block"?"none":"block";
+  if(!greeted){greeted=true;add("Sannu, barka da zuwa Xerckson Global Service ✦\nNi ne AI mai amfani da Gemini. Tambaye ni game da data, airtime, cable, funding, PIN ko order.","bot");}};
+ box.querySelector("#gemClose").onclick=function(){box.style.display="none";};
+ box.querySelector("#gemForm").onsubmit=async function(e){
+  e.preventDefault();var inp=box.querySelector("#gemInput");var q=inp.value.trim();if(!q)return;
+  add(q,"user");inp.value="";hist.push({role:"user",text:q});
+  var t=add("✦ Gemini yana nazari...","bot");
+  try{
+   var r=await window._geminiPost({action:"aiChat",message:q,history:hist.slice(-12)});
+   var ans=r.reply||r.message||r.answer||"Na samu amsa amma babu rubutu.";
+   t.textContent=ans;hist.push({role:"model",text:ans});
+  }catch(err){
+   t.textContent="Gemini bai amsa ba tukuna ("+err.message+").\nKa tabbata: 1) ka yi login, 2) Gemini.gs yana Apps Script da GEMINI_API_KEY, 3) ka yi deploy New version.\nAdmin: WhatsApp 08061217720";
+  }
+  msgs.scrollTop=msgs.scrollHeight;
+ };
+},400);
+})();
+</script>
+ 
 </body></html>  
