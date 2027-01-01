@@ -2048,7 +2048,7 @@ function openRechargePin(){
   field("Network",
    '<select id="rpNet">'+
    '<option value="mtn">MTN</option>'+
-   '<option value="【entity-airtel¦canonical_name=Airtel】">【entity-Airtel¦canonical_name=Airtel】</option>'+
+   '<option value="airtel">Airtel</option>'+
    '<option value="glo">Glo</option>'+
    '<option value="9mobile">9mobile</option></select>')+
   field("Value",
@@ -2099,8 +2099,7 @@ enableServices();
 setInterval(enableServices,1000);
 })();
 </script>
-<!-- END XERCKSON SERVICES FIX ONLY -->
-<!-- XERCKSON MORE SERVICES: Bulk SMS, Social, Canva Pro, eSIM, Game Top-up, Gift Card, Virtual Number -->
+<!-- END XERCKSON SERVICES FIX ONLY --><!-- XERCKSON MORE SERVICES v2: Bulk SMS, Social, Canva Pro, eSIM, Game Top-up, Gift Card, Virtual Number -->
 <!-- Saka wannan duka kafin </body> sau daya. Design/login ba a taba su ba. -->
 <script>
 (function(){
@@ -2278,9 +2277,19 @@ async function loadItems(parentId){
 var NEW=[["✉️","Bulk SMS","sms"],["📱","Social Media","social"],
  ["🎨","Canva Pro","canva"],["🌐","eSIM","esim"],["🎮","Game Top-up","games"],
  ["🎁","Gift Card","gift"],["📞","Virtual Number","virtual"]];
+var ORDER=["Buy Data","Airtime","Cable TV","Electricity","Exam Pins","Bulk SMS","Recharge PIN","Social Media","Canva Pro","eSIM","Game Top-up","Gift Card","Virtual Number","Airtime Swap"];
 function addButtons(){
  ["dashServices","allServices"].forEach(function(gid){
-  var g=$(gid);if(!g||g.dataset.more)return;g.dataset.more="1";
+  var g=$(gid);if(!g)return;
+  if(g.dataset.more){
+   g.querySelectorAll(".service").forEach(function(b){
+    if(b.textContent.toLowerCase().indexOf("bulk sms")>-1&&b.disabled){
+     b.disabled=false;var sm=b.querySelector("small");if(sm)sm.textContent="Available";
+     b.onclick=function(){openMore("sms");};}
+   });
+   return;
+  }
+  g.dataset.more="1";
   // enable existing Bulk SMS button instead of duplicating it
   g.querySelectorAll(".service").forEach(function(b){
    if(b.textContent.toLowerCase().indexOf("bulk sms")>-1){
@@ -2296,6 +2305,10 @@ function addButtons(){
    b.onclick=function(){openMore(s[2]);};
    g.appendChild(b);
   });
+  Array.prototype.slice.call(g.children).sort(function(a,b){
+   function idx(el){for(var i=0;i<ORDER.length;i++)if(el.textContent.indexOf(ORDER[i])>-1)return i;return 99;}
+   return idx(a)-idx(b);
+  }).forEach(function(el){g.appendChild(el);});
  });
 }
 addButtons();
@@ -2303,5 +2316,6 @@ setInterval(addButtons,1000);
 })();
 </script>
 <!-- END XERCKSON MORE SERVICES -->
+
 
 </body></html>
