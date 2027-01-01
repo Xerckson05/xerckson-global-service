@@ -2100,5 +2100,208 @@ setInterval(enableServices,1000);
 })();
 </script>
 <!-- END XERCKSON SERVICES FIX ONLY -->
+<!-- XERCKSON MORE SERVICES: Bulk SMS, Social, Canva Pro, eSIM, Game Top-up, Gift Card, Virtual Number -->
+<!-- Saka wannan duka kafin </body> sau daya. Design/login ba a taba su ba. -->
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+var page=$("page-services");
+if(!page||$("morePanel"))return;
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function money(v){return "₦"+Number(v||0).toLocaleString("en-NG",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function field(l,h){return '<div class="field"><label>'+l+'</label>'+h+'</div>';}
+
+var panel=document.createElement("div");
+panel.className="panel hidden";panel.id="morePanel";panel.style.marginTop="18px";
+panel.innerHTML='<h3 id="moreTitle"></h3><div id="moreBody"></div>'+
+'<div class="status" id="moreMsg"></div>'+
+'<div id="moreResult" class="receipt hidden"><div class="receipt-text"></div></div>';
+page.appendChild(panel);
+
+var CFG={
+ sms:{title:"Bulk SMS"},
+ social:{title:"Social Media",two:false,extra:'linkqty'},
+ canva:{title:"Canva Pro",two:false,extra:'phone'},
+ esim:{title:"eSIM",two:true,parentLabel:"Country",itemLabel:"Package",orders:true},
+ games:{title:"Game Top-up",two:true,parentLabel:"Game",itemLabel:"Product",extra:'player',orders:true},
+ gift:{title:"Gift Card",two:true,parentLabel:"Brand",itemLabel:"Card",orders:true},
+ virtual:{title:"Virtual Number (OTP)",two:true,parentLabel:"Country",itemLabel:"Service",search:true,orders:true}
+};
+var cur=null,items=[],parents=[],lastReq="",lastService="";
+
+function openMore(key){
+ cur=key;lastReq="";
+ $("moreTitle").textContent=CFG[key].title;
+ $("moreMsg").textContent="";$("moreResult").classList.add("hidden");
+ panel.classList.remove("hidden");
+ var nav=document.querySelector('.nav[data-page="services"]');if(nav)nav.click();
+ if(key==="sms")renderSms();else renderCatalogue();
+ setTimeout(function(){panel.scrollIntoView({behavior:"smooth",block:"start"});},100);
+}
+
+async function buy(payload,label){
+ var pin=prompt("Enter your 4-digit transaction PIN to continue.");
+ if(!pin)return;
+ var req="XRK_"+Date.now()+"_"+Math.random().toString(36).slice(2,9).toUpperCase();
+ lastReq=req;lastService=cur;
+ $("moreMsg").textContent="Processing, do not press again...";
+ $("moreResult").classList.add("hidden");
+ try{
+  var r=await window._geminiPost(Object.assign({},payload,
+   {action:"moreBuy",service:cur,pin:pin.trim(),requestId:req}));
+  var text=(r.status==="SUCCESS"?"✅ "+label+" successful!":
+   r.status==="PENDING"?"⏳ Processing (PENDING). Do not buy again. Use Check Code below / My Orders.":
+   "❌ Failed. Check wallet refund.")+
+   (r.resultText?"\n\n"+r.resultText:"")+
+   "\nAmount: "+money(r.amount)+"\nRequest ID: "+(r.requestId||req);
+  $("moreMsg").textContent="Status: "+(r.status||"UNKNOWN");
+  var box=$("moreResult");
+  box.querySelector(".receipt-text").textContent=text;
+  box.classList.remove("hidden");
+  if(CFG[cur].orders&&r.status!=="FAILED"){
+   var b=document.createElement("button");
+   b.className="secondary full";b.type="button";b.style.marginTop="10px";
+   b.textContent="Check Code / Number / QR";
+   b.onclick=checkOrders;box.appendChild(b);
+  }
+  box.scrollIntoView({behavior:"smooth",block:"center"});
+ }catch(e){
+  $("moreMsg").textContent="UNKNOWN: "+e.message+"\nCheck My Orders before buying again. Request ID: "+req;
+ }
+}
+async function checkOrders(){
+ if(!lastReq)return;
+ $("moreMsg").textContent="Checking code...";
+ try{
+  var r=await window._geminiPost({action:"moreOrders",service:lastService,requestId:lastReq});
+  var o=r.order||{};
+  var txt=[o.api_response||"",o.activationCode?("Activation: "+o.activationCode):"",
+   o.qrCodeUrl?("QR: "+o.qrCodeUrl):"",o.number?("Number: "+o.number):"",
+   o.code?("Code: "+o.code):"",o.sms?("SMS: "+o.sms):"",
+   Array.isArray(o.codes)&&o.codes.length?("Codes: "+JSON.stringify(o.codes)):""]
+   .filter(Boolean).join("\n");
+  $("moreMsg").textContent=txt||("Order: "+JSON.stringify(o).slice(0,600));
+ }catch(e){$("moreMsg").textContent=e.message;}
+}
+
+/* ---------- Bulk SMS ---------- */
+function renderSms(){
+ $("moreBody").innerHTML=
+  field("Sender ID (3-11 letters)",'<input id="smsSender" maxlength="11" placeholder="XERCKSON">')+
+  field("Recipients (one per line or comma)",'<textarea id="smsTo" rows="4" style="width:100%;padding:11px;border-radius:12px" placeholder="08031234567, 08061234567"></textarea>')+
+  field("Message",'<textarea id="smsMsg" rows="4" maxlength="905" style="width:100%;padding:11px;border-radius:12px" placeholder="Type your message"></textarea>')+
+  '<p class="muted" id="smsTotal"></p>'+
+  '<button class="primary full" id="smsBuy" type="button">Send Bulk SMS</button>';
+ function upd(){
+  var nums=$("smsTo").value.split(/[\s,;]+/).filter(function(n){return /^(\+?234|0)\d{10}$/.test(n);});
+  var len=$("smsMsg").value.length;
+  var pages=len<=160?1:Math.ceil(len/153);
+  $("smsTotal").textContent=nums.length+" recipient(s) • "+len+" chars • "+pages+
+   " page(s) • Total: "+money(8*pages*nums.length)+" (₦8/page/recipient)";
+ }
+ $("smsTo").oninput=upd;$("smsMsg").oninput=upd;upd();
+ $("smsBuy").onclick=function(){
+  if(!/^[A-Za-z]{3,11}$/.test($("smsSender").value.trim())){
+   $("moreMsg").textContent="Sender ID must be 3-11 letters, no numbers/space.";return;}
+  if(!$("smsMsg").value.trim()){$("moreMsg").textContent="Type message first.";return;}
+  buy({sender:$("smsSender").value.trim(),to:$("smsTo").value.trim(),
+       msg:$("smsMsg").value.trim()},"Bulk SMS");
+ };
+}
+
+/* ---------- Catalogue services ---------- */
+function extraHtml(){
+ var e=CFG[cur].extra;
+ if(e==="linkqty")return field("Link / Username",'<input id="moreLink" placeholder="https://... or @username">')+
+   field("Quantity",'<input id="moreQty" type="number" min="1" value="100">')+
+   field("Phone Number",'<input id="morePhone" type="tel" maxlength="11" placeholder="08031234567">');
+ if(e==="phone")return field("Phone Number",'<input id="morePhone" type="tel" maxlength="11" placeholder="08031234567">');
+ if(e==="player")return field("Player ID",'<input id="morePlayer" placeholder="Your game Player ID">');
+ return "";
+}
+function renderCatalogue(){
+ var c=CFG[cur];
+ $("moreBody").innerHTML=
+  (c.search?field("Search country (optional)",'<div class="row-inline"><input id="moreQ" placeholder="e.g. USA"><button class="secondary" id="moreSearch" type="button">Search</button></div>'):"")+
+  (c.two?field(c.parentLabel,'<select id="moreParent"><option value="">Loading...</option></select>'):"")+
+  field(c.itemLabel||"Plan",'<select id="moreItem"><option value="">'+(c.two?"Select "+c.parentLabel+" first":"Loading...")+'</option></select>')+
+  extraHtml()+
+  '<button class="primary full" id="moreBuy" type="button">Buy '+esc(c.title)+'</button>';
+ if(c.two)loadParents("");else loadItems("");
+ if(c.search)$("moreSearch").onclick=function(){loadParents($("moreQ").value.trim());};
+ $("moreBuy").onclick=function(){
+  var it=items[Number($("moreItem").value)];
+  if(!it){$("moreMsg").textContent="Select plan/product first.";return;}
+  var p={itemId:it.id,parentId:c.two?$("moreParent").value:""};
+  if($("morePhone")){
+   if(!/^0\d{10}$/.test($("morePhone").value.trim())){
+    $("moreMsg").textContent="Enter valid 11-digit phone number.";return;}
+   p.phone=$("morePhone").value.trim();
+  }
+  if($("moreLink"))p.link=$("moreLink").value.trim();
+  if($("moreQty"))p.quantity=Number($("moreQty").value||1);
+  if($("morePlayer")){
+   if(!$("morePlayer").value.trim()){$("moreMsg").textContent="Enter Player ID first.";return;}
+   p.playerId=$("morePlayer").value.trim();
+  }
+  if(!confirm("Buy "+it.name+" at "+money(it.price)+"?"))return;
+  buy(p,c.title);
+ };
+}
+async function loadParents(q){
+ $("moreMsg").textContent="Loading "+CFG[cur].parentLabel+"...";
+ try{
+  var r=await window._geminiPost({action:"moreList",service:cur,parentId:"",q:q||""});
+  parents=r.items||[];
+  $("moreParent").innerHTML='<option value="">Select '+CFG[cur].parentLabel+'</option>'+
+   parents.map(function(x){return '<option value="'+esc(x.id)+'">'+esc(x.name)+
+    (x.price?" — from "+money(x.price):"")+'</option>';}).join("");
+  $("moreMsg").textContent=parents.length+" loaded. Select one.";
+  $("moreParent").onchange=function(){
+   if($("moreParent").value)loadItems($("moreParent").value);};
+ }catch(e){$("moreMsg").textContent=e.message;}
+}
+async function loadItems(parentId){
+ $("moreMsg").textContent="Loading plans...";
+ $("moreItem").innerHTML='<option value="">Loading...</option>';
+ try{
+  var r=await window._geminiPost({action:"moreList",service:cur,parentId:parentId||""});
+  items=(r.items||[]).filter(function(x){return x.price>0;});
+  $("moreItem").innerHTML=items.length
+   ?items.map(function(x,i){return '<option value="'+i+'">'+esc(x.name)+" — "+money(x.price)+'</option>';}).join("")
+   :'<option value="">No plan available now</option>';
+  $("moreMsg").textContent=items.length+" plan(s) loaded.";
+ }catch(e){$("moreMsg").textContent=e.message;}
+}
+
+/* ---------- Service buttons ---------- */
+var NEW=[["✉️","Bulk SMS","sms"],["📱","Social Media","social"],
+ ["🎨","Canva Pro","canva"],["🌐","eSIM","esim"],["🎮","Game Top-up","games"],
+ ["🎁","Gift Card","gift"],["📞","Virtual Number","virtual"]];
+function addButtons(){
+ ["dashServices","allServices"].forEach(function(gid){
+  var g=$(gid);if(!g||g.dataset.more)return;g.dataset.more="1";
+  // enable existing Bulk SMS button instead of duplicating it
+  g.querySelectorAll(".service").forEach(function(b){
+   if(b.textContent.toLowerCase().indexOf("bulk sms")>-1){
+    b.disabled=false;b.dataset.moreKey="sms";
+    var s=b.querySelector("small");if(s)s.textContent="Available";
+    b.onclick=function(){openMore("sms");};
+   }
+  });
+  NEW.slice(1).forEach(function(s){
+   var b=document.createElement("button");
+   b.className="service";b.type="button";b.dataset.moreKey=s[2];
+   b.innerHTML='<span class="ico">'+s[0]+'</span><strong>'+s[1]+'</strong><small>Available</small>';
+   b.onclick=function(){openMore(s[2]);};
+   g.appendChild(b);
+  });
+ });
+}
+addButtons();
+setInterval(addButtons,1000);
+})();
+</script>
+<!-- END XERCKSON MORE SERVICES -->
 
 </body></html>
