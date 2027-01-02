@@ -1,33 +1,58 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Xerckson Global Service</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#e50914">
-<link rel="apple-touch-icon" href="icon-192.png">
-<script>
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
-</script>
+<html lang="en"><!-- AUTH LOADING: logo + spinner kawai -->
 <style>
 html.xrk-wait #authScreen{visibility:hidden}
 html.xrk-wait::before{content:"";position:fixed;inset:0;z-index:999999;background:#08090c url('logo.png') center 42%/118px 118px no-repeat}
 html.xrk-wait::after{content:"";position:fixed;left:50%;top:calc(42% + 86px);width:30px;height:30px;margin-left:-15px;z-index:999999;border-radius:50%;border:3px solid rgba(255,255,255,.18);border-top-color:#e50924;animation:xrkSpin .8s linear infinite}
 @keyframes xrkSpin{to{transform:rotate(360deg)}}
-
-*{box-sizing:border-box}
-body{margin:0;font:14px Arial,sans-serif;background:#f4f4f6;color:#17191f}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:0}
-button:disabled{opacity:.5}
-.hidden{display:none!important}
-.muted{color:#68707d}
-.gold{color:#e50924}
-.full{width:100%}
-.row-inline{display:flex;gap:8px;flex-wrap:wrap}
-.row-inline input{flex:1;min-width:180px}
-
+</style>
+<script>
+try{if(localStorage.getItem("xrkLoggedIn")==="1")document.documentElement.classList.add("xrk-wait");}catch(e){}
+</script><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xerckson Global Service</title><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e50914">
+<link rel="apple-touch-icon" href="icon-192.png"> <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px Arial,sans-serif;background:#f7f8fa;color:#17191f}
+button,input,select{font:inherit}button{cursor:pointer;border:0}button:disabled{opacity:.5}
+.hidden{display:none!important}.muted{color:#68707d}.gold{color:#e50924}
+.auth{min-height:100vh;display:grid;place-items:center;padding:20px}
+.card{width:min(100%,430px);background:#fff;border-top:5px solid #e50924;border-radius:24px;padding:28px;box-shadow:0 20px 50px #0002}
+.logo{width:56px;height:56px;border-radius:16px;background:#e50924;color:#fff;display:grid;place-items:center;font-size:22px;font-weight:900;margin:auto}
+h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.tabs button{flex:1;padding:11px;border-radius:12px;background:#f0f1f4}
+.tabs button.active{background:#e50924;color:#fff}.field{margin:12px 0}.field label{display:block;font-size:13px;margin-bottom:6px}
+.field input,.field select{width:100%;padding:13px;border:1px solid #cfd3da;border-radius:12px;background:#fff}
+.primary{background:#e50924;color:#fff;font-weight:800;padding:13px 17px;border-radius:14px}
+.secondary{background:#17191f;color:#fff;padding:11px 15px;border-radius:14px}.full{width:100%}
+.link{background:none;color:#d50927}.status{white-space:pre-wrap;color:#7e1424;font-size:13px;margin-top:12px;word-break:break-word}
+.top{height:66px;background:#17191f;color:#fff;border-bottom:3px solid #e50924;display:flex;justify-content:space-between;align-items:center;padding:0 16px;position:sticky;top:0;z-index:5}
+.brand{font-weight:900}.brand span{color:#ff344e}.layout{display:grid;grid-template-columns:230px 1fr}
+.side{background:#1d2027;color:#fff;padding:18px 12px;min-height:calc(100vh - 66px)}
+.nav{width:100%;text-align:left;background:none;color:#eee;padding:12px;border-radius:10px}.nav.active{background:rgba(229,9,36,.3)}
+.main{padding:22px;max-width:1300px;width:100%;margin:auto;min-width:0}.page{display:none}.page.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.panel{background:#fff;border:1px solid #e1e3e8;border-radius:20px;padding:18px;margin-bottom:16px;max-width:100%}
+.big{font-size:26px;font-weight:800}.services{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.service{background:#fff;border:1px solid #e1e3e8;border-top:5px solid #e50924;border-radius:18px;padding:18px 10px;text-align:center;color:#17191f}
+.service .ico{font-size:26px;display:block}.service small{color:#68707d;display:block}
+.plan{display:flex;justify-content:space-between;width:100%;margin:6px 0;text-align:left}
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.plan-card{background:#fff;color:#17191f;border:1px solid #e1e3e8;border-radius:14px;padding:14px 6px;text-align:center;min-height:92px}
+.plan-card b{display:block;font-size:15px;margin-bottom:6px;word-break:break-word}
+.plan-card span{display:block;color:#68707d;font-size:12px;margin-bottom:6px}
+.plan-card strong{color:#e50924}.plan-card.active{border:2px solid #e50924;background:#fff4f5}
+.fund-info{background:#fff4f5;border:1px solid #ffd5da;padding:13px;border-radius:13px;margin:12px 0}
+.fund-bank{font-weight:700;line-height:1.8}
+.wa{display:block;text-align:center;background:#168b48;color:#fff;padding:13px;border-radius:13px;text-decoration:none;font-weight:800;margin-top:10px}
+.receipt{background:#ecfdf5;border:1px dashed #168b48;border-radius:14px;padding:16px;margin-top:14px}
+.receipt-text{white-space:pre-wrap;line-height:1.7;font-weight:700;color:#14532d}
+.test-note{font-size:12px;color:#68707d;margin-top:8px}
+.userrow{display:flex;justify-content:space-between;width:100%;margin:6px 0;text-align:left;word-break:break-all}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}.tbl th,.tbl td{padding:10px 8px;border-bottom:1px solid #eceef2;text-align:left;vertical-align:top}
+.tbl th{background:#f7f8fa;font-weight:700}.badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef0f4}
+.badge.ok{background:#dcfce7;color:#166534}.badge.fail{background:#fee2e2;color:#991b1b}.badge.pend{background:#fef3c7;color:#92400e}
+.row-inline{display:flex;gap:8px;flex-wrap:wrap}.row-inline input{flex:1;min-width:180px}
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.side{display:none}.side.open{display:block;position:fixed;z-index:9;top:66px;bottom:0;width:250px}.grid{grid-template-columns:repeat(2,1fr)}.services{grid-template-columns:repeat(2,1fr)}.tbl{display:block;overflow-x:auto}}
 .auth{position:relative;isolation:isolate;overflow:hidden;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:28px 18px;background:radial-gradient(ellipse at 50% -12%,rgba(229,9,36,.27),transparent 45%),radial-gradient(ellipse at 0% 100%,rgba(229,9,36,.12),transparent 35%),#08090c}
 .auth-glow{position:absolute;z-index:-1;border-radius:50%;filter:blur(2px);pointer-events:none}
 .auth-glow-one{width:330px;height:330px;top:-190px;right:-90px;border:1px solid rgba(255,45,69,.18);box-shadow:0 0 90px rgba(229,9,36,.13)}
@@ -39,723 +64,623 @@ button:disabled{opacity:.5}
 .auth-overline{font-size:9px;font-weight:800;color:#aeb2ba;letter-spacing:3px;margin-bottom:5px}
 .auth-brand-copy strong{font-size:25px;font-weight:950;color:#fff;letter-spacing:1.2px}
 .auth-brand-sub{font-size:11px;font-weight:900;color:#ff334e;letter-spacing:4px;margin-top:5px}
-.auth-card .logo{width:68px;height:68px;flex:0 0 68px;margin:0;border-radius:50%;position:relative;display:grid;place-items:center;font-size:32px;font-weight:950;font-style:italic;color:transparent;background:#000 url('logo.png') center/cover no-repeat;border:2px solid #f12643;box-shadow:0 0 0 4px rgba(229,9,36,.10),0 0 26px rgba(229,9,36,.34),inset 0 0 18px rgba(255,255,255,.08);overflow:hidden}
+.auth-card .logo{width:68px;height:68px;flex:0 0 68px;margin:0;border-radius:50%;position:relative;display:grid;place-items:center;font-size:32px;font-weight:950;font-style:italic;color:#fff;background:radial-gradient(circle at 35% 25%,#41434a,#17191f 62%,#090a0d);border:2px solid #f12643;box-shadow:0 0 0 4px rgba(229,9,36,.10),0 0 26px rgba(229,9,36,.34),inset 0 0 18px rgba(255,255,255,.08)}
 .auth-card .logo:after{content:"";position:absolute;inset:7px;border:1px solid rgba(255,255,255,.26);border-radius:50%}
 .auth-heading{text-align:center;margin-bottom:22px}
-.auth-heading h1{font-size:23px;line-height:1.25;letter-spacing:-.45px;color:#fff;margin:0 0 8px}
+.auth-heading h1{font-size:23px;line-height:1.25;letter-spacing:-.45px;color:#fff;margin:0 0 8px;text-align:center}
 .auth-heading p{margin:0;color:#aeb2ba;font-size:12px;letter-spacing:1.2px}
 .auth-heading p i{font-style:normal;color:#f12744;padding:0 4px}
 .auth-card .tabs{display:flex;gap:7px;padding:5px;margin:0 0 23px;background:#090a0e;border:1px solid rgba(255,255,255,.08);border-radius:14px}
-.auth-card .tabs button{flex:1;min-height:43px;padding:11px 8px;border-radius:10px;background:transparent;color:#aeb2ba;font-size:11px;font-weight:900;letter-spacing:1px}
+.auth-card .tabs button{flex:1;min-height:43px;padding:11px 8px;border-radius:10px;background:transparent;color:#aeb2ba;font-size:11px;font-weight:900;letter-spacing:1px;transition:background .2s,color .2s,box-shadow .2s}
 .auth-card .tabs button.active{background:linear-gradient(110deg,#e50924,#ff334e);color:#fff;box-shadow:0 6px 17px rgba(229,9,36,.28)}
 .auth-form .field{margin:15px 0 17px}
 .auth-form .field label{display:block;margin:0 0 8px;color:#e8e9ec;font-size:10px;font-weight:900;letter-spacing:1.35px}
 .auth-form .field label span{color:#9398a2;font-size:9px;letter-spacing:.5px}
-.auth-form .field input{width:100%;min-height:51px;padding:14px 15px;border-radius:12px;border:1px solid #373a43;background:#0b0c10;color:#fff;outline:none}
-.auth-form .field input:focus{border-color:#f02a45;box-shadow:0 0 0 3px rgba(229,9,36,.14)}
-.primary{background:linear-gradient(135deg,#ff1a2e,#b3001b);color:#fff;font-weight:800;padding:12px 16px;border-radius:13px}
-.secondary{background:#17191f;color:#fff;padding:10px 14px;border-radius:12px}
-.link{background:none;color:#ff5268;font-size:13px;font-weight:700;padding:7px 12px}
-.status{white-space:pre-wrap;color:#7e1424;font-size:13px;margin-top:12px;word-break:break-word}
-.auth-card .status{color:#ff9aa8;text-align:center;font-size:12px}
-.auth-submit{min-height:52px;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:12px}
+.auth-form .field input{width:100%;min-height:51px;padding:14px 15px;border-radius:12px;border:1px solid #373a43;background:#0b0c10;color:#fff;outline:none;box-shadow:inset 0 1px 5px rgba(0,0,0,.22);transition:border-color .2s,box-shadow .2s}
+.auth-form .field input::placeholder{color:#737985;font-size:13px}
+.auth-form .field input:focus{border-color:#f02a45;box-shadow:0 0 0 3px rgba(229,9,36,.14),inset 0 1px 5px rgba(0,0,0,.2)}
+.auth-card .primary{background:linear-gradient(105deg,#d90824,#f51e3b 58%,#c9001d);color:#fff;border:1px solid rgba(255,255,255,.14);font-weight:900;letter-spacing:.5px;border-radius:13px;box-shadow:0 9px 22px rgba(229,9,36,.25),inset 0 1px rgba(255,255,255,.18);transition:transform .2s,box-shadow .2s}
+.auth-card .primary:hover{transform:translateY(-2px);box-shadow:0 13px 27px rgba(229,9,36,.34),inset 0 1px rgba(255,255,255,.18)}
+.auth-card .auth-submit{min-height:52px;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:12px}
+.auth-card .auth-submit span{font-size:20px;line-height:1}
 .auth-forgot{text-align:center;margin:15px 0 0}
+.auth-card .link{color:#ff5268;font-size:13px;font-weight:700;padding:7px 12px}
+.auth-card .link:hover{text-decoration:underline;color:#ff8796}
+.auth-card .status{color:#ff9aa8;text-align:center;font-size:12px;margin-top:12px}
 .auth-security{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:23px;padding-top:17px;border-top:1px solid rgba(255,255,255,.09);font-size:8px;font-weight:800;letter-spacing:1px;color:#a9adb5}
 .auth-security-icon{width:16px;height:16px;display:grid;place-items:center;border-radius:50%;background:rgba(30,180,112,.16);color:#51e0a1;font-size:11px}
 .auth-security-dot{color:#ed2945}
 .auth-copyright{text-align:center;color:#666c77;font-size:9px;letter-spacing:1px;margin:14px 0 0}
-
-#appScreen{background:#f4f4f6;color:#17191f;min-height:100vh;padding-bottom:84px}
-.layout{display:grid;grid-template-columns:220px 1fr}
-.side{background:#fff;color:#17191f;border-right:1px solid #e6e6ea;padding:16px 10px;min-height:calc(100vh - 0px)}
-.nav{width:100%;text-align:left;background:none;color:#17191f;padding:11px 12px;border-radius:10px;margin-bottom:4px}
-.nav.active{background:#ffe9ec;color:#c4001d;font-weight:800}
-.main{padding:18px 14px 40px;max-width:1180px;width:100%;margin:auto;min-width:0}
-.page{display:none}.page.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.panel{background:#fff;border:1px solid #e6e6ea;border-top:4px solid #e50924;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
-.big{font-size:24px;font-weight:800}
-.services{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
-.service{background:#fff;border:1px solid #e6e6ea;border-top:4px solid #e50924;border-radius:16px;padding:14px 8px;text-align:center;color:#17191f;box-shadow:0 4px 16px rgba(0,0,0,.06)}
-.service .ico{font-size:24px;display:block;margin-bottom:4px}
-.service small{color:#68707d;display:block;font-size:11px}
-.service-form-slot{grid-column:1/-1!important;width:100%!important;max-width:100%!important}
-.field{margin:10px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}
-.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid #cfd3da;border-radius:12px;background:#fff;color:#17191f}
-.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}
-.plan-card{background:#fff;color:#17191f;border:1px solid #e6e6ea;border-radius:13px;padding:12px 6px;text-align:center}
-.plan-card.active{border:2px solid #e50924;background:#fff4f5}
-.plan{display:flex;justify-content:space-between;width:100%;margin:6px 0;text-align:left}
-.fund-info{background:#fff4f5;border:1px solid #ffd5da;padding:13px;border-radius:13px;margin:12px 0}
-.fund-bank{font-weight:700;line-height:1.8}
-.wa{display:block;text-align:center;background:#168b48;color:#fff;padding:12px;border-radius:12px;text-decoration:none;font-weight:800;margin-top:10px}
-.receipt{background:#ecfdf5;border:1px dashed #168b48;border-radius:14px;padding:14px;margin-top:12px}
-.receipt-text{white-space:pre-wrap;line-height:1.65;font-weight:700;color:#14532d}
-.test-note{font-size:12px;color:#68707d;margin-top:8px}
-.userrow{display:flex;justify-content:space-between;width:100%;margin:6px 0;text-align:left;word-break:break-all}
-.tbl{width:100%;border-collapse:collapse;font-size:13px}
-.tbl th,.tbl td{padding:9px 8px;border-bottom:1px solid #eceef2;text-align:left}
-.tbl th{background:#f4f4f6}
-.badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef0f4}
-.badge.ok{background:#dcfce7;color:#166534}.badge.fail{background:#fee2e2;color:#991b1b}.badge.pend{background:#fef3c7;color:#92400e}
-.stepTag{display:inline-block;background:#e50924;color:#fff;font-size:10px;font-weight:800;letter-spacing:1px;padding:3px 9px;border-radius:999px;margin-bottom:6px}
-
-#xrkHead{background:linear-gradient(135deg,#e50924,#8f0013);color:#fff;padding:18px 16px 54px;border-radius:0 0 28px 28px}
-#xrkHead .row{display:flex;align-items:center;gap:12px}
-#xrkHead .avatar{width:52px;height:52px;border-radius:50%;background:#fff;border:3px solid #fff;overflow:hidden;flex:0 0 52px;display:grid;place-items:center;font-weight:900;color:#e50924;font-size:22px}
-#xrkHead .avatar img{width:100%;height:100%;object-fit:cover}
-#xrkHead .welcome{font-size:13px;opacity:.92}
-#xrkHead .username{font-size:20px;font-weight:900}
-#xrkHead .bell{margin-left:auto;background:rgba(255,255,255,.18);color:#fff;width:42px;height:42px;border-radius:50%;font-size:19px}
-#xrkBalCard{background:#fff;color:#17191f;margin:-38px 14px 14px;border-radius:20px;padding:16px;box-shadow:0 10px 28px rgba(0,0,0,.16)}
-#xrkBalCard .lbl{font-size:13px;color:#68707d}
-#xrkBalCard .bal{font-size:30px;font-weight:900;margin:2px 0 8px}
-#xrkBalCard .acct{display:flex;justify-content:space-between;align-items:center;background:#fff4f5;border:1px solid #ffd5da;border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px}
-#xrkBalCard .acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:12px}
-#xrkBalCard .acts button{border-radius:999px;padding:11px 6px;font-weight:800;background:#f0f1f4;color:#17191f}
-#xrkBalCard .acts button:first-child{background:linear-gradient(135deg,#ff1a2e,#b3001b);color:#fff}
-#xrkBottom{position:fixed;left:0;right:0;bottom:0;z-index:9990;background:#fff;border-top:1px solid #e6e6ea;display:grid;grid-template-columns:repeat(5,1fr);padding:7px 4px calc(7px + env(safe-area-inset-bottom))}
-#xrkBottom button{background:none;color:#555;font-size:11px;font-weight:700}
-#xrkBottom button span{display:block;font-size:20px}
-#xrkBottom button.active{color:#e50924}
-
-#xrkBanner{margin:8px 0 4px;border-radius:16px;padding:13px 16px;color:#fff;cursor:pointer}
-#xrkDots{text-align:center;margin:0 0 6px}
-#xrkDots span{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ccc;margin:0 3px}
-#xrkDots span.on{background:#d9001f;width:16px;border-radius:6px}
-#xrkEarn{margin:0 0 10px;border-radius:16px;padding:12px 18px;color:#fff;background:linear-gradient(120deg,#7b2ff7,#b04df0);cursor:pointer}
-#xrkRef{display:none;margin:0 0 14px;border:1px solid #eee;border-radius:22px;padding:18px;background:#fff}
-#xrkRef .code{font-size:24px;font-weight:900;letter-spacing:2px;color:#d9001f}
-#xrkRef .stat{display:flex;gap:10px;margin-top:14px}
-#xrkRef .stat div{flex:1;background:#f6f6f8;border-radius:14px;padding:12px;text-align:center}
-
-#voucherPanel .vTabs{display:flex;gap:8px;margin:10px 0}
-#voucherPanel .vTabs button{flex:1;padding:11px;border-radius:12px;background:#f0f1f4;font-weight:800}
-#voucherPanel .vTabs button.on{background:#d9001f;color:#fff}
-.vCode{font-size:24px;font-weight:900;letter-spacing:2px;color:#d9001f;text-align:center;background:#fff4f5;border:1px dashed #d9001f;border-radius:14px;padding:14px;margin:10px 0}
-.vRow{background:#f7f7f9;border-radius:12px;padding:11px;margin:7px 0;font-size:13px}
-
-#xrkSetMenu button{display:flex;justify-content:space-between;width:100%;background:#f7f7f9;border-radius:12px;padding:13px 14px;margin:7px 0;font-weight:800;color:#17191f;text-align:left}
-#page-settings .panel{display:none}
-#page-settings .panel.xrkShow{display:block!important}
-#xrkAdminBtn{display:block;width:calc(100% - 28px);margin:12px 14px 0;background:linear-gradient(135deg,#17191f,#000);color:#fff;border:2px solid #e50924;border-radius:16px;padding:14px;font-weight:900;font-size:15px}
-
-#gemBtn{position:fixed;left:12px;bottom:78px;z-index:9998;width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,#e50924,#a80018);color:#fff;font-size:21px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
-#gemBox{display:none;position:fixed;left:12px;right:12px;bottom:132px;z-index:9998;max-width:380px;background:#101116;color:#fff;border:1px solid rgba(255,255,255,.14);border-top:3px solid #e50924;border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.55)}
-#gemHead{background:#14151b;padding:11px 13px;font-weight:800;font-size:13px}
-#gemHead small{display:block;font-weight:400;color:#aeb2ba;font-size:11px}
-#gemMsgs{height:300px;overflow:auto;padding:11px;background:#0b0c10}
-.gemM{margin:7px 0;padding:9px 11px;border-radius:12px;max-width:88%;white-space:pre-wrap;font-size:13px;line-height:1.45}
-.gemBot{background:#1b1c22;border:1px solid rgba(255,255,255,.1)}
-.gemUser{background:linear-gradient(110deg,#e50924,#ff334e);margin-left:auto}
-#gemForm{display:flex;gap:6px;padding:9px;border-top:1px solid rgba(255,255,255,.1)}
-#gemInput{flex:1;padding:10px;border:1px solid #373a43;border-radius:10px;background:#0b0c10;color:#fff}
-#gemSend{background:linear-gradient(105deg,#d90824,#f51e3b);color:#fff;border-radius:10px;padding:0 15px;font-weight:800}
-
-#xrkLock{position:fixed;inset:0;z-index:999998;display:none;overflow:auto;font-family:Arial,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% -12%,rgba(229,9,36,.30),transparent 48%),radial-gradient(ellipse at 0% 100%,rgba(229,9,36,.14),transparent 38%),#08090c}
-#xrkLock.on{display:block}
-#xrkLock .top2{position:relative;text-align:center;padding:54px 20px 34px;background:linear-gradient(180deg,rgba(229,9,36,.24),rgba(13,14,18,.15) 75%,transparent);border-bottom:1px solid rgba(255,255,255,.08)}
-#xrkLock .ava{position:relative;width:112px;height:112px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#41434a,#17191f 62%,#090a0d);border:2px solid #f12643;box-shadow:0 0 0 4px rgba(229,9,36,.12),0 0 28px rgba(229,9,36,.38),inset 0 0 18px rgba(255,255,255,.08);overflow:hidden;display:grid;place-items:center;color:#fff;font-size:38px;font-weight:900}
-#xrkLock .ava:after{content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,.22);border-radius:50%;pointer-events:none}
-#xrkLock .ava img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-#xrkLock h2{margin:0;font-size:30px;font-weight:900;color:#fff}
-#xrkLock .nm{margin-top:8px;font-size:17px;font-weight:700;color:#ff5268;letter-spacing:.6px}
-#xrkLock .body2{max-width:430px;margin:0 auto;padding:34px 20px 44px}
-#xrkLock .lock-card{background:linear-gradient(155deg,rgba(29,30,36,.98),rgba(13,14,18,.99) 72%);border:1px solid rgba(255,255,255,.12);border-top:3px solid #f01835;border-radius:24px;padding:24px 20px 22px;box-shadow:0 24px 65px rgba(0,0,0,.62),0 0 36px rgba(229,9,36,.12)}
-#xrkLock .pw{display:flex;align-items:center;gap:12px;background:#0b0c10;border:1px solid #373a43;border-radius:14px;padding:4px 14px}
-#xrkLock .pw:focus-within{border-color:#f02a45;box-shadow:0 0 0 3px rgba(229,9,36,.16)}
-#xrkLock .pw input{flex:1;border:0!important;outline:0;padding:14px 0;font-size:16px;background:transparent!important;color:#fff!important}
-#xrkLock .pw input::placeholder{color:#737985}
-#xrkLock .eye{background:none;color:#aeb2ba;font-size:19px}
-#xrkLock .finger{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.10);border-radius:14px;margin:22px 0 18px;padding:13px;font-size:18px;font-weight:800;color:#fff}
-#xrkLock .finger:hover{border-color:#f02a45;background:rgba(229,9,36,.10)}
-#xrkLock .signin{width:100%;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px;background:linear-gradient(105deg,#d90824,#f51e3b 58%,#c9001d);color:#fff;font-size:16px;font-weight:900;letter-spacing:1.2px}
-#xrkLock .msg{text-align:center;color:#ff9aa8;font-size:13px;min-height:18px;margin-top:12px;white-space:pre-line}
-#xrkLock .forgot{text-align:center;color:#aeb2ba;font-size:14px;margin:24px 0 14px;cursor:pointer}
-#xrkLock .out{display:block;margin:0 auto;background:none;color:#ff334e;font-size:17px;font-weight:800}
-
-@media(max-width:760px){
-  .layout{grid-template-columns:minmax(0,1fr)}
-  .side{display:none}
-  .grid,.services{grid-template-columns:repeat(2,1fr)}
-  .plans-grid{grid-template-columns:repeat(2,1fr)}
-  .tbl{display:block;overflow-x:auto}
-}
+@media(max-width:480px){.auth{padding:18px 13px}.auth-card{padding:28px 21px 20px;border-radius:23px}.auth-brand-copy strong{font-size:22px}.auth-card .logo{width:62px;height:62px;flex-basis:62px}.auth-heading h1{font-size:21px}.auth-security{font-size:7px;letter-spacing:.7px}}
 </style>
-<script>
-try{if(localStorage.getItem("xrkLoggedIn")==="1")document.documentElement.classList.add("xrk-wait");}catch(e){}
-</script>
 <script src="https://js.paystack.co/v1/inline.js"></script>
-</head>
-<body>
-
+</head><body>
 <section id="authScreen" class="auth">
-  <div class="auth-glow auth-glow-one"></div><div class="auth-glow auth-glow-two"></div>
-  <div class="card auth-card">
-    <div class="auth-brand-row">
-      <div class="logo" aria-label="Xerckson logo">X</div>
-      <div class="auth-brand-copy"><span class="auth-overline">WELCOME TO</span><strong>XERCKSON</strong><span class="auth-brand-sub">GLOBAL SERVICE</span></div>
-    </div>
-    <div class="auth-heading"><h1 id="authHeading">Sign in to your account</h1><p class="muted">Fast <i>•</i> Secure <i>•</i> Reliable</p></div>
-    <div class="tabs"><button id="showLogin" class="active" type="button">LOGIN</button><button id="showSignup" type="button">CREATE ACCOUNT</button></div>
-    <form id="loginForm" class="auth-form">
-      <div class="field"><label for="loginEmail">EMAIL ADDRESS</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="Enter your email address"></div>
-      <div class="field"><label for="loginPassword">PASSWORD</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Enter your password"></div>
-      <button class="primary full auth-submit">LOGIN TO ACCOUNT <span aria-hidden="true">→</span></button>
-      <p class="auth-forgot"><button class="link" id="forgotBtn" type="button">Forgot password?</button></p>
-    </form>
-    <form id="signupForm" class="hidden auth-form">
-      <div class="field"><label for="signupName">FULL NAME</label><input id="signupName" required autocomplete="name" placeholder="Enter your full name"></div>
-      <div class="field"><label for="signupEmail">EMAIL ADDRESS</label><input id="signupEmail" type="email" autocomplete="email" required placeholder="Enter your email address"></div>
-      <div class="field"><label for="signupPhone">PHONE NUMBER <span>(OPTIONAL)</span></label><input id="signupPhone" type="tel" autocomplete="tel" placeholder="080XXXXXXXX"></div>
-      <div class="field"><label for="signupPassword">PASSWORD <span>(MINIMUM 8 CHARACTERS)</span></label><input id="signupPassword" type="password" minlength="8" autocomplete="new-password" required placeholder="Create a password"></div>
-      <button class="primary full auth-submit">CREATE YOUR ACCOUNT <span aria-hidden="true">→</span></button>
-    </form>
-    <div id="authStatus" class="status" role="status" aria-live="polite"></div>
-    <div class="auth-security"><span class="auth-security-icon">✓</span><span>SECURE ACCOUNT ACCESS</span><span class="auth-security-dot">•</span><span>24/7 DIGITAL SERVICES</span></div>
-    <p class="auth-copyright">© 2027 XERCKSON GLOBAL SERVICE</p>
-  </div>
-</section>
-
+<div class="auth-glow auth-glow-one"></div><div class="auth-glow auth-glow-two"></div>
+<div class="card auth-card">
+<div class="auth-brand-row"><div class="logo" aria-label="Xerckson logo">X</div>
+<div class="auth-brand-copy"><span class="auth-overline">WELCOME TO</span><strong>XERCKSON</strong><span class="auth-brand-sub">GLOBAL SERVICE</span></div></div>
+<div class="auth-heading"><h1 id="authHeading">Sign in to your account</h1><p class="muted">Fast <i>•</i> Secure <i>•</i> Reliable</p></div>
+<div class="tabs"><button id="showLogin" class="active" type="button">LOGIN</button><button id="showSignup" type="button">CREATE ACCOUNT</button></div>
+<form id="loginForm" class="auth-form">
+<div class="field"><label for="loginEmail">EMAIL ADDRESS</label><input id="loginEmail" type="email" autocomplete="username" required placeholder="Enter your email address"></div>
+<div class="field"><label for="loginPassword">PASSWORD</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Enter your password"></div>
+<button class="primary full auth-submit">LOGIN TO ACCOUNT <span aria-hidden="true">→</span></button>
+<p class="auth-forgot"><button class="link" id="forgotBtn" type="button">Forgot password?</button></p>
+</form>
+<form id="signupForm" class="hidden auth-form">
+<div class="field"><label for="signupName">FULL NAME</label><input id="signupName" required autocomplete="name" placeholder="Enter your full name"></div>
+<div class="field"><label for="signupEmail">EMAIL ADDRESS</label><input id="signupEmail" type="email" autocomplete="email" required placeholder="Enter your email address"></div>
+<div class="field"><label for="signupPhone">PHONE NUMBER <span>(OPTIONAL)</span></label><input id="signupPhone" type="tel" autocomplete="tel" placeholder="080XXXXXXXX"></div>
+<div class="field"><label for="signupPassword">PASSWORD <span>(MINIMUM 8 CHARACTERS)</span></label><input id="signupPassword" type="password" minlength="8" autocomplete="new-password" required placeholder="Create a password"></div>
+<button class="primary full auth-submit">CREATE YOUR ACCOUNT <span aria-hidden="true">→</span></button>
+</form>
+<div id="authStatus" class="status" role="status" aria-live="polite"></div>
+<div class="auth-security"><span class="auth-security-icon">✓</span><span>SECURE ACCOUNT ACCESS</span><span class="auth-security-dot">•</span><span>24/7 DIGITAL SERVICES</span></div>
+<p class="auth-copyright">© 2026 XERCKSON GLOBAL SERVICE</p>
+</div></section>
 <div id="appScreen" class="hidden">
-  <div id="xrkHead">
-    <div class="row">
-      <div class="avatar"><img src="logo.png" onerror="this.remove();this.parentNode.textContent='X'"></div>
-      <div><div class="welcome" id="xrkGreet">Welcome back!</div><div class="username" id="xrkUser">xerckson</div></div>
-      <button class="bell" id="xrkBell" type="button">🔔</button>
-    </div>
-  </div>
-  <div id="xrkBalCard">
-    <div class="lbl">Available Balance <button id="eyeBtn" type="button" style="background:none;font-size:15px">👁</button></div>
-    <div class="bal" id="walletBalance">₦...</div>
-    <div class="acct"><span id="xrkAcct">Account Number: tap Fund</span><button id="xrkCopy" type="button" style="background:none;font-size:17px">⧉</button></div>
-    <div class="acts">
-      <button id="xrkFund" type="button">＋ Fund</button>
-      <button id="xrkSummary" type="button">Summary</button>
-      <button id="xrkMore" type="button">More</button>
-    </div>
-  </div>
-
-  <div class="layout">
-    <aside class="side" id="sidebar">
-      <button class="nav active" data-page="dashboard">⌂ Dashboard</button>
-      <button class="nav" data-page="services">▦ Buy Services</button>
-      <button class="nav" data-page="wallet">◈ My Wallet</button>
-      <button class="nav" data-page="transactions">↔ Wallet Transactions</button>
-      <button class="nav" data-page="orders">▤ My Orders</button>
-      <button class="nav" data-page="referrals">♧ Referral &amp; Commission</button>
-      <button class="nav" data-page="profile">♙ My Profile</button>
-      <button class="nav" data-page="settings">⚙ Settings</button>
-      <button class="nav" data-page="contact">☎ Contact Us</button>
-      <button class="nav" data-page="about">ℹ About Us</button>
-      <button class="nav hidden" id="adminNav" data-page="admin">▣ Admin Dashboard</button>
-      <button class="nav" id="logoutBtn" type="button">🚪 Logout</button>
-    </aside>
-
-    <main class="main">
-      <section id="page-dashboard" class="page active">
-        <span class="hidden" id="welcomeName">Customer</span>
-        <div class="grid" style="display:none">
-          <div class="panel" id="alertBanner"><b>🔔 Notification</b><p class="muted">08061217720</p><button class="secondary" id="alertClose">OK</button></div>
-          <div class="panel"><button class="secondary" id="refreshBtn">Refresh</button></div>
-          <div class="panel"><div id="dashTxCount">—</div></div>
-          <div class="panel"><div id="dashOrderCount">—</div></div>
-        </div>
-        <h3 class="gold">Our Services</h3>
-        <div class="services" id="dashServices"></div>
-      </section>
-
-      <section id="page-services" class="page">
-        <h2>Buy Services</h2>
-        <div class="services" id="allServices"></div>
-
-        <div class="panel hidden" id="dataPanel" style="margin-top:18px">
-          <h3>Buy Data</h3>
-          <div class="field"><label>Phone Number</label><input id="dataPhone" type="tel" maxlength="11" placeholder="08031234567"></div>
-          <div class="field"><label>Select Network</label><select id="dataNetwork"><option value="">— Zabi Network —</option><option value="01">MTN</option><option value="04">Airtel</option><option value="02">Glo</option><option value="03">T2 (9mobile)</option></select></div>
-          <div class="field"><label>Data Types</label><select id="dataType"><option value="ALL">ALL</option><option value="SME">SME</option><option value="CG">CORPORATE GIFTING</option><option value="GIFTING">GIFTING</option><option value="AWOOF">AWOOF</option><option value="DIRECT">DIRECT</option><option value="OTHER">OTHER</option></select></div>
-          <button class="secondary" id="plansBtn" type="button">Load Plans</button>
-          <div id="plans" class="plans-grid"></div>
-          <p class="muted" id="selectedPlan">Zabi plan a sama.</p>
-          <button class="primary full" id="buyDataBtn" type="button" disabled>Buy Now</button>
-          <div class="status" id="dataMsg"></div>
-          <div id="dataReceipt" class="receipt hidden"><div class="receipt-text"></div><a class="wa" target="_blank" rel="noopener">Send Receipt on WhatsApp</a></div>
-        </div>
-
-        <div class="panel hidden" id="airtimePanel">
-          <h3>Buy Airtime</h3>
-          <div class="field"><label>Network</label><select id="airNetwork"><option value="">— Zabi Network —</option><option value="01">MTN</option><option value="04">Airtel</option><option value="02">Glo</option><option value="03">9mobile</option></select></div>
-          <div class="field"><label>Phone number</label><input id="airPhone" type="tel" maxlength="11" placeholder="08031234567"></div>
-          <div class="field"><label>Amount (50 - 1000)</label><input id="airAmount" type="number" min="50" max="1000" placeholder="50"></div>
-          <button class="primary full" id="buyAirBtn" type="button">Buy Airtime</button>
-          <div class="status" id="airMsg"></div>
-          <div id="airReceipt" class="receipt hidden"><div class="receipt-text"></div><a class="wa" target="_blank" rel="noopener">Send Receipt on WhatsApp</a></div>
-        </div>
-
-        <div class="panel hidden" id="cablePanel">
-          <h3>Cable TV</h3>
-          <div class="field"><label>Provider</label><select id="cableProvider"><option value="">— Zabi Provider —</label><option value="dstv">DStv</option><option value="gotv">GOtv</option><option value="startimes">StarTimes</option></select></div>
-          <div class="field"><label>Smartcard / IUC number</label><div class="row-inline"><input id="cableSmartcard" type="text" maxlength="16" placeholder="1234567890"><button class="secondary" id="cableVerifyBtn" type="button">Verify Smartcard</button></div></div>
-          <div class="status" id="cableVerifyMsg"></div>
-          <button class="secondary" id="cablePlansBtn" type="button">Load Packages</button>
-          <div id="cablePlans"></div>
-          <p class="muted" id="selectedCablePlan">Zabi package a sama.</p>
-          <div class="field"><label>Phone number</label><input id="cablePhone" type="tel" maxlength="11" placeholder="08031234567"></div>
-          <button class="primary full" id="buyCableBtn" type="button" disabled>Buy Cable TV</button>
-          <div class="status" id="cableMsg"></div>
-          <div id="cableReceipt" class="receipt hidden"><div class="receipt-text"></div><a class="wa" target="_blank" rel="noopener">Send Receipt on WhatsApp</a></div>
-        </div>
-
-        <div class="panel hidden" id="svcPanel">
-          <h3 id="svcTitle"></h3><div id="svcBody"></div><div class="status" id="svcMsg"></div>
-          <div id="svcResult" class="receipt hidden"><div class="receipt-text"></div></div>
-        </div>
-
-        <div class="panel hidden" id="morePanel">
-          <h3 id="moreTitle"></h3><div id="moreBody"></div><div class="status" id="moreMsg"></div>
-          <div id="moreResult" class="receipt hidden"><div class="receipt-text"></div></div>
-        </div>
-
-        <div class="panel">
-          <h3>Order Status</h3>
-          <div class="field"><label>Request ID</label><input id="statusRequestId"></div>
-          <button class="secondary" id="statusBtn" type="button">Check Order Status</button>
-          <div class="status" id="statusMsg"></div>
-        </div>
-      </section>
-
-      <section id="page-wallet" class="page">
-        <h2>My Wallet</h2>
-        <div class="panel">Available Balance <button class="secondary" id="eyeBtn2" type="button">👁</button><div class="big gold" id="walletBalance2">₦...</div><button class="secondary" id="refreshBtn2" type="button">Refresh Balance</button></div>
-        <div class="panel">
-          <h3 class="gold">Fund Wallet</h3>
-          <div class="fund-info"><h4>Automatic Bank Transfer (Monnify)</h4><p>Coming soon.</p><button class="primary full" type="button" disabled>Coming Soon</button><div id="monnifyAccounts"></div></div>
-          <div class="fund-info"><h4>Manual Bank Transfer</h4><div class="fund-bank">Bank: OPay<br>Account Number: 9126175143<br>Account Name: Zakari Abubakar</div></div>
-          <div class="field"><label>Transfer Amount (NGN)</label><input id="manualAmount" type="number" min="100" placeholder="500"></div>
-          <a class="wa" id="manualWhatsApp" href="https://wa.me/2348061217720" target="_blank" rel="noopener">Send Transfer Receipt on WhatsApp</a>
-          <hr style="border:0;border-top:1px solid #eee;margin:20px 0">
-          <h3>Paystack Funding</h3>
-          <div class="field"><label>Amount (NGN)</label><input id="fundAmount" type="number" min="100" placeholder="500"></div>
-          <button class="primary full" id="paystackBtn" type="button">Pay with Paystack (Test)</button>
-          <button class="secondary full" id="retryFundingBtn" type="button" style="margin-top:10px" disabled>Retry Payment Verification</button>
-          <p class="status" id="fundMsg"></p>
-        </div>
-      </section>
-
-      <section id="page-transactions" class="page"><h2>Wallet Transactions</h2><div class="panel"><button class="secondary" id="txRefreshBtn" type="button">Refresh</button><div id="txList" style="margin-top:10px"></div><div class="status" id="txMsg"></div></div></section>
-      <section id="page-orders" class="page"><h2>My Orders</h2><div class="panel"><button class="secondary" id="ordersRefreshBtn" type="button">Refresh</button><div id="ordersList" style="margin-top:10px"></div><div class="status" id="ordersMsg"></div></div></section>
-      <section id="page-referrals" class="page"><h2>Agents &amp; Commission</h2><div class="panel"><div id="agentInfo" class="muted">Loading...</div><button class="primary" id="becomeAgentBtn" type="button">Become an Agent</button><button class="secondary" id="copyAgentBtn" type="button">Copy My Agent Link</button><div class="status" id="agentMsg"></div></div></section>
-      <section id="page-profile" class="page"><h2>My Profile</h2><div class="panel"><div class="field"><label>Name</label><input id="profileName" readonly></div><div class="field"><label>Email</label><input id="profileEmail" readonly></div><div class="field"><label>Email verified</label><input id="profileVerified" readonly></div><button class="secondary" id="verifyBtn" type="button">Send verification email</button></div><div class="panel"><h3>Account Verification</h3><p class="muted" id="verStatus"></p><div class="field"><label>Full name</label><input id="verName"></div><div class="field"><label>Phone number</label><input id="verPhone" type="tel" maxlength="11"></div><button class="primary" id="submitVerBtn" type="button">Submit Verification</button><div class="status" id="verMsg"></div></div></section>
-
-      <section id="page-settings" class="page">
-        <div class="panel xrkShow" id="xrkSetMenu"><h3>Settings</h3></div>
-        <div class="panel"><h3>Change Password</h3><div class="field"><label>Current password</label><input id="curPass" type="password"></div><div class="field"><label>New password</label><input id="newPass" type="password"></div><button class="primary" id="changePassBtn" type="button">Change Password</button><button class="secondary" id="resetBtn" type="button">Reset password by email</button><div class="status" id="passMsg"></div></div>
-        <div class="panel"><h3>Transaction PIN</h3><div class="field"><label>Current PIN</label><input id="curPin" type="password" maxlength="4"></div><div class="field"><label>New 4-digit PIN</label><input id="newPin" type="password" maxlength="4"></div><button class="primary" id="setPinBtn" type="button">Set / Change PIN</button><button class="secondary" id="resetPinBtn" type="button">Forgot PIN? Reset with password</button><div class="status" id="pinMsg"></div></div>
-        <div class="panel"><button class="primary" id="logoutBtn2" type="button">Logout</button></div>
-      </section>
-
-      <section id="page-contact" class="page"><h2>Contact Us</h2><div class="panel"><p>Phone / WhatsApp: <a href="tel:+2348061217720">08061217720</a></p><p>Email: <a href="mailto:xerckson05@gmail.com">xerckson05@gmail.com</a></p></div></section>
-      <section id="page-about" class="page"><h2>About Us</h2><div class="panel"><p><b>Xerckson Global Service</b> provides fast data, airtime, cable TV, and digital services.</p></div></section>
-
-      <section id="page-admin" class="page">
-        <h2>Admin Dashboard</h2>
-        <div class="grid"><div class="panel">Total Users<div class="big" id="adminTotalUsers">—</div></div><div class="panel">Total Balance<div class="big gold" id="adminTotalBalance">₦—</div></div></div>
-        <button class="secondary" id="adminRefreshBtn" type="button">Refresh Admin Data</button>
-        <div class="panel" style="margin-top:14px"><h3>Credit / Debit Wallet</h3><div class="field"><label>Target email/UID</label><input id="adminTarget"></div><div class="field"><label>Amount</label><input id="adminAmount" type="number" min="1"></div><div class="field"><label>Reason</label><input id="adminReason"></div><button class="primary full" id="adminCreditBtn" type="button">Credit Wallet (+)</button><button class="secondary full" id="adminDebitBtn" type="button" style="margin-top:8px">Debit Wallet (-)</button><div class="status" id="adminMsg"></div></div>
-      </section>
-    </main>
-  </div>
+<header class="top"><div><button class="secondary" id="menuBtn">☰</button>
+<span class="brand">XERCKSON <span>GLOBAL SERVICE</span></span></div>
+<button class="secondary" id="logoutBtn">Logout</button></header>
+<div class="layout">
+<aside class="side" id="sidebar">
+<button class="nav active" data-page="dashboard">⌂ Dashboard</button>
+<button class="nav" data-page="services">▦ Buy Services</button>
+<button class="nav" data-page="wallet">◈ My Wallet</button>
+<button class="nav" data-page="transactions">↔ Wallet Transactions</button>
+<button class="nav" data-page="orders">▤ My Orders</button>
+<button class="nav" data-page="referrals">♧ Referral &amp; Commission</button>
+<button class="nav" data-page="profile">♙ My Profile</button>
+<button class="nav" data-page="settings">⚙ Settings</button>
+<button class="nav" data-page="contact">☎ Contact Us</button>
+<button class="nav" data-page="about">ℹ About Us</button>
+<a class="nav" style="display:block;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/2348061217720?text=Hello%20Xerckson%20Global%20Service%2C%20I%20need%20support.">💬 Live Chat (WhatsApp)</a>
+<a class="nav" style="display:block;text-decoration:none" href="tel:+2348061217720">📞 Call Support: 08061217720</a>
+<button class="nav hidden" id="adminNav" data-page="admin">▣ Admin Dashboard</button>
+</aside>
+<main class="main">
+<section id="page-dashboard" class="page active">
+<h2>Welcome, <span class="gold" id="welcomeName">Customer</span> 👋</h2>
+<div class="grid">
+<div class="panel" id="alertBanner" style="border:1px solid gold"><b>🔔 Notification</b><p class="muted">Welcome to Xerckson Global Service. For complaints &amp; inquiries, WhatsApp or call <a href="tel:+2348061217720">08061217720</a>.</p><button class="secondary" id="alertClose">OK</button></div>
+<div class="panel">Wallet Balance <button class="secondary" id="eyeBtn" title="Show/Hide balance">👁</button><div class="big gold" id="walletBalance">₦...</div><button class="secondary" id="refreshBtn">Refresh</button></div>
+<div class="panel">Transactions<div class="big" id="dashTxCount">—</div><span class="muted">Recent ledger</span></div>
+<div class="panel">Orders<div class="big" id="dashOrderCount">—</div><span class="muted">Recent orders</span></div>
+<div class="panel">Referral<div class="big">₦—</div><span class="muted">Coming soon</span></div>
 </div>
-
-<div id="xrkLock" aria-modal="true" role="dialog">
-  <div class="top2">
-    <div class="ava"><img src="logo.png" alt="Xerckson logo" onerror="this.remove();this.parentNode.textContent='X'"></div>
-    <h2>Welcome Back</h2>
-    <div class="nm" id="xrkLockName">xerckson</div>
-  </div>
-  <div class="body2">
-    <div class="lock-card">
-      <form id="xrkLockForm">
-        <div class="pw"><span aria-hidden="true">🔑</span><input id="xrkLockPw" type="password" placeholder="Password" autocomplete="current-password" required><button type="button" class="eye" id="xrkLockEye">🙈</button></div>
-        <button type="button" class="finger" id="xrkLockFinger"><span style="font-size:28px">🫆</span><span>Fingerprint</span></button>
-        <button class="signin" type="submit">SIGN IN</button>
-        <div class="msg" id="xrkLockMsg"></div>
-      </form>
-      <div class="forgot" id="xrkLockForgot">Forgot your Password or this is not you?</div>
-      <button class="out" id="xrkLockOut" type="button">Signout</button>
-    </div>
-  </div>
+<h3 class="gold">Our Services</h3><div class="services" id="dashServices"></div>
+</section>
+<section id="page-services" class="page">
+<h2>Buy Services</h2><div class="services" id="allServices"></div>
+<div class="panel" id="dataPanel" style="margin-top:18px"><h3>Buy Data</h3>
+<div class="field"><label>Phone Number</label><input id="dataPhone" type="tel" maxlength="11" placeholder="08031234567"></div>
+<div class="field"><label>Select Network</label><select id="dataNetwork"><option value="01">MTN</option><option value="04">【entity-Airtel¦canonical_name=Airtel】</option><option value="02">Glo</option><option value="03">T2 (9mobile)</option></select></div>
+<div class="field"><label>Data Types</label><select id="dataType"><option value="ALL">ALL</option><option value="SME">SME</option><option value="CG">CORPORATE GIFTING</option><option value="GIFTING">GIFTING</option><option value="AWOOF">AWOOF</option><option value="DIRECT">DIRECT</option><option value="OTHER">OTHER</option></select></div>
+<button class="secondary" id="plansBtn">Load Plans</button><div id="plans" class="plans-grid"></div>
+<p class="muted" id="selectedPlan">Zabi plan a sama.</p>
+<button class="primary full" id="buyDataBtn" disabled>Buy Now</button><div class="status" id="dataMsg"></div>
+<div id="dataReceipt" class="receipt hidden"><div class="receipt-text"></div><a class="wa" target="_blank" rel="noopener">Send Receipt to Recipient on WhatsApp</a></div>
 </div>
-
-<button id="gemBtn" type="button" title="Xerckson AI">✦</button>
-<div id="gemBox">
-  <div id="gemHead">✦ Xerckson AI <span style="float:right;cursor:pointer" id="gemClose">✕</span><small>Hausa / English</small></div>
-  <div id="gemMsgs"></div>
-  <button id="xrkTalkAdmin" type="button" style="width:calc(100% - 18px);margin:9px;padding:9px;border-radius:10px;background:#17191f;color:#fff;font-weight:800;border:1px solid #e50924">👤 Talk to Admin</button>
-  <form id="gemForm"><input id="gemInput" placeholder="Rubuta tambayarka..."><button id="gemSend">Send</button></form>
+<div class="panel" id="airtimePanel"><h3>Buy Airtime</h3>
+<div class="field"><label>Network</label><select id="airNetwork"><option value="01">MTN</option><option value="04">【entity-Airtel¦canonical_name=Airtel】</option><option value="02">Glo</option><option value="03">9mobile</option></select></div>
+<div class="field"><label>Phone number</label><input id="airPhone" type="tel" maxlength="11" placeholder="08031234567"></div>
+<div class="field"><label>Amount (50 - 1000)</label><input id="airAmount" type="number" min="50" max="1000" placeholder="50"></div>
+<button class="primary full" id="buyAirBtn">Buy Airtime</button><div class="status" id="airMsg"></div>
+<div id="airReceipt" class="receipt hidden"><div class="receipt-text"></div><a class="wa" target="_blank" rel="noopener">Send Receipt to Recipient on WhatsApp</a></div>
 </div>
-
-<nav id="xrkBottom">
-  <button data-go="dashboard" class="active" type="button"><span>⌂</span>Home</button>
-  <button data-go="wallet" type="button"><span>◈</span>Wallet</button>
-  <button data-go="services" type="button"><span>▦</span>Buy</button>
-  <button data-go="transactions" type="button"><span>↔</span>History</button>
-  <button data-go="settings" type="button"><span>⚙️</span>Settings</button>
-</nav>
-
+<div class="panel" id="cablePanel"><h3>Cable TV</h3>
+<div class="field"><label>Provider</label><select id="cableProvider"><option value="dstv">DStv</option><option value="gotv">GOtv</option><option value="startimes">StarTimes</option></select></div>
+<div class="field"><label>Smartcard / IUC number</label><div class="row-inline"><input id="cableSmartcard" type="text" maxlength="16" placeholder="e.g. 1234567890"><button class="secondary" id="cableVerifyBtn" type="button">Verify Smartcard</button></div></div>
+<div class="status" id="cableVerifyMsg"></div>
+<button class="secondary" id="cablePlansBtn" type="button" style="margin-top:8px">Load Packages</button><div id="cablePlans"></div>
+<p class="muted" id="selectedCablePlan">Zabi package a sama.</p>
+<div class="field"><label>Phone number</label><input id="cablePhone" type="tel" maxlength="11" placeholder="08031234567"></div>
+<button class="primary full" id="buyCableBtn" disabled>Buy Cable TV</button><div class="status" id="cableMsg"></div>
+<div id="cableReceipt" class="receipt hidden"><div class="receipt-text"></div><a class="wa" target="_blank" rel="noopener">Send Receipt to Recipient on WhatsApp</a></div>
+</div>
+<div class="panel"><h3>Order Status</h3>
+<div class="field"><label>Request ID</label><input id="statusRequestId"></div>
+<button class="secondary" id="statusBtn">Check Order Status</button><div class="status" id="statusMsg"></div>
+</div>
+</section><section id="page-wallet" class="page">
+<h2>My Wallet</h2>
+<div class="panel">Available Balance <button class="secondary" id="eyeBtn2" title="Show/Hide balance">👁</button><div class="big gold" id="walletBalance2">₦...</div>
+<button class="secondary" id="refreshBtn2">Refresh Balance</button></div>
+<div class="panel" id="fundPanel">
+<h3 class="gold">Fund Wallet</h3><p class="muted">Choose your preferred funding method.</p>
+<div class="fund-info"><h4>Automatic Bank Transfer (Monnify)</h4>
+<p>Coming soon. Ana jiran amincewar Monnify. Yi amfani da manual transfer a yanzu.</p>
+<button class="primary full" id="monnifyBtn" type="button" disabled>Coming Soon</button>
+<div id="monnifyAccounts" style="margin-top:12px"></div><p class="status" id="monnifyMsg"></p></div>
+<div class="fund-info"><h4>Manual Bank Transfer</h4>
+<p>Ka tura kudi zuwa account din da ke kasa. Bayan transfer, ka turo receipt ta 【entity-WhatsApp¦canonical_name=WhatsApp】 domin admin ya tabbatar da biyan kudin ya saka maka a wallet.</p>
+<div class="fund-bank" id="bankInfo">Bank: 【entity-OPay¦canonical_name=OPay】<br>Account Number: 9126175143<br>Account Name: Zakari Abubakar</div></div>
+<div class="field"><label>Transfer Amount (NGN)</label><input id="manualAmount" type="number" min="100" placeholder="e.g. 500"></div>
+<a class="wa" id="manualWhatsApp" href="https://wa.me/2348061217720" target="_blank" rel="noopener">Send Transfer Receipt on 【entity-WhatsApp¦canonical_name=WhatsApp】</a>
+<div class="test-note">Manual transfer ba ya saka kudi kai tsaye. Admin zai tabbatar da receipt sannan ya yi credit.</div>
+<hr style="border:0;border-top:1px solid #eee;margin:22px 0">
+<h3>Paystack Funding</h3><p class="muted">Fund your wallet using Paystack test payment.</p>
+<div class="field"><label>Amount (NGN)</label><input id="fundAmount" type="number" min="100" step="1" placeholder="e.g. 500"></div>
+<button class="primary full" id="paystackBtn">Pay with Paystack (Test)</button>
+<button class="secondary full" id="retryFundingBtn" style="margin-top:10px" disabled>Retry Payment Verification</button>
+<p class="status" id="fundMsg"></p>
+<p class="test-note">Test mode only. Wannan ba live payment ba ne. Kada ka yi amfani da katin bankinka na gaske a test mode.</p>
+</div></section>
+<section id="page-transactions" class="page"><h2>Wallet Transactions</h2><div class="panel">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><span class="muted">Recent 20 ledger entries (funding, debit, refund, adjustment).</span><button class="secondary" id="txRefreshBtn" type="button">Refresh</button></div>
+<div id="txList"><p class="muted">Loading...</p></div><div class="status" id="txMsg"></div></div></section>
+<section id="page-orders" class="page"><h2>My Orders</h2><div class="panel">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><span class="muted">Recent 20 service orders and statuses.</span><button class="secondary" id="ordersRefreshBtn" type="button">Refresh</button></div>
+<div id="ordersList"><p class="muted">Loading...</p></div><div class="status" id="ordersMsg"></div></div></section>
+<section id="page-referrals" class="page"><h2>🤝 Agents &amp; Commission</h2>
+<div class="panel"><p class="muted">Become an agent, share your code/link. When your customers buy, you earn commission (admin approves it first).</p>
+<div id="agentInfo" class="muted">Loading...</div>
+<button class="primary" id="becomeAgentBtn">Become an Agent</button>
+<button class="secondary" id="copyAgentBtn">Copy My Agent Link</button>
+<div class="status" id="agentMsg"></div></div>
+<div class="panel"><h3>Enter Agent Code</h3><p class="muted">If an agent introduced you, enter their code once.</p>
+<div class="field"><label>Agent code</label><input id="refCode" placeholder="XRK123456"></div>
+<button class="primary" id="setRefBtn">Save Agent Code</button></div></section>
+<section id="page-profile" class="page"><h2>My Profile</h2><div class="panel">
+<div class="field"><label>Name</label><input id="profileName" readonly></div>
+<div class="field"><label>Email</label><input id="profileEmail" readonly></div>
+<div class="field"><label>Email verified</label><input id="profileVerified" readonly></div>
+<button class="secondary" id="verifyBtn">Send verification email</button></div>
+<div class="panel"><h3>✅ Account Verification</h3><p class="muted" id="verStatus">Required for manual funding and agents. Verify email first, then submit full name and phone.</p>
+<div class="field"><label>Full name</label><input id="verName" placeholder="Your full name"></div>
+<div class="field"><label>Phone number</label><input id="verPhone" type="tel" maxlength="11" placeholder="08031234567"></div>
+<button class="primary" id="submitVerBtn">Submit Verification</button><div class="status" id="verMsg"></div></div></section>
+<section id="page-settings" class="page"><h2>Settings</h2>
+<div class="panel"><h3>🔐 Change Password</h3>
+<div class="field"><label>Current password</label><input id="curPass" type="password" autocomplete="current-password"></div>
+<div class="field"><label>New password</label><input id="newPass" type="password" autocomplete="new-password"></div>
+<button class="primary" id="changePassBtn">Change Password</button>
+<button class="secondary" id="resetBtn">Reset password by email</button>
+<div class="status" id="passMsg"></div></div>
+<div class="panel"><h3>🔢 Transaction PIN</h3><p class="muted" id="pinStatus">PIN is required for every purchase.</p>
+<div class="field"><label>Current PIN (leave empty if setting for the first time)</label><input id="curPin" type="password" inputmode="numeric" maxlength="4" placeholder="****"></div>
+<div class="field"><label>New 4-digit PIN</label><input id="newPin" type="password" inputmode="numeric" maxlength="4" placeholder="****"></div>
+<button class="primary" id="setPinBtn">Set / Change PIN</button>
+<button class="secondary" id="resetPinBtn">Forgot PIN? Reset with password</button>
+<div class="status" id="pinMsg"></div></div>
+<div class="panel"><button class="primary" id="logoutBtn2">Logout</button></div></section>
+<section id="page-contact" class="page"><h2>Contact Us</h2><div class="panel">
+<p>☎ Support line: <a href="tel:+2348061217720"><b>08061217720</b></a></p>
+<p>💬 WhatsApp / Live Chat: <a target="_blank" rel="noopener" href="https://wa.me/2348061217720?text=Hello%20Xerckson%20Global%20Service%2C%20I%20have%20a%20complaint."><b>Chat on WhatsApp</b></a></p>
+<p>✉ Email: <a href="mailto:xerckson05@gmail.com">xerckson05@gmail.com</a></p>
+<a class="primary" style="display:inline-block;text-decoration:none;padding:12px 18px;border-radius:10px" target="_blank" rel="noopener" href="https://wa.me/2348061217720?text=Hello%20Xerckson%20Global%20Service%2C%20I%20need%20support.">💬 Start Live Chat</a>
+</div></section>
+<section id="page-about" class="page"><h2>About Us</h2><div class="panel">
+<p><b>Xerckson Global Service</b> provides fast and affordable data, airtime and cable TV subscriptions for MTN, 【entity-Airtel¦canonical_name=Airtel】, Glo and T2 (9mobile), plus 【entity-DSTV¦canonical_name=DSTV】, GOtv and Startimes.</p>
+<p>Fund your wallet, buy in seconds, and get instant delivery. For any complaint or inquiry, call or 【entity-WhatsApp¦canonical_name=WhatsApp】 <a href="tel:+2348061217720">08061217720</a>.</p>
+</div></section>
+<section id="page-admin" class="page"><h2>Admin Dashboard</h2>
+<div class="grid">
+<div class="panel">Total Users<div class="big" id="adminTotalUsers">—</div></div>
+<div class="panel">Total Wallet Balance<div class="big gold" id="adminTotalBalance">₦—</div></div>
+</div>
+<button class="secondary" id="adminRefreshBtn">Refresh Admin Data</button>
+<div class="panel" style="margin-top:16px"><h3>Users</h3>
+<div class="field"><label>Search email or UID</label><input id="adminSearch" placeholder="e.g. customer@gmail.com"></div>
+<button class="secondary" id="adminSearchBtn">Search</button>
+<div id="adminUsers" style="margin-top:12px"></div>
+<p class="muted">Danna user domin ya cika target a kasa.</p></div>
+<div class="panel"><h3>Credit / Debit Wallet</h3>
+<div class="field"><label>Target email or UID</label><input id="adminTarget"></div>
+<div class="field"><label>Amount (NGN)</label><input id="adminAmount" type="number" min="1" step="0.01" placeholder="e.g. 500"></div>
+<div class="field"><label>Reason</label><input id="adminReason" placeholder="e.g. Manual funding confirmed"></div>
+<button class="primary full" id="adminCreditBtn">Credit Wallet (+)</button>
+<button class="secondary full" id="adminDebitBtn" style="margin-top:10px">Debit Wallet (-)</button>
+<div class="status" id="adminMsg"></div></div>
+</section>
+<p class="muted" style="text-align:center">© Xerckson Global Service</p>
+</main></div></div>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,sendEmailVerification,updateProfile,signOut,updatePassword,EmailAuthProvider,reauthenticateWithCredential}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
 const BACKEND="https://script.google.com/macros/s/AKfycbw0Ei0jOR2vOP_JhZtNeCpbZ8Soe5jANSdpg4OSsARApaooYc2X2eGgiDRD9SN1_Xld/exec";
-const PAYSTACK_PUBLIC_KEY="pk_test_SAKA_NAKA_ANAN";
 const app=initializeApp({apiKey:"AIzaSyDakYFb2TXWb-Qp4wTwEy0vq69eHYOANZ0",authDomain:"xerckson-global-service.firebaseapp.com",projectId:"xerckson-global-service",storageBucket:"xerckson-global-service.firebasestorage.app",messagingSenderId:"372139979585",appId:"1:372139979585:web:69762377fbf519eb81e7c0"});
-const auth=getAuth(app);
-const $=id=>document.getElementById(id);
+const auth=getAuth(app);const $=i=>document.getElementById(i);
 const money=v=>"₦"+Number(v||0).toLocaleString("en-NG",{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-
+const fmtDate=iso=>{if(!iso)return"—";const d=new Date(iso);return isNaN(d.getTime())?iso:d.toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"});};
 let user=null,plan=null,cablePlan=null,fundingReference=null,fundingAmount=null,isAdmin=false,loadedPlans=[];
-window._xToken=null;
-
-async function post(p){
-  if(!user)throw new Error("Please login first.");
-  if(["purchase","buyAirtime","buyCable"].includes(p.action)&&!p.pin){
-    const pin=prompt("Enter your 4-digit transaction PIN.");
-    if(!pin)throw new Error("PIN cancelled.");
-    p={...p,pin:pin.trim()};
-  }
-  const idToken=await user.getIdToken(true);
-  window._xToken=idToken;
-  const r=await fetch(BACKEND,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...p,idToken})});
-  const d=await r.json();
-  if(!d.success)throw new Error((d.message||"Request failed")+" ("+(d.error||"")+")");
-  return d;
-}
-window._geminiPost=post;
-
-function showPage(n){
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  $("page-"+n).classList.add("active");
-  document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===n));
-  document.querySelectorAll("#xrkBottom button").forEach(b=>b.classList.toggle("active",b.dataset.go===n));
-  const isDash=n==="dashboard";
-  $("xrkHead").style.display=isDash?"":"none";
-  $("xrkBalCard").style.display=isDash?"":"none";
-  if($("xrkAdminBtn"))$("xrkAdminBtn").style.display=(isDash&&isAdmin)?"block":"none";
-  if(n==="orders")loadOrders().catch(()=>{});
-  if(n==="transactions")loadTransactions().catch(()=>{});
-  window.scrollTo(0,0);
-}
-document.querySelectorAll(".nav[data-page]").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-document.querySelectorAll("#xrkBottom button").forEach(b=>b.onclick=()=>showPage(b.dataset.go));
-$("xrkFund").onclick=()=>showPage("wallet");
-$("xrkSummary").onclick=()=>showPage("transactions");
-$("xrkMore").onclick=()=>showPage("services");
-
+function showReceipt(id,msg,phone){const box=$(id);box.classList.remove("hidden");box.querySelector(".receipt-text").textContent=msg;box.querySelector("a").href="https://wa.me/234"+phone.slice(1)+"?text="+encodeURIComponent(msg);box.scrollIntoView({behavior:"smooth",block:"center"});}
+function hideReceipt(id){$(id).classList.add("hidden");}
+const SVC=[["📶","Buy Data","All networks","data"],["📱","Airtime","All networks","airtime"],["📺","Cable TV","【entity-DStv¦canonical_name=DSTV】, GOtv, StarTimes","cable"],["💡","Electricity","Coming soon",""],["🎓","Exam Pins","Coming soon",""],["✉️","Bulk SMS","Coming soon",""],["🎟️","Recharge PIN","Coming soon",""],["🔁","Airtime Swap","Coming soon",""]];
+function render(el){SVC.forEach(s=>{const b=document.createElement("button");b.className="service";b.disabled=!s[3];b.innerHTML='<span class="ico">'+s[0]+"</span><strong>"+s[1]+"</strong><small>"+s[2]+"</small>";if(s[3]){const targetId=s[3]==="data"?"dataPanel":s[3]==="airtime"?"airtimePanel":"cablePanel";b.onclick=()=>{showPage("services");$(targetId).scrollIntoView({behavior:"smooth"});};}el.appendChild(b);});}
+render($("dashServices"));render($("allServices"));
+function showPage(n){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$("page-"+n).classList.add("active");document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===n));$("sidebar").classList.remove("open");window.scrollTo(0,0);if(n==="admin"&&isAdmin)loadAdmin().catch(e=>$("adminMsg").textContent=e.message);if(n==="orders")loadOrders().catch(e=>$("ordersMsg").textContent=e.message);if(n==="transactions")loadTransactions().catch(e=>$("txMsg").textContent=e.message);}
+document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+$("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");
 function showAuth(login){$("loginForm").classList.toggle("hidden",!login);$("signupForm").classList.toggle("hidden",login);$("showLogin").classList.toggle("active",login);$("showSignup").classList.toggle("active",!login);}
 $("showLogin").onclick=()=>showAuth(true);$("showSignup").onclick=()=>showAuth(false);
 $("loginForm").onsubmit=async e=>{e.preventDefault();$("authStatus").textContent="Signing in...";try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);}catch(x){$("authStatus").textContent="Login failed: "+(x.code||x.message);}};
 $("signupForm").onsubmit=async e=>{e.preventDefault();try{const c=await createUserWithEmailAndPassword(auth,$("signupEmail").value.trim(),$("signupPassword").value);await updateProfile(c.user,{displayName:$("signupName").value.trim()});try{await sendEmailVerification(c.user);}catch(_){}}catch(x){$("authStatus").textContent="Registration failed: "+(x.code||x.message);}};
-async function reset(){const em=($("loginEmail").value||user?.email||"").trim();if(!em)return alert("Enter email first.");try{await sendPasswordResetEmail(auth,em);alert("Reset email sent.");}catch(x){alert(x.code||x.message);}}
+async function reset(){const em=($("loginEmail").value||user?.email||"").trim();if(!em){$("authStatus").textContent="Enter email first.";return;}try{await sendPasswordResetEmail(auth,em);$("authStatus").textContent="Reset email sent.";alert("Reset email sent.");}catch(x){alert(x.code||x.message);}}
 $("forgotBtn").onclick=reset;$("resetBtn").onclick=reset;
 $("verifyBtn").onclick=async()=>{try{await sendEmailVerification(user);alert("Verification sent.");}catch(x){alert(x.code);}};
-async function doLogout(){try{localStorage.removeItem("xrkLoggedIn");localStorage.removeItem("xrkLastSeen");}catch(_){}await signOut(auth);}
-$("logoutBtn").onclick=doLogout;$("logoutBtn2").onclick=doLogout;
+$("logoutBtn").onclick=()=>signOut(auth);$("logoutBtn2").onclick=()=>signOut(auth);
+async function post(p){if(!user)throw new Error("Please login first.");if(["purchase","buyAirtime","buyCable"].includes(p.action)&&!p.pin){const pin=prompt("Enter your 4-digit transaction PIN to continue.\nIf you have not set a PIN, go to Settings > Transaction PIN first.");if(!pin)throw new Error("PIN cancelled.");p={...p,pin:pin.trim()};}const idToken=await user.getIdToken(true);const r=await fetch(BACKEND,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...p,idToken})});const d=await r.json();if(!d.success)throw new Error((d.message||"Request failed")+" ("+(d.error||"")+")");return d;}
+async function wallet(){const d=await post({action:"getWallet"});$("walletBalance").textContent=money(d.balance);$("walletBalance2").textContent=money(d.balance);return d;}
+$("refreshBtn").onclick=()=>wallet().catch(e=>alert(e.message));
+$("refreshBtn2").onclick=()=>wallet().catch(e=>alert(e.message));
+function reqId(k){let s=null;try{s=JSON.parse(localStorage.getItem(k));}catch(e){}if(s&&Date.now()-s.at<900000)return s.id;const id="XRK_"+Date.now()+"_"+Math.random().toString(36).slice(2,8).toUpperCase();localStorage.setItem(k,JSON.stringify({id,at:Date.now()}));return id;}
+function planType(p){const t=String(p.dataType||p.type||p.planType||"").toUpperCase().replace(/[^A-Z]/g,"");if(t==="CG"||t.includes("CORPORATE"))return"CG";if(t.includes("SME"))return"SME";if(t.includes("AWOOF"))return"AWOOF";if(t.includes("DIRECT"))return"DIRECT";if(t.includes("GIFT"))return"GIFTING";const n=String(p.name||"").toUpperCase();if(n.includes("SME"))return"SME";if(n.includes("CORPORATE")||n.includes("(CG)")||n.includes(" CG")||n.endsWith("CG"))return"CG";if(n.includes("AWOOF"))return"AWOOF";if(n.includes("DIRECT"))return"DIRECT";if(n.includes("GIFTING")||n.includes("GIFT"))return"GIFTING";return"OTHER";}
+function renderDataPlans(){const type=$("dataType").value;const list=loadedPlans.filter(p=>type==="ALL"||planType(p)===type);$("plans").innerHTML="";plan=null;$("buyDataBtn").disabled=true;$("selectedPlan").textContent="Zabi plan a sama.";list.forEach(p=>{const b=document.createElement("button");b.className="plan-card";b.type="button";b.innerHTML="<b></b><span></span><strong></strong>";b.children[0].textContent=p.name;b.children[1].textContent=planType(p)==="CG"?"CORPORATE GIFTING":planType(p);b.children[2].textContent=money(p.amount);b.onclick=()=>{plan=p;$("buyDataBtn").disabled=false;document.querySelectorAll(".plan-card").forEach(x=>x.classList.remove("active"));b.classList.add("active");$("selectedPlan").textContent="Selected: "+p.name+" - "+money(p.amount);};$("plans").appendChild(b);});$("dataMsg").textContent=list.length+" plans loaded ("+$("dataType").selectedOptions[0].textContent+").";if(!list.length)$("dataMsg").textContent="Babu plan a wannan Data Type din. Zabi ALL ko wani type.";}
+$("dataNetwork").onchange=()=>{loadedPlans=[];plan=null;$("plans").innerHTML="";$("buyDataBtn").disabled=true;hideReceipt("dataReceipt");$("selectedPlan").textContent="Zabi plan a sama.";$("dataMsg").textContent="Danna Load Plans.";};
+$("dataType").onchange=()=>{if(loadedPlans.length)renderDataPlans();};
+$("plansBtn").onclick=async()=>{$("dataMsg").textContent="Loading...";hideReceipt("dataReceipt");try{const d=await post({action:"catalogue",networkId:$("dataNetwork").value});loadedPlans=d.plans||[];renderDataPlans();}catch(e){$("dataMsg").textContent=e.message;}};
+$("buyDataBtn").onclick=async()=>{if(!plan)return;const phone=$("dataPhone").value.trim().replace(/\s/g,"");const networkName=$("dataNetwork").selectedOptions[0].textContent.trim();if(!/^0\d{10}$/.test(phone)){$("dataMsg").textContent="Enter valid 11-digit number.";return;}if(!confirm("Buy "+networkName+" "+plan.name+" for "+phone+" at "+money(plan.amount)+"?"))return;const k="d_"+user.uid+"_"+$("dataNetwork").value+"_"+plan.code+"_"+phone;const id=reqId(k);$("statusRequestId").value=id;$("buyDataBtn").disabled=true;hideReceipt("dataReceipt");$("dataMsg").textContent="Processing, do not press again. "+id;try{const d=await post({action:"purchase",networkId:$("dataNetwork").value,planCode:plan.code,phone,requestId:id,amount:plan.amount});if(d.status==="SUCCESS"||d.status==="FAILED")localStorage.removeItem(k);$("dataMsg").textContent="Status: "+d.status+"\nAmount: "+money(d.amount)+"\nRequest ID: "+id;if(d.status==="SUCCESS")showReceipt("dataReceipt","✅ You have received "+plan.name+" "+networkName+" data from Xerckson Global Service.\nPhone: "+phone+"\nAmount: "+money(d.amount)+"\nRequest ID: "+id+"\nThank you for choosing Xerckson Global Service.",phone);wallet().catch(()=>{});loadOrders().catch(()=>{});loadTransactions().catch(()=>{});}catch(e){$("dataMsg").textContent="UNKNOWN: "+e.message+"\nCheck Order Status. "+id;}finally{$("buyDataBtn").disabled=!plan;}};
+$("buyAirBtn").onclick=async()=>{const networkId=$("airNetwork").value;const name=$("airNetwork").selectedOptions[0].textContent.trim();const phone=$("airPhone").value.trim().replace(/\s/g,"");const amount=Number($("airAmount").value);if(!/^0\d{10}$/.test(phone)){$("airMsg").textContent="Enter valid 11-digit number.";return;}if(!Number.isInteger(amount)||amount<50||amount>1000){$("airMsg").textContent="Amount 50 to 1000.";return;}if(!confirm("Buy "+name+" airtime "+money(amount)+" for "+phone+"?"))return;const k="a_"+user.uid+"_"+networkId+"_"+amount+"_"+phone;const id=reqId(k);$("statusRequestId").value=id;$("buyAirBtn").disabled=true;hideReceipt("airReceipt");$("airMsg").textContent="Processing, do not press again. "+id;try{const d=await post({action:"buyAirtime",networkId,amount,phone,requestId:id});if(d.status==="SUCCESS"||d.status==="FAILED")localStorage.removeItem(k);$("airMsg").textContent="Status: "+d.status+"\nAmount: "+money(d.amount)+"\nRequest ID: "+id;if(d.status==="SUCCESS")showReceipt("airReceipt","✅ You have received "+money(amount)+" "+name+" airtime from Xerckson Global Service.\nPhone: "+phone+"\nRequest ID: "+id+"\nThank you for choosing Xerckson Global Service.",phone);wallet().catch(()=>{});loadOrders().catch(()=>{});loadTransactions().catch(()=>{});}catch(e){$("airMsg").textContent="UNKNOWN: "+e.message+"\nCheck Order Status. "+id;}finally{$("buyAirBtn").disabled=false;}};
+let cableLoadSeq=0;
+const cableNorm=v=>String(v||"").toLowerCase().replace(/[^a-z]/g,"");
+const cableLabel=p=>p==="dstv"?"DStv":p==="gotv"?"GOtv":"StarTimes";
+const selectedCableProvider=()=>cableNorm($("cableProvider").value);
+$("cableProvider").onchange=()=>{cableLoadSeq++;cablePlan=null;$("cablePlans").innerHTML="";$("buyCableBtn").disabled=true;hideReceipt("cableReceipt");$("selectedCablePlan").textContent="Zabi package a sama.";$("cableVerifyMsg").textContent="";$("cableMsg").textContent="Danna Load Packages na "+cableLabel(selectedCableProvider())+".";};
+$("cableVerifyBtn").onclick=async()=>{const provider=selectedCableProvider();const smartcard=$("cableSmartcard").value.replace(/[\s-]/g,"").trim();if(!/^[0-9]{8,14}$/.test(smartcard)){$("cableVerifyMsg").textContent="Enter valid smartcard/IUC (8-14 digits).";return;}$("cableVerifyBtn").disabled=true;$("cableVerifyMsg").textContent="Verifying "+cableLabel(provider)+" smartcard...";try{const d=await post({action:"cableVerify",provider,cableProvider:provider,providerName:cableLabel(provider),smartcard});if(provider!==selectedCableProvider())return;$("cableVerifyMsg").textContent="Customer: "+(d.customerName||"Verified")+" ("+cableLabel(provider)+")";}catch(e){if(provider===selectedCableProvider())$("cableVerifyMsg").textContent="Verify failed: "+e.message;}finally{$("cableVerifyBtn").disabled=false;}};
+$("cablePlansBtn").onclick=async()=>{const provider=selectedCableProvider();const seq=++cableLoadSeq;$("cablePlansBtn").disabled=true;hideReceipt("cableReceipt");$("cablePlans").innerHTML="";cablePlan=null;$("buyCableBtn").disabled=true;$("selectedCablePlan").textContent="Zabi package a sama.";$("cableMsg").textContent="Loading "+cableLabel(provider)+" packages...";try{const d=await post({action:"cableCatalogue",provider,cableProvider:provider,providerName:cableLabel(provider),service:provider});if(seq!==cableLoadSeq||provider!==selectedCableProvider())return;let list=[];if(d.providers&&Array.isArray(d.providers[provider]))list=d.providers[provider];else if(Array.isArray(d.packages))list=d.packages.filter(p=>!p.provider||cableNorm(p.provider)===provider);else if(Array.isArray(d.catalogue))list=d.catalogue.filter(p=>!p.provider||cableNorm(p.provider)===provider);if(!list.length)throw new Error("No "+cableLabel(provider)+" packages returned. Provider mismatch a backend.");list.forEach(p=>{const b=document.createElement("button");b.className="secondary plan";b.innerHTML="<span></span><b></b>";b.children[0].textContent=p.name;b.children[1].textContent=money(p.amount);b.onclick=()=>{cablePlan={...p,_provider:provider};$("buyCableBtn").disabled=false;$("selectedCablePlan").textContent="Selected: "+cableLabel(provider)+" "+p.name+" - "+money(p.amount);};$("cablePlans").appendChild(b);});$("cableMsg").textContent=list.length+" "+cableLabel(provider)+" packages loaded.";}catch(e){if(seq===cableLoadSeq&&provider===selectedCableProvider())$("cableMsg").textContent=e.message;}finally{if(seq===cableLoadSeq)$("cablePlansBtn").disabled=false;}};
+$("buyCableBtn").onclick=async()=>{const provider=selectedCableProvider();if(!cablePlan||cablePlan._provider!==provider){$("cableMsg").textContent="Package din ba na "+cableLabel(provider)+" ba ne. Sake Load Packages.";$("buyCableBtn").disabled=true;return;}const smartcard=$("cableSmartcard").value.replace(/[\s-]/g,"").trim();const phone=$("cablePhone").value.trim().replace(/\s/g,"");if(!/^[0-9]{8,14}$/.test(smartcard)){$("cableMsg").textContent="Enter valid smartcard/IUC number.";return;}if(!/^0\d{10}$/.test(phone)){$("cableMsg").textContent="Enter valid 11-digit phone number.";return;}if(!confirm("Buy "+cableLabel(provider)+" "+cablePlan.name+" for "+smartcard+" at "+money(cablePlan.amount)+"?"))return;const k="c_"+user.uid+"_"+provider+"_"+cablePlan.code+"_"+smartcard;const id=reqId(k);$("statusRequestId").value=id;$("buyCableBtn").disabled=true;hideReceipt("cableReceipt");$("cableMsg").textContent="Processing, do not press again. "+id;try{const d=await post({action:"buyCable",provider,cableProvider:provider,providerName:cableLabel(provider),packageCode:cablePlan.code,smartcard,phone,requestId:id,amount:cablePlan.amount});if(d.status==="SUCCESS"||d.status==="FAILED")localStorage.removeItem(k);$("cableMsg").textContent="Status: "+d.status+"\nAmount: "+money(d.amount)+"\nRequest ID: "+id;if(d.status==="SUCCESS")showReceipt("cableReceipt","✅ You have received "+cableLabel(provider)+" "+cablePlan.name+" from Xerckson Global Service.\nSmartcard/IUC: "+smartcard+"\nAmount: "+money(d.amount)+"\nRequest ID: "+id+"\nThank you for choosing Xerckson Global Service.",phone);wallet().catch(()=>{});loadOrders().catch(()=>{});loadTransactions().catch(()=>{});}catch(e){$("cableMsg").textContent="UNKNOWN: "+e.message+"\nCheck Order Status. "+id;}finally{$("buyCableBtn").disabled=!cablePlan||cablePlan._provider!==selectedCableProvider();}};
+$("statusBtn").onclick=async()=>{const id=$("statusRequestId").value.trim();if(!id)return;try{const d=await post({action:"orderStatus",requestId:id});$("statusMsg").textContent="Status: "+d.status+"\nPlan: "+d.planCode+"\nAmount: "+money(d.amount)+"\nStage: "+d.stage;wallet().catch(()=>{});}catch(e){$("statusMsg").textContent=e.message;}};
+function badgeClass(st){const u=String(st||"").toUpperCase();if(u==="SUCCESS"||u==="COMPLETED")return"badge ok";if(u==="FAILED"||u==="REJECTED")return"badge fail";if(u==="PENDING"||u==="SUBMITTING"||u==="INIT")return"badge pend";return"badge";}
+async function loadOrders(){$("ordersMsg").textContent="";try{const d=await post({action:"myOrders"});const list=d.orders||[];$("dashOrderCount").textContent=list.length;if(!list.length){$("ordersList").innerHTML='<p class="muted">No orders yet.</p>';return;}let html='<table class="tbl"><thead><tr><th>Date</th><th>Service</th><th>Plan</th><th>Recipient</th><th>Amount</th><th>Status</th><th>Request ID</th></tr></thead><tbody>';list.forEach(o=>{html+="<tr><td>"+esc(fmtDate(o.date))+"</td><td>"+esc(o.service)+"</td><td>"+esc(o.planCode)+"</td><td>"+esc(o.recipient)+"</td><td>"+money(o.amount)+'</td><td><span class="'+badgeClass(o.status)+'">'+esc(o.status)+"</span></td><td>"+esc(o.requestId)+"</td></tr>";});html+="</tbody></table>";$("ordersList").innerHTML=html;}catch(e){$("ordersMsg").textContent=e.message;}}
+$("ordersRefreshBtn").onclick=()=>loadOrders();
+async function loadTransactions(){$("txMsg").textContent="";try{const d=await post({action:"myTransactions"});const list=d.transactions||[];$("dashTxCount").textContent=list.length;if(!list.length){$("txList").innerHTML='<p class="muted">No transactions yet.</p>';return;}let html='<table class="tbl"><thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Tx ID</th></tr></thead><tbody>';list.forEach(t=>{const amt=Number(t.amount||0);const sign=amt>0?"+":"";html+="<tr><td>"+esc(fmtDate(t.date))+"</td><td>"+esc(t.type)+"</td><td><strong>"+sign+money(amt)+"</strong></td><td>"+esc(t.txId)+"</td></tr>";});html+="</tbody></table>";$("txList").innerHTML=html;}catch(e){$("txMsg").textContent=e.message;}}
+$("txRefreshBtn").onclick=()=>loadTransactions();
+async function checkAdmin(){isAdmin=false;$("adminNav").classList.add("hidden");try{const d=await post({action:"adminStats"});isAdmin=true;$("adminNav").classList.remove("hidden");$("adminTotalUsers").textContent=d.totalUsers;$("adminTotalBalance").textContent=money(d.totalWalletBalance);}catch(e){}}
+async function loadAdmin(){const d=await post({action:"adminStats"});$("adminTotalUsers").textContent=d.totalUsers;$("adminTotalBalance").textContent=money(d.totalWalletBalance);await loadAdminUsers();}
+async function loadAdminUsers(){const q=$("adminSearch").value.trim();const d=await post({action:"adminUsers",query:q});const box=$("adminUsers");box.innerHTML="";(d.users||[]).forEach(u=>{const b=document.createElement("button");b.className="secondary userrow";b.type="button";b.innerHTML="<span></span><b></b>";b.children[0].textContent=u.email||u.uid;b.children[1].textContent=money(u.balance);b.onclick=()=>{$("adminTarget").value=u.email||u.uid;$("adminMsg").textContent="Selected: "+(u.email||u.uid)+"\nBalance: "+money(u.balance);};box.appendChild(b);});if(!(d.users||[]).length)box.innerHTML='<p class="muted">No users found in wallet ledger.</p>';}
+$("adminRefreshBtn").onclick=()=>loadAdmin().catch(e=>$("adminMsg").textContent=e.message);
+$("adminSearchBtn").onclick=()=>loadAdminUsers().catch(e=>$("adminMsg").textContent=e.message);
+async function adminAdjust(sign){const target=$("adminTarget").value.trim();const amt=Number($("adminAmount").value);const reason=$("adminReason").value.trim();if(!target){$("adminMsg").textContent="Saka target email ko UID.";return;}if(!isFinite(amt)||amt<=0){$("adminMsg").textContent="Saka amount daidai.";return;}if(!reason){$("adminMsg").textContent="Saka reason.";return;}const amount=Math.round((sign*amt+Number.EPSILON)*100)/100;if(!confirm((sign>0?"Credit ":"Debit ")+money(amt)+(sign>0?" to ":" from ")+target+"?\nReason: "+reason))return;const k="adm_"+target.toLowerCase()+"_"+amount+"_"+reason.toLowerCase();const id=reqId(k);$("adminCreditBtn").disabled=true;$("adminDebitBtn").disabled=true;$("adminMsg").textContent="Processing, do not press again. "+id;try{const d=await post({action:"adminAdjustWallet",target,amount,reason,requestId:id});localStorage.removeItem(k);$("adminMsg").textContent=(d.duplicate?"Duplicate: ya riga ya shiga.":"Success.")+"\nUser: "+(d.email||target)+"\nBalance before: "+(d.balanceBefore!==undefined?money(d.balanceBefore):"—")+"\nBalance after: "+(d.balanceAfter!==undefined?money(d.balanceAfter):"—");wallet().catch(()=>{});loadAdmin().catch(()=>{});loadTransactions().catch(()=>{});}catch(e){$("adminMsg").textContent="UNKNOWN: "+e.message+"\nKada ka canza amount ko reason. Sake dannawa da su daya domin requestId daya ya yi aiki. "+id;}finally{$("adminCreditBtn").disabled=false;$("adminDebitBtn").disabled=false;}}
+$("adminCreditBtn").onclick=()=>adminAdjust(1);
+$("adminDebitBtn").onclick=()=>adminAdjust(-1);
+onAuthStateChanged(auth,u=>{user=u;$("authScreen").classList.toggle("hidden",!!u);$("appScreen").classList.toggle("hidden",!u);if(u){const n=u.displayName||u.email.split("@")[0];$("welcomeName").textContent=n;$("profileName").value=u.displayName||"";$("profileEmail").value=u.email;$("profileVerified").value=u.emailVerified?"Verified":"Not verified";showPage("dashboard");wallet().catch(()=>{$("walletBalance").textContent="Error";$("walletBalance2").textContent="Error";});loadOrders().catch(()=>{});loadTransactions().catch(()=>{});checkAdmin();restorePendingFunding();}else{isAdmin=false;$("adminNav").classList.add("hidden");}});
+const PAYSTACK_PUBLIC_KEY="pk_test_SAKA_NAKA_ANAN";
+$("manualWhatsApp").onclick=e=>{const amount=Number($("manualAmount").value);if(!Number.isInteger(amount)||amount<100){e.preventDefault();alert("Enter a valid amount of at least N100.");return;}const message="Hello Xerckson Global Service.\nI have made a manual wallet funding transfer.\nAmount: NGN "+amount+"\nEmail: "+(user?.email||"")+"\nPlease verify my payment. I will attach my receipt.";$("manualWhatsApp").href="https://wa.me/2348061217720?text="+encodeURIComponent(message);};
+function saveFunding(ref,amount){fundingReference=ref;fundingAmount=amount;try{localStorage.setItem("xerckson_pending_funding_"+user.uid,JSON.stringify({reference:ref,amount:amount}));}catch(e){}$("retryFundingBtn").disabled=false;}
+function clearFunding(){fundingReference=null;fundingAmount=null;try{localStorage.removeItem("xerckson_pending_funding_"+user.uid);}catch(e){}$("retryFundingBtn").disabled=true;}
+async function verifyWalletFunding(ref,amount){if(!user)throw new Error("Please login first.");if(!ref||!amount)throw new Error("Missing payment reference or amount.");$("retryFundingBtn").disabled=true;$("fundMsg").textContent="Verifying payment. Please wait...";try{const result=await post({action:"verifyFunding",reference:ref,amount:amount});$("fundMsg").textContent=result.message||"Payment verification completed.";clearFunding();await wallet();loadTransactions().catch(()=>{});return result;}catch(e){$("retryFundingBtn").disabled=false;$("fundMsg").textContent="Verification pending.\nReference: "+ref+"\n"+e.message+"\nDo not pay again. Use Retry Payment Verification.";throw e;}}
+function restorePendingFunding(){if(!user)return;try{const saved=JSON.parse(localStorage.getItem("xerckson_pending_funding_"+user.uid));if(saved&&saved.reference&&saved.amount){fundingReference=saved.reference;fundingAmount=saved.amount;$("retryFundingBtn").disabled=false;$("fundMsg").textContent="An samu payment verification da bai kammala ba.\nReference: "+saved.reference+"\nDanna Retry Payment Verification.";}}catch(e){}}
+$("retryFundingBtn").onclick=async()=>{if(!fundingReference||!fundingAmount)restorePendingFunding();if(!fundingReference||!fundingAmount){$("fundMsg").textContent="No pending payment found.";return;}try{await verifyWalletFunding(fundingReference,fundingAmount);}catch(e){}};
+$("paystackBtn").onclick=()=>{if(!user){$("fundMsg").textContent="Please login first.";return;}const amt=Number($("fundAmount").value);if(!Number.isInteger(amt)||amt<100){$("fundMsg").textContent="Saka amount daga N100 zuwa sama.";return;}if(PAYSTACK_PUBLIC_KEY.indexOf("SAKA")>-1){$("fundMsg").textContent="Admin bai saka Paystack test public key ba tukuna. Yi manual transfer.";return;}if(!PAYSTACK_PUBLIC_KEY.startsWith("pk_test_")){$("fundMsg").textContent="An hana wannan checkout: ana bukatar Paystack TEST public key.";return;}if(typeof PaystackPop==="undefined"){$("fundMsg").textContent="Paystack bai loda ba. Duba internet connection.";return;}const ref="XRK_"+Date.now()+"_"+Math.random().toString(36).slice(2,8).toUpperCase();saveFunding(ref,amt);$("paystackBtn").disabled=true;$("fundMsg").textContent="Opening Paystack test checkout...";try{const handler=PaystackPop.setup({key:PAYSTACK_PUBLIC_KEY,email:user.email,amount:amt*100,ref:ref,currency:"NGN",callback:function(response){saveFunding(response.reference,amt);verifyWalletFunding(response.reference,amt).catch(()=>{}).finally(()=>{$("paystackBtn").disabled=false;});},onClose:function(){$("fundMsg").textContent="An rufe Paystack checkout.\nIdan an kammala biyan kuɗi, yi Retry Payment Verification.";$("paystackBtn").disabled=false;}});handler.openIframe();}catch(e){$("fundMsg").textContent="Paystack error: "+e.message;$("paystackBtn").disabled=false;}};
+document.querySelector('[data-page="wallet"]').addEventListener("click",()=>{if(user)restorePendingFunding();});
+(function(){
+const $x=id=>document.getElementById(id);
+let balHidden=localStorage.getItem("xerckson_hide_balance")==="1";
+function applyEye(){["walletBalance","walletBalance2"].forEach(id=>{const e=$x(id);if(!e)return;if(balHidden){e.dataset.real=e.textContent;e.textContent="₦ ****";}else if(e.dataset.real){e.textContent=e.dataset.real;}});}
+const obs=new MutationObserver(()=>{if(balHidden)applyEye();});
+["walletBalance","walletBalance2"].forEach(id=>{const e=$x(id);if(e)obs.observe(e,{childList:true,characterData:true,subtree:true});});
+function toggleEye(){balHidden=!balHidden;localStorage.setItem("xerckson_hide_balance",balHidden?"1":"0");if(!balHidden&&typeof wallet==="function")wallet().catch(()=>{});applyEye();}
+if($x("eyeBtn"))$x("eyeBtn").onclick=toggleEye;
+if($x("eyeBtn2"))$x("eyeBtn2").onclick=toggleEye;
+setTimeout(applyEye,800);
+if(localStorage.getItem("xerckson_alert_seen")==="1"&&$x("alertBanner"))$x("alertBanner").style.display="none";
+if($x("alertClose"))$x("alertClose").onclick=()=>{localStorage.setItem("xerckson_alert_seen","1");$x("alertBanner").style.display="none";};
+if($x("changePassBtn"))$x("changePassBtn").onclick=async()=>{try{const cur=$x("curPass").value,np=$x("newPass").value;if(!cur||np.length<6)throw new Error("Enter current password and a new password of at least 6 characters.");await reauthenticateWithCredential(user,EmailAuthProvider.credential(user.email,cur));await updatePassword(user,np);$x("passMsg").textContent="Password changed successfully.";$x("curPass
+ <!-- DESIGN NA CIKI + BOTTOM NAV -->
+<style>
+body{background:#f4f5f7}
+.main{padding:14px 12px 92px;font-size:14px}
+.panel{border-radius:16px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.services{grid-template-columns:repeat(4,1fr);gap:9px}
+.service{padding:13px 4px;border-radius:15px;font-size:12px}
+.service .ico{font-size:22px}
+.service-form-slot{grid-column:1/-1;width:100%;margin:2px 0 8px;text-align:left}
+#xrkBottom{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#17191f;border-top:3px solid #e50924;display:grid;grid-template-columns:repeat(5,1fr)}
+#xrkBottom button{background:none;color:#cfd3da;padding:8px 2px;font-size:11px}
+#xrkBottom button span{display:block;font-size:19px}
+#xrkBottom button.active{color:#ff5268;font-weight:800}
+#xrkAvatar{width:46px;height:46px;border-radius:50%;background:#e50924;color:#fff;display:inline-grid;place-items:center;font-weight:900;font-size:20px;vertical-align:middle;margin-right:10px}
+@media(max-width:760px){.services{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+<script>
+(function(){
+var nav=document.createElement("div");nav.id="xrkBottom";
+nav.innerHTML=[["dashboard","⌂","Home"],["services","▦","Services"],["wallet","◈","Wallet"],["orders","▤","Orders"],["settings","⚙","Settings"]].map(function(x){return '<button data-go="'+x[0]+'"><span>'+x[1]+"</span>"+x[2]+"</button>";}).join("");
+document.body.appendChild(nav);
+nav.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var t=document.querySelector('.nav[data-page="'+b.dataset.go+'"]');if(t)t.click();});
+setInterval(function(){var active=document.querySelector(".page.active");if(!active)return;var name=active.id.replace("page-","");nav.querySelectorAll("button").forEach(function(b){b.classList.toggle("active",b.dataset.go===name);});},600);
+var h=document.querySelector("#page-dashboard h2");
+if(h&&!document.getElementById("xrkAvatar")){var av=document.createElement("span");av.id="xrkAvatar";av.textContent="X";h.prepend(av);}
+setInterval(function(){
+  var app=document.getElementById("appScreen");
+  var logged=app&&!app.classList.contains("hidden");
+  try{
+    localStorage.setItem("xrkLoggedIn",logged?"1":"0");
+    if(logged){
+      var n=document.getElementById("welcomeName").textContent.trim();
+      var em=document.getElementById("profileEmail").value.trim();
+      if(n&&n!=="Customer")localStorage.setItem("xrkName",n);
+      if(em)localStorage.setItem("xrkEmail",em);
+      var av=document.getElementById("xrkAvatar");
+      if(av&&n)av.textContent=n.charAt(0).toUpperCase();
+    }
+  }catch(e){}
+},1000);
+})();
+</script>
 
-async function wallet(){const d=await post({action:"getWallet"});$("walletBalance").textContent=money(d.balance);$("walletBalance2").textContent=money(d.balance);}
-$("refreshBtn").onclick=()=>wallet().catch(()=>{});$("refreshBtn2").onclick=()=>wallet().catch(()=>{});
+<!-- TOKEN + POST NA PATCHES -->
+<script>
+window._xrkToken=function(){
+  try{
+    for(var i=0;i<localStorage.length;i++){
+      var k=localStorage.key(i);
+      if(k&&k.indexOf("firebase:authUser:")===0){
+        var u=JSON.parse(localStorage.getItem(k));
+        if(u&&u.stsTokenManager&&u.stsTokenManager.accessToken)return u.stsTokenManager.accessToken;
+      }
+    }
+  }catch(e){}
+  return localStorage.getItem("xrkIdToken")||"";
+};
+window._xrkPost=async function(p){
+  var r=await fetch("https://script.google.com/macros/s/AKfycbw0Ei0jOR2vOP_JhZtNeCpbZ8Soe5jANSdpg4OSsARApaooYc2X2eGgiDRD9SN1_Xld/exec",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({},p,{idToken:window._xrkToken()}))});
+  var d=await r.json();
+  if(!d.success)throw new Error((d.message||"Request failed")+" ("+(d.error||"")+")");
+  return d;
+};
+window._xrkPinPost=async function(p){
+  var pin=prompt("Enter your 4-digit transaction PIN to continue.");
+  if(!pin)throw new Error("PIN cancelled.");
+  return window._xrkPost(Object.assign({},p,{pin:pin.trim()}));
+};
+</script>
 
-const SVC=[
-  ["📶","Buy Data","All networks","data"],
-  ["📱","Airtime","All networks","airtime"],
-  ["📺","Cable TV","DStv, GOtv, StarTimes","cable"],
-  ["💡","Electricity","Available","elec"],
-  ["🎓","Exam Pins","Available","exam"],
-  ["✉️","Bulk SMS","Available","sms"],
-  ["🎟️","Recharge PIN","Available","pin"],
-  ["🎁","Gift Voucher","Send a gift","voucher"]
-];
-const PANELS=["dataPanel","airtimePanel","cablePanel","svcPanel","morePanel","voucherPanel"];
-function openService(key,anchor){
-  showPage("services");
-  PANELS.forEach(id=>{const el=$(id);if(el)el.classList.add("hidden");});
-  if(key==="data"){$("dataPanel").classList.remove("hidden");if(anchor)anchor.after($("dataPanel"));}
-  else if(key==="airtime"){$("airtimePanel").classList.remove("hidden");if(anchor)anchor.after($("airtimePanel"));}
-  else if(key==="cable"){$("cablePanel").classList.remove("hidden");if(anchor)anchor.after($("cablePanel"));}
-  else if(key==="sms"){openSmsPanel(anchor);}
-  else if(key==="voucher"){openVoucherPanel(anchor);}
-  else{openExtraSvc(key,anchor);}
+<!-- BULK SMS + GIFT VOUCHER PANELS -->
+<script>
+(function(){
+function panel(id,title,html){
+  var d=document.createElement("div");d.className="panel hidden";d.id=id;
+  d.innerHTML="<h3>"+title+"</h3>"+html;
+  document.getElementById("page-services").appendChild(d);return d;
 }
-function renderServices(el){
-  el.innerHTML="";
-  SVC.forEach(s=>{
-    const b=document.createElement("button");b.className="service";b.type="button";
-    b.innerHTML='<span class="ico">'+s[0]+'</span><strong>'+s[1]+'</strong><small>'+s[2]+'</small>';
-    b.onclick=()=>openService(s[3],b);
+panel("smsFixPanel","Bulk SMS",
+'<div class="field"><label>Sender ID (max 11)</label><input id="smsSender" maxlength="11" placeholder="XERCKSON"></div>'+
+'<div class="field"><label>Phone numbers (comma or new line)</label><textarea id="smsNumbers" rows="3" style="width:100%;padding:13px;border:1px solid #cfd3da;border-radius:12px" placeholder="08031234567, 08061234567"></textarea></div>'+
+'<div class="field"><label>Message</label><textarea id="smsText" rows="4" style="width:100%;padding:13px;border:1px solid #cfd3da;border-radius:12px" placeholder="Rubuta sakonka"></textarea></div>'+
+'<button class="primary full" id="buySmsBtn">Send Bulk SMS</button><div class="status" id="smsMsg"></div>');
+panel("voucherPanel","Gift Voucher",
+'<div class="field"><label>Amount (NGN)</label><input id="vouAmount" type="number" min="100" placeholder="500"></div>'+
+'<button class="primary full" id="buyVouBtn">Buy Gift Voucher</button>'+
+'<div class="field"><label>Redeem code</label><input id="vouCode" placeholder="XRK-XXXXXX"></div>'+
+'<button class="secondary full" id="redeemVouBtn">Redeem Voucher</button><div class="status" id="vouMsg"></div>');
+document.getElementById("buySmsBtn").onclick=async function(){
+  var msg=document.getElementById("smsMsg");
+  var numbers=document.getElementById("smsNumbers").value.split(/[\s,;]+/).filter(Boolean);
+  if(!numbers.length){msg.textContent="Saka phone numbers.";return;}
+  if(!document.getElementById("smsText").value.trim()){msg.textContent="Rubuta message.";return;}
+  if(!confirm("Send SMS to "+numbers.length+" numbers?"))return;
+  this.disabled=true;msg.textContent="Processing, do not press again.";
+  try{
+    var d=await window._xrkPinPost({action:"buyBulkSms",senderId:document.getElementById("smsSender").value.trim()||"XERCKSON",numbers:numbers,message:document.getElementById("smsText").value.trim(),requestId:"XRK_"+Date.now()+"_"+Math.random().toString(36).slice(2,8).toUpperCase()});
+    msg.textContent="Status: "+(d.status||"SUCCESS")+"\nAmount: ₦"+Number(d.amount||0).toLocaleString();
+  }catch(e){msg.textContent=e.message;}
+  this.disabled=false;
+};
+document.getElementById("buyVouBtn").onclick=async function(){
+  var msg=document.getElementById("vouMsg");var amt=Number(document.getElementById("vouAmount").value);
+  if(!Number.isInteger(amt)||amt<100){msg.textContent="Amount daga ₦100 zuwa sama.";return;}
+  if(!confirm("Buy gift voucher of ₦"+amt.toLocaleString()+"?"))return;
+  this.disabled=true;msg.textContent="Processing...";
+  try{var d=await window._xrkPinPost({action:"buyVoucher",amount:amt,requestId:"XRK_"+Date.now()+"_"+Math.random().toString(36).slice(2,8).toUpperCase()});
+  msg.textContent="✅ Voucher code: "+(d.code||d.voucherCode||"")+"\nAmount: ₦"+amt.toLocaleString();}
+  catch(e){msg.textContent=e.message;}
+  this.disabled=false;
+};
+document.getElementById("redeemVouBtn").onclick=async function(){
+  var msg=document.getElementById("vouMsg");var code=document.getElementById("vouCode").value.trim();
+  if(!code){msg.textContent="Saka voucher code.";return;}
+  this.disabled=true;msg.textContent="Processing...";
+  try{var d=await window._xrkPost({action:"redeemVoucher",code:code});
+  msg.textContent="✅ "+(d.message||"Voucher redeemed.")+" ₦"+Number(d.amount||0).toLocaleString();}
+  catch(e){msg.textContent=e.message;}
+  this.disabled=false;
+};
+})();
+</script>
+
+<!-- SERVICES DUKA + STEP FLOW: SERVICE A GURINSA -->
+<script>
+(function(){
+var LIST=[
+["📶","Buy Data","Available","dataPanel"],["📱","Airtime","Available","airtimePanel"],
+["📺","Cable TV","Available","cablePanel"],["✉️","Bulk SMS","Available","smsFixPanel"],
+["🎁","Gift Voucher","Available","voucherPanel"],["💡","Electricity","Coming soon",""],
+["🎓","Exam Pins","Coming soon",""],["🎟️","Recharge PIN","Coming soon",""],
+["🔁","Airtime Swap","Coming soon",""],["🏦","Bank Transfer","Coming soon",""]];
+var PANELS=["dataPanel","airtimePanel","cablePanel","smsFixPanel","voucherPanel"];
+function openPanel(btn,id){
+  PANELS.forEach(function(x){var p=document.getElementById(x);if(p){p.classList.add("hidden");p.style.display="none";}});
+  var p=document.getElementById(id);if(!p)return;
+  p.classList.remove("hidden");p.classList.add("service-form-slot");p.style.display="block";
+  btn.after(p);p.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function build(el){
+  if(!el)return;el.innerHTML="";
+  LIST.forEach(function(s){
+    var b=document.createElement("button");b.className="service";b.type="button";
+    b.innerHTML='<span class="ico">'+s[0]+"</span><strong>"+s[1]+"</strong><small>"+s[2]+"</small>";
+    b.onclick=function(){
+      if(!s[3]){alert(s[1]+" coming soon.");return;}
+      openPanel(b,s[3]);
+    };
     el.appendChild(b);
   });
 }
-renderServices($("dashServices"));renderServices($("allServices"));
-
-function reqId(k){
-  let s=null;try{s=JSON.parse(localStorage.getItem(k));}catch(_){}
-  if(s&&Date.now()-s.at<900000)return s.id;
-  const id="XRK_"+Date.now()+"_"+Math.random().toString(36).slice(2,8).toUpperCase();
-  localStorage.setItem(k,JSON.stringify({id,at:Date.now()}));return id;
+build(document.getElementById("dashServices"));
+build(document.getElementById("allServices"));
+PANELS.forEach(function(x){var p=document.getElementById(x);if(p){p.classList.add("hidden");p.style.display="none";}});
+/* Step flow: network -> plan -> number -> buy */
+function reorder(panelId,ids){
+  var p=document.getElementById(panelId);if(!p)return;
+  ids.forEach(function(id){var e=document.getElementById(id);if(e)p.appendChild(e.closest(".field")||e);});
 }
-
-$("plansBtn").onclick=async()=>{
-  const net=$("dataNetwork").value;if(!net)return;
-  $("dataMsg").textContent="Loading...";
-  try{
-    const d=await post({action:"catalogue",networkId:net});
-    loadedPlans=d.plans||[];$("plans").innerHTML="";plan=null;$("buyDataBtn").disabled=true;
-    loadedPlans.forEach(p=>{
-      const b=document.createElement("button");b.className="plan-card";b.type="button";
-      b.innerHTML="<b>"+esc(p.name)+"</b><span>"+esc(p.dataType||"")+"</span><strong>"+money(p.amount)+"</strong>";
-      b.onclick=()=>{plan=p;$("buyDataBtn").disabled=false;document.querySelectorAll(".plan-card").forEach(x=>x.classList.remove("active"));b.classList.add("active");$("selectedPlan").textContent="Selected: "+p.name+" - "+money(p.amount);};
-      $("plans").appendChild(b);
-    });
-    $("dataMsg").textContent=loadedPlans.length+" plans loaded.";
-  }catch(e){$("dataMsg").textContent=e.message;}
-};
-$("dataNetwork").onchange=()=>{if($("dataNetwork").value)$("plansBtn").click();};
-
-$("buyDataBtn").onclick=async()=>{
-  if(!plan)return;
-  const phone=$("dataPhone").value.trim().replace(/\s/g,"");
-  if(!/^0\d{10}$/.test(phone)){$("dataMsg").textContent="Enter valid 11-digit number.";return;}
-  const id=reqId("d_"+user.uid+"_"+plan.code+"_"+phone);
-  $("dataMsg").textContent="Processing...";
-  try{
-    const d=await post({action:"purchase",networkId:$("dataNetwork").value,planCode:plan.code,phone,requestId:id,amount:plan.amount});
-    $("dataMsg").textContent="Status: "+d.status+" | ID: "+id;
-    wallet().catch(()=>{});
-  }catch(e){$("dataMsg").textContent=e.message;}
-};
-
-$("buyAirBtn").onclick=async()=>{
-  const phone=$("airPhone").value.trim().replace(/\s/g,"");const amount=Number($("airAmount").value);
-  if(!/^0\d{10}$/.test(phone)||amount<50||amount>1000){$("airMsg").textContent="Check phone/amount.";return;}
-  const id=reqId("a_"+user.uid+"_"+amount+"_"+phone);
-  try{const d=await post({action:"buyAirtime",networkId:$("airNetwork").value,amount,phone,requestId:id});$("airMsg").textContent="Status: "+d.status;wallet().catch(()=>{});}catch(e){$("airMsg").textContent=e.message;}
-};
-
-$("cablePlansBtn").onclick=async()=>{
-  const provider=$("cableProvider").value;if(!provider)return;
-  try{
-    const d=await post({action:"cableCatalogue",provider});
-    const list=(d.providers&&d.providers[provider])||d.packages||[];
-    $("cablePlans").innerHTML="";
-    list.forEach(p=>{const b=document.createElement("button");b.className="secondary plan";b.type="button";b.innerHTML="<span>"+esc(p.name)+"</span><b>"+money(p.amount)+"</b>";b.onclick=()=>{cablePlan=p;$("buyCableBtn").disabled=false;$("selectedCablePlan").textContent=p.name+" - "+money(p.amount);};$("cablePlans").appendChild(b);});
-  }catch(e){$("cableMsg").textContent=e.message;}
-};
-$("cableProvider").onchange=()=>{if($("cableProvider").value)$("cablePlansBtn").click();};
-$("buyCableBtn").onclick=async()=>{
-  if(!cablePlan)return;
-  const id=reqId("c_"+user.uid+"_"+cablePlan.code+"_"+$("cableSmartcard").value.trim());
-  try{const d=await post({action:"buyCable",provider:$("cableProvider").value,packageCode:cablePlan.code,smartcard:$("cableSmartcard").value.trim(),phone:$("cablePhone").value.trim(),requestId:id,amount:cablePlan.amount});$("cableMsg").textContent="Status: "+d.status;wallet().catch(()=>{});}catch(e){$("cableMsg").textContent=e.message;}
-};
-
-async function openExtraSvc(key,anchor){
-  const p=$("svcPanel");p.classList.remove("hidden");p.classList.add("service-form-slot");if(anchor)anchor.after(p);
-  $("svcTitle").textContent=key==="elec"?"Electricity":"Exam Pins";
-  $("svcBody").innerHTML='<div class="field"><label>Phone</label><input id="exPhone" placeholder="08031234567"></div><div class="field"><label>Reference / Meter</label><input id="exRef" placeholder="Meter or Exam"></div><div class="field"><label>Amount</label><input id="exAmt" type="number" value="500"></div><button class="primary full" id="exGo" type="button">Continue</button>';
-  $("exGo").onclick=async()=>{
-    const pin=prompt("Enter 4-digit PIN");if(!pin)return;
-    try{const d=await post({action:key==="elec"?"buyElectricity":"buyExam",phone:$("exPhone").value.trim(),amount:Number($("exAmt").value),pin:pin.trim(),requestId:reqId("ex_"+key)});$("svcMsg").textContent="Status: "+(d.status||"OK");}catch(e){$("svcMsg").textContent=e.message;}
-  };
-}
-
-function openSmsPanel(anchor){
-  let p=$("morePanel");p.classList.remove("hidden");p.classList.add("service-form-slot");if(anchor)anchor.after(p);
-  $("moreTitle").textContent="Bulk SMS";
-  $("moreBody").innerHTML='<div class="field"><label>Sender ID</label><input id="smsSender" maxlength="11" placeholder="XERCKSON"></div><div class="field"><label>Recipients</label><textarea id="smsTo" rows="3" placeholder="08031234567, 08061234567"></textarea></div><div class="field"><label>Message</label><textarea id="smsMsg" rows="3" placeholder="Type your message"></textarea></div><p class="muted" id="smsTotal"></p><button class="primary full" id="smsSendBtn" type="button">Send Bulk SMS</button>';
-  const upd=()=>{
-    const nums=$("smsTo").value.split(/[\s,;]+/).filter(n=>/^(\+?234|0)\d{10}$/.test(n));
-    const len=$("smsMsg").value.length;const pages=len<=160?1:Math.ceil(len/153);
-    $("smsTotal").textContent=nums.length+" recipient(s) • "+len+" chars • "+pages+" page(s) • Total: "+money(8*pages*nums.length);
-  };
-  $("smsTo").oninput=upd;$("smsMsg").oninput=upd;upd();
-  $("smsSendBtn").onclick=async()=>{
-    const pin=prompt("Enter 4-digit PIN");if(!pin)return;
-    try{const d=await post({action:"moreBuy",service:"sms",sender:$("smsSender").value.trim(),to:$("smsTo").value.trim(),msg:$("smsMsg").value.trim(),pin:pin.trim(),requestId:reqId("sms_"+user.uid)});$("moreMsg").textContent="Status: "+(d.status||"OK");wallet().catch(()=>{});}catch(e){$("moreMsg").textContent=e.message;}
-  };
-}
-
-function openVoucherPanel(anchor){
-  let p=$("voucherPanel");
-  if(!p){
-    p=document.createElement("div");p.className="panel";p.id="voucherPanel";
-    p.innerHTML='<h3>Gift Voucher</h3><div class="vTabs"><button id="vTabC" class="on" type="button">Create Gift</button><button id="vTabR" type="button">Redeem Gift</button></div><div id="vBoxC"><div class="field"><label>Amount (50-1000)</label><input id="vAmt" type="number" value="200"></div><div class="field"><label>Message</label><input id="vMsg" placeholder="Enjoy!"></div><button class="primary full" id="vCreateBtn" type="button">Create Gift Voucher</button></div><div id="vBoxR" class="hidden"><div class="field"><label>Code</label><input id="vCode" placeholder="XGS-XXXX"></div><div class="field"><label>Phone</label><input id="vPhone" placeholder="08031234567"></div><button class="primary full" id="vRedeemBtn" type="button">Redeem Now</button></div><div class="status" id="vStatus"></div>';
-    $("page-services").appendChild(p);
-    $("vTabC").onclick=()=>{$("vTabC").classList.add("on");$("vTabR").classList.remove("on");$("vBoxC").classList.remove("hidden");$("vBoxR").classList.add("hidden");};
-    $("vTabR").onclick=()=>{$("vTabR").classList.add("on");$("vTabC").classList.remove("on");$("vBoxR").classList.remove("hidden");$("vBoxC").classList.add("hidden");};
-    $("vCreateBtn").onclick=async()=>{const pin=prompt("Enter 4-digit PIN");if(!pin)return;try{const d=await post({action:"createVoucher",service:"airtime",networkId:"01",amount:Number($("vAmt").value),message:$("vMsg").value.trim(),pin:pin.trim(),requestId:reqId("v_"+user.uid)});$("vStatus").textContent="Code: "+(d.voucher&&d.voucher.code||"Created");wallet().catch(()=>{});}catch(e){$("vStatus").textContent=e.message;}};
-    $("vRedeemBtn").onclick=async()=>{try{const d=await post({action:"redeemVoucher",code:$("vCode").value.trim(),phone:$("vPhone").value.trim()});$("vStatus").textContent=d.message||"Redeemed";}catch(e){$("vStatus").textContent=e.message;}};
-  }
-  p.classList.remove("hidden");p.classList.add("service-form-slot");if(anchor)anchor.after(p);
-}
-
-async function loadOrders(){const d=await post({action:"myOrders"});const list=d.orders||[];$("ordersList").innerHTML=list.length?'<table class="tbl"><thead><tr><th>Date</th><th>Service</th><th>Amount</th><th>Status</th></tr></thead><tbody>'+list.map(o=>'<tr><td>'+esc(o.date)+'</td><td>'+esc(o.service)+'</td><td>'+money(o.amount)+'</td><td>'+esc(o.status)+'</td></tr>').join("")+'</tbody></table>':'<p class="muted">No orders yet.</p>';}
-async function loadTransactions(){const d=await post({action:"myTransactions"});const list=d.transactions||[];$("txList").innerHTML=list.length?'<table class="tbl"><thead><tr><th>Date</th><th>Type</th><th>Amount</th></tr></thead><tbody>'+list.map(t=>'<tr><td>'+esc(t.date)+'</td><td>'+esc(t.type)+'</td><td>'+money(t.amount)+'</td></tr>').join("")+'</tbody></table>':'<p class="muted">No transactions yet.</p>';}
-$("ordersRefreshBtn").onclick=()=>loadOrders().catch(()=>{});
-$("txRefreshBtn").onclick=()=>loadTransactions().catch(()=>{});
-
-async function checkAdmin(){
-  isAdmin=false;$("adminNav").classList.add("hidden");
-  try{const d=await post({action:"adminStats"});isAdmin=true;$("adminNav").classList.remove("hidden");$("adminTotalUsers").textContent=d.totalUsers;$("adminTotalBalance").textContent=money(d.totalWalletBalance);}catch(_){}
-}
-async function adminAdjust(sign){
-  const target=$("adminTarget").value.trim(),amt=Number($("adminAmount").value),reason=$("adminReason").value.trim();
-  if(!target||!amt||!reason)return;
-  try{const d=await post({action:"adminAdjustWallet",target,amount:sign*amt,reason,requestId:reqId("adm_"+target)});$("adminMsg").textContent="Updated. Balance: "+money(d.balanceAfter);wallet().catch(()=>{});}catch(e){$("adminMsg").textContent=e.message;}
-}
-$("adminCreditBtn").onclick=()=>adminAdjust(1);$("adminDebitBtn").onclick=()=>adminAdjust(-1);
-
-onAuthStateChanged(auth,u=>{
-  user=u;
-  $("authScreen").classList.toggle("hidden",!!u);
-  $("appScreen").classList.toggle("hidden",!u);
-  document.documentElement.classList.remove("xrk-wait");
-  if(u){
-    const n=u.displayName||u.email.split("@")[0];
-    $("welcomeName").textContent=n;$("xrkUser").textContent=n;$("xrkLockName").textContent=n;
-    $("profileName").value=u.displayName||"";$("profileEmail").value=u.email;$("profileVerified").value=u.emailVerified?"Verified":"Not verified";
-    try{localStorage.setItem("xrkLoggedIn","1");localStorage.setItem("xrkEmail",u.email);localStorage.setItem("xrkName",n);localStorage.setItem("xrkLastSeen",String(Date.now()));}catch(_){}
-    showPage("dashboard");wallet().catch(()=>{});checkAdmin();
-  }else{
-    isAdmin=false;$("adminNav").classList.add("hidden");
-  }
-});
-
-$("paystackBtn").onclick=()=>{
-  const amt=Number($("fundAmount").value);
-  if(!amt||amt<100)return $("fundMsg").textContent="Minimum ₦100.";
-  if(PAYSTACK_PUBLIC_KEY.indexOf("SAKA")>-1)return $("fundMsg").textContent="Use manual transfer until Paystack key is set.";
-  const ref="XRK_"+Date.now();fundingReference=ref;fundingAmount=amt;$("retryFundingBtn").disabled=false;
-  const h=PaystackPop.setup({key:PAYSTACK_PUBLIC_KEY,email:user.email,amount:amt*100,ref,currency:"NGN",callback:async r=>{await post({action:"verifyFunding",reference:r.reference,amount:amt});wallet().catch(()=>{});}});
-  h.openIframe();
-};
-$("retryFundingBtn").onclick=async()=>{if(!fundingReference)return;await post({action:"verifyFunding",reference:fundingReference,amount:fundingAmount});wallet().catch(()=>{});};
-
-// Eye toggle & Language
-let balHidden=localStorage.getItem("xerckson_hide_balance")==="1";
-function applyEye(){["walletBalance","walletBalance2"].forEach(id=>{const e=$(id);if(!e)return;if(balHidden){if(e.textContent!=="₦ ****")e.dataset.real=e.textContent;e.textContent="₦ ****";}else if(e.dataset.real)e.textContent=e.dataset.real;});}
-function toggleEye(){balHidden=!balHidden;localStorage.setItem("xerckson_hide_balance",balHidden?"1":"0");applyEye();}
-$("eyeBtn").onclick=toggleEye;$("eyeBtn2").onclick=toggleEye;
-
-const HA={"Buy Data":"Sayi Data","Airtime":"Airtime","Cable TV":"Cable TV","Electricity":"Wutar Lantarki","Exam Pins":"Exam Pins","Bulk SMS":"Bulk SMS","Recharge PIN":"Recharge PIN","Gift Voucher":"Gift Voucher","Home":"Gida","Wallet":"Wallet","Buy":"Saye","History":"Tarihi","Settings":"Settings","Logout":"Fita"};
-function applyLang(){
-  const lang=localStorage.getItem("xrkLang")||"en";
-  if(lang!=="ha")return;
-  document.querySelectorAll("#appScreen button,#appScreen .nav").forEach(el=>{
-    const t=el.textContent.trim();
-    if(HA[t])el.textContent=HA[t];
-  });
-}
-const menu=$("xrkSetMenu");
-const langBox=document.createElement("div");langBox.className="panel";langBox.innerHTML='<h3>Language</h3><select id="xrkLangSel"><option value="en">English</option><option value="ha">Hausa</option></select>';
-$("page-settings").insertBefore(langBox,$("page-settings").children[1]);
-$("xrkLangSel").value=localStorage.getItem("xrkLang")||"en";
-$("xrkLangSel").onchange=e=>{localStorage.setItem("xrkLang",e.target.value);location.reload();};
-
-[
-  ["verify","Verification",()=>showPage("profile")],
-  ["pin","Transaction PIN",()=>openSetPanel(2)],
-  ["password","Change Password",()=>openSetPanel(1)],
-  ["lang","Language",()=>openSetPanel(3)],
-  ["contact","Contact Us",()=>showPage("contact")],
-  ["about","About Us",()=>showPage("about")],
-  ["logout","Logout",doLogout]
-].forEach(([k,lbl,fn])=>{
-  const b=document.createElement("button");b.type="button";b.innerHTML=lbl+" <span>›</span>";b.onclick=fn;menu.appendChild(b);
-});
-function openSetPanel(idx){
-  const panels=$("page-settings").querySelectorAll(".panel");
-  panels.forEach((p,i)=>{if(i>0)p.classList.toggle("xrkShow",i===idx);});
-}
-applyLang();
-
-// Password & PIN actions
-$("changePassBtn").onclick=async()=>{
-  try{await reauthenticateWithCredential(user,EmailAuthProvider.credential(user.email,$("curPass").value));await updatePassword(user,$("newPass").value);$("passMsg").textContent="Password updated.";}catch(e){$("passMsg").textContent=e.message;}
-};
-$("setPinBtn").onclick=async()=>{
-  try{const d=await post({action:"setPin",currentPin:$("curPin").value.trim(),newPin:$("newPin").value.trim()});$("pinMsg").textContent=d.message||"PIN saved.";}catch(e){$("pinMsg").textContent=e.message;}
-};
-
-// Banner + Referral
-const dash=$("page-dashboard");
-const banner=document.createElement("div");banner.id="xrkBanner";banner.style.background="linear-gradient(120deg,#7b2ff7,#9d4edd)";banner.innerHTML='<b>Xerckson Global Service</b><div style="font-size:12px;opacity:.92">Fast data, airtime, cable TV &amp; gift vouchers</div>';
-dash.insertBefore(banner,$("dashServices"));
-
-// AI + Admin Handoff
-let adminMode=false,lastReply="";
-const msgs=$("gemMsgs");
-function addMsg(t,who){const d=document.createElement("div");d.className="gemM "+(who==="user"?"gemUser":"gemBot");d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
-$("gemBtn").onclick=()=>{const b=$("gemBox");b.style.display=b.style.display==="block"?"none":"block";if(!msgs.childElementCount)addMsg("Sannu! Tambaye ni game da data, funding, PIN ko order.","bot");};
-$("gemClose").onclick=()=>$("gemBox").style.display="none";
-$("xrkTalkAdmin").onclick=()=>{adminMode=!adminMode;$("xrkTalkAdmin").textContent=adminMode?"👤 Talking to Admin (tap for AI)":"👤 Talk to Admin";addMsg(adminMode?"An haɗa ka da Admin.":"An koma Xerckson AI.","bot");};
-$("gemForm").onsubmit=async e=>{
-  e.preventDefault();const q=$("gemInput").value.trim();if(!q)return;
-  addMsg(q,"user");$("gemInput").value="";
-  try{
-    const r=await post(adminMode?{action:"supportSend",message:q}:{action:"aiChat",message:q});
-    addMsg(r.reply||r.message||"Sent.","bot");
-  }catch(err){addMsg("Error: "+err.message,"bot");}
-};
-setInterval(async()=>{
-  if(!user||!adminMode)return;
-  try{const r=await post({action:"supportPoll"});if(r.adminReply&&r.adminReply!==lastReply){lastReply=r.adminReply;addMsg("Admin: "+r.adminReply,"bot");}}catch(_){}
-},8000);
-
-// Welcome Back Lock (5 minutes)
-const LOCK_MS=5*60*1000;
-const lock=$("xrkLock");
-function touch(){if(!lock.classList.contains("on"))try{localStorage.setItem("xrkLastSeen",String(Date.now()));}catch(_){}}
-function showLock(){if(!user)return;$("xrkLockPw").value="";$("xrkLockMsg").textContent="";lock.classList.add("on");}
-function hideLock(){lock.classList.remove("on");touch();}
-function checkLock(){
-  if(!user)return;
-  const last=Number(localStorage.getItem("xrkLastSeen")||0);
-  if(last&&(Date.now()-last)>=LOCK_MS)showLock();else touch();
-}
-document.addEventListener("visibilitychange",()=>{if(document.hidden)touch();else checkLock();});
-window.addEventListener("focus",checkLock);
-setInterval(()=>{if(!document.hidden)touch();},5000);
-
-$("xrkLockEye").onclick=()=>{const i=$("xrkLockPw");const p=i.type==="password";i.type=p?"text":"password";$("xrkLockEye").textContent=p?"👁":"🙈";};
-$("xrkLockForm").onsubmit=async e=>{
-  e.preventDefault();
-  const em=localStorage.getItem("xrkEmail")||(user&&user.email)||"";
-  try{
-    await reauthenticateWithCredential(user,EmailAuthProvider.credential(em,$("xrkLockPw").value));
-    hideLock();
-  }catch(_){$("xrkLockMsg").textContent="Password ba daidai ba ne.";}
-};
-function b64(buf){return btoa(String.fromCharCode.apply(null,new Uint8Array(buf)));}
-function unb64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;}
-async function enrollBio(email){
-  if(!window.PublicKeyCredential||!email)return false;
-  const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:"Xerckson Global Service"},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:email,displayName:email},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"},timeout:60000}});
-  localStorage.setItem("xrkBio_"+email,b64(c.rawId));return true;
-}
-$("xrkLockFinger").onclick=async()=>{
-  const em=localStorage.getItem("xrkEmail")||(user&&user.email)||"";
-  const saved=em?localStorage.getItem("xrkBio_"+em):"";
-  try{
-    if(!saved){await enrollBio(em);hideLock();return;}
-    await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:"public-key",id:unb64(saved)}],userVerification:"required",timeout:60000}});
-    hideLock();
-  }catch(_){$("xrkLockMsg").textContent="Fingerprint bai yi nasara ba. Saka password.";}
-};
-$("xrkLockForgot").onclick=()=>{lock.classList.remove("on");reset();};
-$("xrkLockOut").onclick=()=>{lock.classList.remove("on");doLogout();};
-const bioBtn=document.createElement("button");bioBtn.type="button";bioBtn.innerHTML="🫆 Fingerprint / Face ID <span>›</span>";
-bioBtn.onclick=async()=>{try{if(await enrollBio(user.email))alert("✅ Fingerprint enabled.");}catch(e){alert(e.message);}};
-menu.insertBefore(bioBtn,menu.lastChild);
+reorder("dataPanel",["dataNetwork","dataType","plansBtn","plans","selectedPlan","dataPhone","buyDataBtn","dataMsg","dataReceipt"]);
+reorder("airtimePanel",["airNetwork","airAmount","airPhone","buyAirBtn","airMsg","airReceipt"]);
+reorder("cablePanel",["cableProvider","cablePlansBtn","cablePlans","selectedCablePlan","cableSmartcard","cableVerifyMsg","cablePhone","buyCableBtn","cableMsg","cableReceipt"]);
+})();
 </script>
-</body>
-</html>
+
+<!-- LANGUAGE: ENGLISH DEFAULT, HAUSA A SETTINGS -->
+<script>
+(function(){
+var HA={"Dashboard":"Dashboard","Buy Services":"Sayi Services","My Wallet":"Wallet Dina","Wallet Transactions":"Transactions na Wallet","My Orders":"Orders Dina","Settings":"Settings","Contact Us":"Tuntube Mu","About Us":"Game Da Mu","Logout":"Fita","Our Services":"Services Dinmu","Wallet Balance":"Kudin Wallet","Available Balance":"Kudin da ke Akwai","Refresh":"Sabunta","Refresh Balance":"Sabunta Balance","Buy Data":"Sayi Data","Buy Airtime":"Sayi Airtime","Cable TV":"Cable TV","Phone Number":"Lambar Waya","Phone number":"Lambar Waya","Select Network":"Zabi Network","Load Plans":"Load Plans","Buy Now":"Saya Yanzu","Fund Wallet":"Saka Kudi a Wallet","My Profile":"Profile Dina","Change Password":"Canza Password","Transaction PIN":"PIN na Transaction"};
+var orig=new Map();
+function collect(){
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  var n;while(n=w.nextNode()){var k=n.textContent.trim();if(HA[k]&&!orig.has(n))orig.set(n,n.textContent);}
+}
+function apply(lang){
+  collect();
+  orig.forEach(function(en,node){
+    var k=en.trim();
+    node.textContent=lang==="ha"?en.replace(k,HA[k]):en;
+  });
+  try{localStorage.setItem("xrkLang",lang);}catch(e){}
+}
+var page=document.getElementById("page-settings");
+if(page){
+  var box=document.createElement("div");box.className="panel";
+  box.innerHTML='<h3>🌐 Language / Harshe</h3><div class="field"><label>App language</label><select id="xrkLangSel"><option value="en">English</option><option value="ha">Hausa</option></select></div>';
+  page.appendChild(box);
+  var sel=box.querySelector("#xrkLangSel");
+  sel.value=localStorage.getItem("xrkLang")||"en";
+  sel.onchange=function(){apply(sel.value);};
+  if(sel.value==="ha")setTimeout(function(){apply("ha");},800);
+}
+})();
+</script>
+
+<!-- GEMINI AI AGENT -->
+<script>
+(function(){
+var btn=document.createElement("button");btn.textContent="🤖";btn.title="Xerckson AI Agent";
+btn.style.cssText="position:fixed;right:16px;bottom:150px;z-index:999;background:#17191f;color:#fff;width:56px;height:56px;border-radius:50%;font-size:26px;box-shadow:0 4px 14px rgba(0,0,0,.35);border:2px solid #e50924";
+document.body.appendChild(btn);
+var box=document.createElement("div");
+box.style.cssText="position:fixed;right:12px;bottom:214px;z-index:999;width:min(92vw,360px);background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.3);overflow:hidden;display:none";
+box.innerHTML='<div style="background:#17191f;color:#fff;padding:13px 15px;font-weight:800">🤖 Xerckson AI Agent</div>'+
+'<div id="gemMsgs" style="height:280px;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px"></div>'+
+'<div style="display:flex;gap:8px;padding:10px;border-top:1px solid #eee"><input id="gemInput" placeholder="Tambayi komai..." style="flex:1;padding:11px;border:1px solid #cfd3da;border-radius:11px"><button id="gemSend" class="primary">Send</button></div>';
+document.body.appendChild(box);
+function add(text,me){
+  var d=document.createElement("div");d.textContent=text;
+  d.style.cssText="max-width:85%;padding:10px 12px;border-radius:14px;white-space:pre-wrap;"+(me?"align-self:flex-end;background:#e50924;color:#fff":"align-self:flex-start;background:#f0f1f4");
+  document.getElementById("gemMsgs").appendChild(d);
+  var m=document.getElementById("gemMsgs");m.scrollTop=m.scrollHeight;
+}
+add("Sannu! Ni ne Xerckson AI Agent. Tambaye ni game da data, airtime, cable TV, wallet ko PIN.",false);
+btn.onclick=function(){box.style.display=box.style.display==="none"?"block":"none";};
+async function send(){
+  var inp=document.getElementById("gemInput");var q=inp.value.trim();if(!q)return;
+  inp.value="";add(q,true);add("...",false);
+  var wait=document.getElementById("gemMsgs").lastChild;
+  try{
+    var d=await window._xrkPost({action:"geminiChat",message:q,prompt:q});
+    wait.textContent=d.reply||d.answer||d.text||"An karbi sakonka.";
+  }catch(e){wait.textContent="Yi hakuri, AI bai amsa ba yanzu: "+e.message+"\nWhatsApp: 08061217720";}
+}
+document.getElementById("gemSend").onclick=send;
+document.getElementById("gemInput").addEventListener("keydown",function(e){if(e.key==="Enter")send();});
+})();
+</script>
+
+<!-- WELCOME BACK LOCK: MINTUNA 5 + PASSWORD / FINGERPRINT -->
+<style>
+#xrkLock{position:fixed;inset:0;z-index:99999;background:#08090c;display:none;place-items:center;padding:20px}
+#xrkLock.on{display:grid}
+#xrkLock .box{width:min(100%,420px);background:#17191f;color:#fff;border:1px solid #333;border-top:4px solid #e50924;border-radius:24px;padding:30px 24px;text-align:center}
+#xrkLock input{width:100%;padding:14px;border-radius:12px;border:1px solid #444;background:#0b0c10;color:#fff;margin-top:14px}
+#xrkLock button{width:100%;margin-top:12px;padding:14px;border-radius:12px;border:0;font-weight:800}
+</style>
+<div id="xrkLock"><div class="box">
+<img src="logo.png" alt="Xerckson" style="width:88px;height:88px;border-radius:50%;object-fit:cover">
+<h2 style="margin:14px 0 4px">Welcome Back</h2>
+<p id="xrkLockName" style="color:#aeb2ba;margin:0">Customer</p>
+<input id="xrkLockPass" type="password" placeholder="Enter your password" autocomplete="current-password">
+<button id="xrkUnlockBtn" style="background:#e50924;color:#fff">UNLOCK</button>
+<button id="xrkBioBtn" style="background:#fff;color:#17191f">👆 Fingerprint / Face ID</button>
+<div id="xrkLockMsg" style="color:#ff9aa8;margin-top:12px;font-size:13px"></div>
+</div></div>
+<script>
+(function(){
+var FIVE=5*60*1000;
+var awayAt=Number(localStorage.getItem("xrkLastSeen")||0);
+var decided=false;
+function $(id){return document.getElementById(id);}
+function appVisible(){var a=$("appScreen");return a&&!a.classList.contains("hidden");}
+function locked(){return $("xrkLock").classList.contains("on");}
+function touch(){if(!locked())try{localStorage.setItem("xrkLastSeen",String(Date.now()));}catch(e){}}
+function showLock(){
+  var nm=localStorage.getItem("xrkName");
+  if(nm)$("xrkLockName").textContent=nm;
+  $("xrkLock").classList.add("on");
+}
+function decide(){
+  if(decided||!appVisible())return;
+  decided=true;
+  if(awayAt&&Date.now()-awayAt>=FIVE)showLock();else touch();
+}
+var t=setInterval(function(){decide();if(decided)clearInterval(t);},300);
+setInterval(function(){if(!document.hidden&&decided)touch();},5000);
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){awayAt=Date.now();try{localStorage.setItem("xrkLastSeen",String(awayAt));}catch(e){}}
+  else{decided=false;decide();}
+});
+window.addEventListener("pagehide",function(){try{localStorage.setItem("xrkLastSeen",String(Date.now()));}catch(e){}});
+function hideLock(){$("xrkLock").classList.remove("on");$("xrkLockPass").value="";$("xrkLockMsg").textContent="";touch();}
+$("xrkUnlockBtn").onclick=async function(){
+  var email=localStorage.getItem("xrkEmail")||"";
+  var pass=$("xrkLockPass").value;
+  if(!email){$("xrkLockMsg").textContent="Email ba a ajiye ba. Ka yi logout ka sake login.";return;}
+  if(!pass){$("xrkLockMsg").textContent="Saka password.";return;}
+  this.disabled=true;$("xrkLockMsg").textContent="Checking...";
+  try{
+    var r=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=AIzaSyDakYFb2TXWb-Qp4wTwEy0vq69eHYOANZ0",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email,password:pass,returnSecureToken:true})});
+    var d=await r.json();
+    if(!r.ok)throw new Error("Password ba daidai ba ne.");
+    if(d.idToken)try{localStorage.setItem("xrkIdToken",d.idToken);}catch(e){}
+    hideLock();
+  }catch(e){$("xrkLockMsg").textContent=e.message;}
+  this.disabled=false;
+};
+$("xrkLockPass").addEventListener("keydown",function(e){if(e.key==="Enter")$("xrkUnlockBtn").click();});
+/* Fingerprint: register a Settings, unlock a nan */
+var settings=document.getElementById("page-settings");
+if(settings){
+  var box=document.createElement("div");box.className="panel";
+  box.innerHTML='<h3>👆 Fingerprint / Face ID</h3><p class="muted">Register fingerprint domin bude Welcome Back lock ba tare da password ba.</p><button class="primary" id="xrkBioReg">Register Fingerprint</button><div class="status" id="xrkBioMsg"></div>';
+  settings.appendChild(box);
+  box.querySelector("#xrkBioReg").onclick=async function(){
+    var msg=box.querySelector("#xrkBioMsg");
+    try{
+      if(!window.PublicKeyCredential)throw new Error("Wannan waya/browser ba ta goyon bayan fingerprint ba.");
+      var cred=await navigator.credentials.create({publicKey:{
+        challenge:crypto.getRandomValues(new Uint8Array(32)),
+        rp:{name:"Xerckson Global Service"},
+        user:{id:crypto.getRandomValues(new Uint8Array(16)),name:localStorage.getItem("xrkEmail")||"customer",displayName:localStorage.getItem("xrkName")||"Customer"},
+        pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],
+        authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"},
+        timeout:60000
+      }});
+      var id=btoa(String.fromCharCode.apply(null,new Uint8Array(cred.rawId)));
+      localStorage.setItem("xrkBioId",id);
+      msg.textContent="✅ Fingerprint ya yi register.";
+    }catch(e){msg.textContent=e.message;}
+  };
+}
+$("xrkBioBtn").onclick=async function(){
+  var saved=localStorage.getItem("xrkBioId");
+  if(!saved){$("xrkLockMsg").textContent="Ba ka yi register fingerprint ba. Bude da password, sannan Settings > Fingerprint.";return;}
+  try{
+    var raw=Uint8Array.from(atob(saved),function(c){return c.charCodeAt(0);});
+    await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:"public-key",id:raw}],userVerification:"required",timeout:60000}});
+    hideLock();
+  }catch(e){$("xrkLockMsg").textContent="Fingerprint bai bude ba. Yi amfani da password.";}
+};
+})();
+</script>
+</body></html>                                                                                                                                                                                                                                                                                                                                                                                                                   
