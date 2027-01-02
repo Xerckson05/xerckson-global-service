@@ -2982,5 +2982,250 @@ setInterval(buildHistory,900);
   });
 })();
 </script>
-<!-- END SAKE KULLEWA -->
+<!-- END SAKE KULLEWA --><!-- XERCKSON GIFT VOUCHER + REQUEST + SETTINGS KARIN -->
+<style>
+#voucherPanel{grid-column:1/-1}
+#voucherPanel .vTabs{display:flex;gap:8px;margin:10px 0}
+#voucherPanel .vTabs button{flex:1;padding:11px;border:0;border-radius:12px;background:#f0f1f4;font-weight:800}
+#voucherPanel .vTabs button.on{background:#d9001f;color:#fff}
+.vCode{font-size:24px;font-weight:900;letter-spacing:2px;color:#d9001f;text-align:center;
+ background:#fff4f5;border:1px dashed #d9001f;border-radius:14px;padding:14px;margin:10px 0}
+.vRow{background:#f7f7f9;border-radius:12px;padding:11px;margin:7px 0;font-size:13px}
+</style>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){
+ return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function money(v){return "₦"+Number(v||0).toLocaleString("en-NG",
+ {minimumFractionDigits:2,maximumFractionDigits:2});}
+var NET={"01":"MTN","04":"【entity-Airtel¦canonical_name=Airtel】","02":"Glo","03":"T2 (9mobile)"};
+var plans=[],selPlan=null,mode="data";
+
+/* ---------- panel ---------- */
+function buildPanel(){
+ if($("voucherPanel"))return $("voucherPanel");
+ var p=document.createElement("div");
+ p.className="panel hidden";p.id="voucherPanel";
+ p.innerHTML=
+ '<h3>🎁 Gift Voucher</h3>'+
+ '<p class="muted">Buy data/airtime as a gift. You pay once from wallet, '+
+ 'receiver redeems it to any number. Code expires in 30 days.</p>'+
+ '<div class="vTabs"><button id="vTabCreate" class="on">Create Gift</button>'+
+ '<button id="vTabRedeem">Redeem Gift</button>'+
+ '<button id="vTabMine">My Gifts</button></div>'+
+ '<div id="vCreate">'+
+  '<div class="vTabs"><button id="vModeData" class="on">Data Gift</button>'+
+  '<button id="vModeAir">Airtime Gift</button></div>'+
+  '<div class="field"><label>Network</label><select id="vNet">'+
+  '<option value="">— Zabi Network —</option>'+
+  '<option value="01">MTN</option><option value="04">【entity-Airtel¦canonical_name=Airtel】</option>'+
+  '<option value="02">Glo</option><option value="03">T2 (9mobile)</option></select></div>'+
+  '<div id="vDataBox"><div class="field"><label>Plan</label>'+
+  '<select id="vPlan"><option value="">Select network first</option></select></div></div>'+
+  '<div id="vAirBox" style="display:none"><div class="field"><label>Amount (50 - 1000)</label>'+
+  '<input id="vAmt" type="number" min="50" max="1000" placeholder="200"></div></div>'+
+  '<div class="field"><label>Gift message (optional)</label>'+
+  '<input id="vMsg" maxlength="120" placeholder="Happy birthday!"></div>'+
+  '<button class="primary full" id="vCreateBtn">Create Gift Voucher</button>'+
+ '</div>'+
+ '<div id="vRedeem" style="display:none">'+
+  '<div class="field"><label>Voucher code</label>'+
+  '<input id="vCode" placeholder="XGS-XXXX-XXXX" style="text-transform:uppercase"></div>'+
+  '<button class="secondary full" id="vInfoBtn">Check Gift</button>'+
+  '<div id="vInfo" style="margin:10px 0"></div>'+
+  '<div class="field"><label>Phone number to receive it</label>'+
+  '<input id="vPhone" type="tel" maxlength="11" placeholder="08031234567"></div>'+
+  '<button class="primary full" id="vRedeemBtn">Redeem Now</button>'+
+ '</div>'+
+ '<div id="vMine" style="display:none"><div id="vMineList">Loading...</div></div>'+
+ '<div class="status" id="vStatus"></div><div id="vResult"></div>';
+ var page=$("page-services"); if(page)page.appendChild(p);
+ wire(p); return p;
+}
+function tab(name){
+ ["Create","Redeem","Mine"].forEach(function(n){
+  $("v"+n).style.display=n===name?"":"none";
+  $("vTab"+n).className=n===name?"on":"";
+ });
+ $("vStatus").textContent="";$("vResult").innerHTML="";
+ if(name==="Mine")loadMine();
+}
+function wire(p){
+ $("vTabCreate").onclick=function(){tab("Create");};
+ $("vTabRedeem").onclick=function(){tab("Redeem");};
+ $("vTabMine").onclick=function(){tab("Mine");};
+ $("vModeData").onclick=function(){mode="data";
+  $("vModeData").className="on";$("vModeAir").className="";
+  $("vDataBox").style.display="";$("vAirBox").style.display="none";};
+ $("vModeAir").onclick=function(){mode="airtime";
+  $("vModeAir").className="on";$("vModeData").className="";
+  $("vAirBox").style.display="";$("vDataBox").style.display="none";};
+ $("vNet").onchange=async function(){
+  selPlan=null;plans=[];
+  if(!$("vNet").value||mode!=="data")return;
+  $("vPlan").innerHTML='<option value="">Loading plans...</option>';
+  try{
+   var d=await window._geminiPost({action:"catalogue",networkId:$("vNet").value});
+   plans=d.plans||[];
+   $("vPlan").innerHTML='<option value="">— Zabi Plan —</option>'+
+    plans.map(function(x,i){
+     return '<option value="'+i+'">'+esc(x.name)+" — "+money(x.amount)+'</option>';
+    }).join("");
+  }catch(e){$("vStatus").textContent=e.message;}
+ };
+ $("vPlan").onchange=function(){
+  selPlan=plans[Number($("vPlan").value)]||null;};
+ $("vCreateBtn").onclick=createVoucher;
+ $("vInfoBtn").onclick=checkVoucher;
+ $("vRedeemBtn").onclick=redeemVoucher;
+}
+async function createVoucher(){
+ var net=$("vNet").value;
+ if(!net){$("vStatus").textContent="Zabi network tukuna.";return;}
+ var payload={action:"createVoucher",service:mode,networkId:net,
+  message:$("vMsg").value.trim(),
+  requestId:"XRK_"+Date.now()+"_"+Math.random().toString(36).slice(2,9).toUpperCase()};
+ if(mode==="data"){
+  if(!selPlan){$("vStatus").textContent="Zabi plan tukuna.";return;}
+  payload.planCode=selPlan.code;
+ }else{
+  var amt=Number($("vAmt").value);
+  if(!Number.isInteger(amt)||amt<50||amt>1000){
+   $("vStatus").textContent="Amount daga 50 zuwa 1000.";return;}
+  payload.amount=amt;
+ }
+ var label=mode==="data"?selPlan.name:("Airtime "+money(payload.amount));
+ if(!confirm("Create "+NET[net]+" "+label+" gift voucher? Wallet dinka za a cire."))return;
+ var pin=prompt("Enter your 4-digit transaction PIN to continue.");
+ if(!pin)return; payload.pin=pin.trim();
+ $("vStatus").textContent="Creating voucher, do not press again...";
+ try{
+  var r=await window._geminiPost(payload),v=r.voucher;
+  var link=location.origin+location.pathname+"?gift="+encodeURIComponent(v.code);
+  var share="🎁 I sent you "+v.planName+" ("+NET[v.networkId]+") from "+
+   "Xerckson Global Service!\n"+(v.message?v.message+"\n":"")+
+   "Open this link, login, and redeem it to your number:\n"+link+
+   "\nCode: "+v.code;
+  $("vStatus").textContent="✅ Gift voucher created!";
+  $("vResult").innerHTML='<div class="vCode">'+esc(v.code)+'</div>'+
+   '<p class="muted" style="text-align:center">'+esc(v.planName)+" • "+
+   money(v.amount)+" • expires "+esc(String(v.expiresAt).slice(0,10))+'</p>'+
+   '<button class="primary full" id="vCopy">Copy Gift Link</button>'+
+   '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text='+
+   encodeURIComponent(share)+'">Send Gift on 【entity-WhatsApp¦canonical_name=WhatsApp】</a>';
+  $("vCopy").onclick=function(){
+   navigator.clipboard.writeText(share);
+   $("vStatus").textContent="✅ Gift link copied";};
+ }catch(e){$("vStatus").textContent=e.message;}
+}
+async function checkVoucher(){
+ var code=$("vCode").value.trim().toUpperCase();
+ if(!code){$("vStatus").textContent="Saka voucher code.";return;}
+ $("vStatus").textContent="Checking...";
+ try{
+  var r=await window._geminiPost({action:"voucherInfo",code:code}),v=r.voucher;
+  $("vStatus").textContent="";
+  $("vInfo").innerHTML='<div class="vRow"><b>'+esc(v.planName)+'</b> ('+
+   esc(NET[v.networkId]||"")+')<br>'+money(v.amount)+" • Status: <b>"+
+   esc(v.status)+"</b>"+(v.message?"<br>💬 "+esc(v.message):"")+"</div>";
+ }catch(e){$("vStatus").textContent=e.message;$("vInfo").innerHTML="";}
+}
+async function redeemVoucher(){
+ var code=$("vCode").value.trim().toUpperCase();
+ var phone=$("vPhone").value.trim();
+ if(!code){$("vStatus").textContent="Saka voucher code.";return;}
+ if(!/^0\d{10}$/.test(phone)){
+  $("vStatus").textContent="Enter valid 11-digit number.";return;}
+ if(!confirm("Redeem this gift to "+phone+"?"))return;
+ $("vStatus").textContent="Redeeming, do not press again...";
+ try{
+  var r=await window._geminiPost({action:"redeemVoucher",code:code,phone:phone});
+  $("vStatus").textContent=(r.status==="REDEEMED"?"✅ ":"⏳ ")+
+   (r.message||r.status)+"\n"+r.planName+" → "+r.phone;
+ }catch(e){$("vStatus").textContent=e.message;}
+}
+async function loadMine(){
+ $("vMineList").textContent="Loading...";
+ try{
+  var r=await window._geminiPost({action:"myVouchers"});
+  var list=r.vouchers||[];
+  $("vMineList").innerHTML=list.length?list.map(function(v){
+   return '<div class="vRow"><b>'+esc(v.code)+"</b> • "+esc(v.planName)+
+    "<br>"+money(v.amount)+" • <b>"+esc(v.status)+"</b> • expires "+
+    esc(String(v.expiresAt).slice(0,10))+"</div>";
+  }).join(""):'<p class="muted">Babu gift voucher tukuna.</p>';
+ }catch(e){$("vMineList").textContent=e.message;}
+}
+
+/* ---------- budewa a gurin card din ---------- */
+function openVoucher(which){
+ var nav=document.querySelector('.nav[data-page="services"]');
+ if(nav)nav.click();
+ var p=buildPanel();
+ ["dataPanel","airtimePanel","cablePanel","svcPanel","morePanel"]
+  .forEach(function(id){var el=$(id);if(el)el.style.display="none";});
+ p.classList.remove("hidden");p.style.display="block";
+ var anchor=null;
+ document.querySelectorAll("#allServices .service").forEach(function(b){
+  if(b.textContent.indexOf("Gift Voucher")>-1)anchor=b;});
+ if(anchor)anchor.after(p);
+ tab(which||"Create");
+ setTimeout(function(){p.scrollIntoView({behavior:"smooth",block:"start"});},120);
+}
+window._openVoucher=openVoucher;
+
+function addButtons(){
+ ["dashServices","allServices"].forEach(function(gid){
+  var g=$(gid);if(!g||g.dataset.voucher)return;
+  g.dataset.voucher="1";
+  var b=document.createElement("button");
+  b.className="service";b.type="button";
+  b.innerHTML='<span class="ico">🎁</span><strong>Gift Voucher</strong><small>Send a gift</small>';
+  b.onclick=function(){openVoucher("Create");};
+  var giftCard=null;
+  g.querySelectorAll(".service").forEach(function(x){
+   if(x.textContent.indexOf("Gift Card")>-1)giftCard=x;});
+  if(giftCard)giftCard.after(b);else g.appendChild(b);
+ });
+}
+addButtons();setInterval(addButtons,1000);
+
+/* ---------- link din gift: ?gift=CODE ---------- */
+var gift=new URLSearchParams(location.search).get("gift");
+if(gift){
+ var wait=setInterval(function(){
+  if(!window._xToken)return;
+  clearInterval(wait);
+  openVoucher("Redeem");
+  $("vCode").value=gift.trim().toUpperCase();
+  checkVoucher();
+ },600);
+}
+
+/* ---------- Settings: karawa kawai, ba a cire komai ba ---------- */
+function settingsExtra(){
+ var m=$("xrkSetMenu");if(!m||m.dataset.voucher)return;
+ m.dataset.voucher="1";
+ function item(html,fn,before){
+  var b=document.createElement("button");b.innerHTML=html;
+  b.onclick=fn;
+  var ref=before?m.querySelector('[data-a="'+before+'"]'):null;
+  if(ref)m.insertBefore(b,ref);else m.appendChild(b);
+ }
+ item('🎁 Gift Voucher <span>›</span>',function(){openVoucher("Create");},"contact");
+ item('🎟️ My Gift Vouchers <span>›</span>',function(){openVoucher("Mine");},"contact");
+ item('🙈 Hide / Show Balance <span>›</span>',function(){
+  var e=$("eyeBtn");if(e)e.click();},"contact");
+ item('📤 Share App <span>›</span>',function(){
+  var txt="Buy cheap data & airtime on Xerckson Global Service: "+
+   location.origin+location.pathname;
+  if(navigator.share)navigator.share({title:"XGS DATA",text:txt});
+  else{navigator.clipboard.writeText(txt);alert("✅ App link copied");}
+ },"contact");
+}
+settingsExtra();setInterval(settingsExtra,1000);
+})();
+</script>
+<!-- END GIFT VOUCHER + SETTINGS KARIN -->
 </body></html>
