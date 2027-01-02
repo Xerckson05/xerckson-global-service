@@ -952,6 +952,33 @@ btn.onclick=function(){if(deferred){deferred.prompt();deferred.userChoice.then(f
 later.onclick=function(){localStorage.setItem('xrkInstallLater',Date.now());box.style.display='none';};
 window.addEventListener('appinstalled',function(){localStorage.setItem('xrkInstallDone','1');box.style.display='none';});
 })();</script>
+<div id="xrkInstall2" style="display:none;position:fixed;left:12px;right:12px;bottom:84px;z-index:999998;background:#111;color:#fff;border-radius:16px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.45)">
+<div style="font-weight:800;font-size:15px">📲 Install Xerckson App</div>
+<div style="font-size:12px;opacity:.85;margin-top:4px">Saka app din a wayarka domin saurin shiga.</div>
+<div style="display:flex;gap:10px;margin-top:12px"><button id="xrkInstall2Btn" style="flex:1;background:#e50914;color:#fff;border:0;border-radius:12px;padding:12px;font-weight:800">Install</button>
+<button id="xrkInstall2Later" style="flex:1;background:#26262b;color:#fff;border:0;border-radius:12px;padding:12px;font-weight:700">Later</button></div></div>
+<script>(function(){
+var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__xrkDeferred=e;});
+function doInstall(){
+ if(standalone){alert('App din ya riga ya install a wayarka.');return;}
+ if(window.__xrkDeferred){window.__xrkDeferred.prompt();window.__xrkDeferred.userChoice.then(function(){window.__xrkDeferred=null;});return;}
+ alert(/iphone|ipad|ipod/i.test(navigator.userAgent)?'Danna Share, sannan Add to Home Screen.':'Danna digo uku a saman Chrome, sannan Install app.');
+}
+var box=document.getElementById('xrkInstall2');
+if(!standalone && !sessionStorage.getItem('xrkLater2'))setTimeout(function(){box.style.display='block';},2000);
+document.getElementById('xrkInstall2Btn').onclick=function(){box.style.display='none';doInstall();};
+document.getElementById('xrkInstall2Later').onclick=function(){sessionStorage.setItem('xrkLater2','1');box.style.display='none';};
+function addBtn(){
+ var m=document.getElementById('xrkSetMenu'); if(!m||document.getElementById('xrkInstallSet'))return;
+ var b=document.createElement('button'); b.id='xrkInstallSet'; b.type='button';
+ b.innerHTML=standalone?'📲 App Installed <span>✓</span>':'📲 Install App <span>›</span>';
+ var logout=m.querySelector('[data-a="logout"]');
+ if(logout)m.insertBefore(b,logout); else m.appendChild(b);
+ b.onclick=doInstall;
+}
+setInterval(addBtn,700); addBtn();
+})();</script>
 </body> -->
 <style>
 body{background:#08090c;color:#fff;font-size:13px}
