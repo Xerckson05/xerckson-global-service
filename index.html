@@ -51,7 +51,7 @@ h1{text-align:center;font-size:22px}.tabs{display:flex;gap:8px;margin:20px 0}.ta
 .tbl th{background:#f7f8fa;font-weight:700}.badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef0f4}  
 .badge.ok{background:#dcfce7;color:#166534}.badge.fail{background:#fee2e2;color:#991b1b}.badge.pend{background:#fef3c7;color:#92400e}  
 .row-inline{display:flex;gap:8px;flex-wrap:wrap}.row-inline input{flex:1;min-width:180px}  
-@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.side{display:none}.side.open{display:block;position:fixed;z-index:9;top:66px;bottom:0;width:250px}.grid{grid-template-columns:repeat(2,1fr)}.services{grid-template-columns:repeat(2,1fr)}.tbl{display:block;overflow-x:auto}}  /* XERCKSON premium sign-in visual system */
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr)}.side{display:none}.side.open{display:block;position:fixed;z-index:9;top:66px;bottom:0;width:250px}.grid{grid-template-columns:repeat(2,1fr)}.services{grid-template-columns:repeat(2,1fr)}.tbl{display:block;overflow-x:auto}}
 .auth{
 position:relative;isolation:isolate;overflow:hidden;min-height:100vh;min-height:100svh;
 display:grid;place-items:center;padding:28px 18px;
@@ -733,13 +733,11 @@ if($x("setRefBtn"))$x("setRefBtn").onclick=async()=>{try{
  const d=await post({action:"setReferral",agentCode:$x("refCode").value.trim()});  
  $x("agentMsg").textContent=d.message;loadAgent();  
 }catch(e){$x("agentMsg").textContent=e.message;}};  
-// Manual funding gate  
 const mw=$x("manualWhatsApp");  
 if(mw)mw.addEventListener("click",async e=>{  
  const s=sec||await loadSec();  
  if(s&&!s.verified){e.preventDefault();alert("Verify your account first: My Profile > Account Verification. Sannan manual funding zai bude.");}  
 },true);  
-// Admin commission approve box  
 const adminPage=$x("page-admin");  
 if(adminPage){const box=document.createElement("div");box.className="panel";  
  box.innerHTML='<h3>Agent Commission</h3><div class="field"><label>Purchase Request ID</label><input id="commReq" placeholder="REQ-..."></div><button class="primary" id="approveCommBtn">Approve Commission</button><div class="status" id="commMsg"></div>';  
@@ -1014,7 +1012,7 @@ setTimeout(function(){
 var HA={
 "Dashboard":"Dashboard","Buy Services":"Saye","My Wallet":"Wallet Dina","Wallet Transactions":"Ma'amalolin Wallet","My Orders":"Orders Dina","Referral & Commission":"Referral da Commission","Profile":"Profile","Settings":"Settings","Admin":"Admin","Logout":"Fita","Welcome":"Barka da zuwa","Notification":"Sanarwa","Wallet Balance":"Kudin Wallet","Refresh":"Sabunta","Transactions":"Ma'amaloli","Recent ledger":"Na baya-bayan nan","Orders":"Orders","Recent orders":"Orders na baya-bayan nan","Referral":"Referral","Coming soon":"Nan gaba","Coming Soon":"Nan Gaba","Our Services":"Services Dinmu","Buy Data":"Sayi Data","All networks":"Duk networks","Airtime":"Airtime","Cable TV":"Cable TV","Electricity":"Wutar Lantarki","Exam Pins":"Exam Pins","Bulk SMS":"Bulk SMS","Recharge PIN":"Recharge PIN","Airtime Swap":"Musayar Airtime","Home":"Gida","Wallet":"Wallet","Buy":"Saye","History":"Tarihi",
 "Select Network":"Zabi Network","Select Provider":"Zabi Provider","Select Plan":"Zabi Plan","Phone Number":"Lambar Waya","Enter phone number":"Sa lambar waya","Buy Now":"Saye Yanzu","Load Plans":"Kawo Plans","Verify":"Tabbatar","Smartcard / IUC Number":"Lambar Smartcard / IUC","Enter amount":"Sa adadi","Amount":"Adadi","Fund Wallet":"Cika Wallet","Manual Funding":"Cikawa da Hannu","Pay with Paystack":"Biya da Paystack","Get Virtual Account":"Sami Virtual Account",
-"Change Password":"Canza Password","Current password":"Password na yanzu","New password":"Sabon password","Reset password by email":"Sake password ta email","Transaction PIN":"PIN na Saye","PIN is required for every purchase.":"Ana bukatar PIN a duk saye.","Current PIN (leave empty if setting for the first time)":"PIN na yu (ka bar shi fanko idan farko ne)","New PIN":"Sabon PIN","Set PIN":"Sa PIN","Reset PIN":"Sake PIN",
+"Change Password":"Canza Password","Current password":"Password na yanzu","New password":"Sabon password","Reset password by email":"Sake password ta email","Transaction PIN":"PIN na Saye","PIN is required for every purchase.":"Ana bukatar PIN a duk saye.","Current PIN (leave empty if setting for the first time)":"PIN na yanzu (ka bar shi fanko idan farko ne)","New PIN":"Sabon PIN","Set PIN":"Sa PIN","Reset PIN":"Sake PIN",
 "Language":"Harshe","English":"Turanci (English)","Hausa":"Hausa","Choose app language. English is the default.":"Zabi harshen app. Turanci ne na asali.",
 "Contact Us":"Tuntube Mu","About Us":"Game da Mu","Support":"Taimako","Live Chat":"Live Chat","Become an Agent":"Zama Agent","Copy":"Kwafa","Submit Verification":"Tura Tabbatarwa","Verified":"An Tabbatar","Not verified":"Ba a tabbatar ba","Full name":"Cikakken suna","Email":"Email","Phone (optional)":"Waya (idan kana so)","Password":"Password","Login":"Shiga","Create Account":"Bude Account","Forgot password?":"Ka manta password?","Login to Account":"Shiga Account"
 };
@@ -1931,10 +1929,10 @@ addBioSetting();setInterval(addBioSetting,1000);
 </script>
 
 <!-- BULK SMS FIX: kada ya koma Coming Soon -->
+<style>#smsFixPanel{grid-column:1/-1!important;width:100%!important;max-width:100%!important}</style>
 <script>
 (function(){
 function $(id){return document.getElementById(id);}
-function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function money(v){return "₦"+Number(v||0).toLocaleString("en-NG",{minimumFractionDigits:2,maximumFractionDigits:2});}
 function openSmsFallback(){
   var page=$("page-services");if(!page)return;
