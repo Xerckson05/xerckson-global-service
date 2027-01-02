@@ -3315,5 +3315,60 @@ settingsExtra();setInterval(settingsExtra,1000);
   document.addEventListener('DOMContentLoaded',fixLabels);
   setInterval(fixLabels,800);
 })();
+</script><script>
+(function(){
+  var KEY='xrkUnlockedUntil';
+  function unlocked(){return Number(localStorage.getItem(KEY)||0)>Date.now();}
+
+  var css=document.createElement('style');
+  css.textContent=
+  '.xrk-main-lock{background:radial-gradient(circle at 50% 0,#4a0000 0,#0a0a0a 45%)!important;display:flex!important;align-items:flex-start!important;justify-content:center!important;padding-top:9vh!important}'+
+  '.xrk-main-lock>div,.xrk-main-lock>section{background:transparent!important;border:0!important;box-shadow:none!important;width:100%!important;max-width:430px!important;padding:0 28px!important;text-align:center!important}'+
+  '.xrk-main-lock h1,.xrk-main-lock h2,.xrk-main-lock h3{color:#fff!important;font-size:38px!important;margin:22px 0 8px!important}'+
+  '.xrk-main-lock p{color:#bbb!important}'+
+  '.xrk-main-lock input{background:#111!important;color:#fff!important;border:1px solid #333!important;border-radius:18px!important;height:64px!important;text-align:center!important;letter-spacing:8px!important;margin-top:28px!important}'+
+  '.xrk-main-lock button{background:linear-gradient(90deg,#e10600,#8f0000)!important;color:#fff!important;border:0!important;border-radius:18px!important;height:62px!important;width:100%!important;font-weight:800!important;margin-top:22px!important}';
+  document.head.appendChild(css);
+
+  function findBlack(){
+    var found=null;
+    document.querySelectorAll('div,section').forEach(function(el){
+      var t=el.textContent||'';
+      if(!found && t.indexOf('SECURE ACCESS')>-1 && t.indexOf('UNLOCK ACCOUNT')>-1) found=el;
+    });
+    if(!found) return null;
+    var box=found;
+    while(box.parentElement && box.parentElement!==document.body){
+      if(box.getBoundingClientRect().height>=window.innerHeight*0.9) break;
+      box=box.parentElement;
+    }
+    return box;
+  }
+
+  function fix(){
+    var sample=document.getElementById('xrkLock');
+    if(sample) sample.style.setProperty('display','none','important');
+
+    var black=findBlack();
+    if(!black) return;
+    black.classList.add('xrk-main-lock');
+
+    black.querySelectorAll('*').forEach(function(el){
+      if(el.children.length) return;
+      var t=(el.textContent||'').trim();
+      if(t==='SECURE ACCESS') el.style.display='none';
+      if(t==='XERCKSON') el.textContent='Welcome Back';
+      if(t==='GLOBAL SERVICE'){el.textContent='XERCKSON GLOBAL SERVICE';el.style.setProperty('color','#e10600','important');}
+      if(t==='UNLOCK ACCOUNT →' || t==='UNLOCK ACCOUNT') el.textContent='SIGN IN';
+    });
+
+    if(unlocked()){
+      black.style.setProperty('display','none','important');
+    }else if(getComputedStyle(black).display==='none'){
+      localStorage.setItem(KEY,String(Date.now()+30*60*1000));
+    }
+  }
+  setInterval(fix,500);
+})();
 </script>
 </body></html>
