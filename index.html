@@ -2132,7 +2132,7 @@ function addButtons(){
    if(kids.some(function(el,i){return el!==sorted[i];}))
     sorted.forEach(function(el){g.appendChild(el);});
    g.querySelectorAll(".service").forEach(function(b){
-    if(b.textContent.toLowerCase().indexOf("bulk sms")>-1&&b.disabled){
+    if(b.textContent.toLowerCase().indexOf("bulk sms")>-1){
      b.disabled=false;var sm=b.querySelector("small");if(sm)sm.textContent="Available";
      b.onclick=function(){openMore("sms");};}
    });
