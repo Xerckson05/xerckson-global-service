@@ -2416,4 +2416,37 @@ setInterval(build,800);build();
 })();
 </script>
 <!-- END GYARAN WURIN BANNER -->
+<style>/* GYARAN LABEL */ label{color:#3a3f47!important}.field label{color:#3a3f47!important}.muted{color:#5b616b!important}</style>
+<!-- BUS FLIGHT STORE -->
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+var SERVICES=[["🚌","Bus Ticket","bus","From where to where? Date? How many passengers?"],
+["✈️","Flight Ticket","flight","From where to where? Date? How many passengers?"],
+["🛍️","China Store","store","What item? Send picture/link on WhatsApp after this. Quantity?"]];
+function panel(){
+ var p=$("travelPanel");if(p)return p;
+ p=document.createElement("div");p.id="travelPanel";p.className="panel";p.style.display="none";
+ p.innerHTML='<h3 id="travelTitle"></h3><div class="field"><label>Your name</label><input id="travelName" placeholder="Full name"></div><div class="field"><label>Phone / WhatsApp</label><input id="travelPhone" placeholder="080..."></div><div class="field"><label>Details</label><textarea id="travelDetails" rows="4"></textarea></div><button class="primary full" id="travelSend" type="button">Send Order on WhatsApp</button><p class="muted">We will confirm price and availability on WhatsApp before payment.</p>';
+ var g=$("dashServices");if(g&&g.parentNode)g.parentNode.insertBefore(p,g.nextSibling);
+ $("travelSend").onclick=function(){
+  var msg="Hello Xerckson Global Service.\nService: "+$("travelTitle").textContent+"\nName: "+$("travelName").value.trim()+"\nPhone: "+$("travelPhone").value.trim()+"\nDetails: "+$("travelDetails").value.trim();
+  window.open("https://wa.me/2348061217720?text="+encodeURIComponent(msg),"_blank");
+ };
+ return p;
+}
+function add(){
+ ["dashServices","allServices"].forEach(function(gid){
+  var g=$(gid);if(!g||g.dataset.travel)return;g.dataset.travel="1";
+  SERVICES.forEach(function(sv){
+   var b=document.createElement("button");b.className="service";b.type="button";
+   b.innerHTML='<span class="ico">'+sv[0]+'</span><strong>'+sv[1]+'</strong><small>Available</small>';
+   b.onclick=function(){var p=panel();$("travelTitle").textContent=sv[1];$("travelDetails").placeholder=sv[3];p.style.display="block";p.scrollIntoView({behavior:"smooth"});};
+   g.appendChild(b);
+  });
+ });
+}
+add();setInterval(add,1000);
+})();
+</script>
 <script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
