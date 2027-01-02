@@ -3300,5 +3300,20 @@ settingsExtra();setInterval(settingsExtra,1000);
   document.addEventListener('DOMContentLoaded',fixAll);
   setInterval(fixAll,800);
 })();
+</script><script>
+(function(){
+  var labels=['NETWORK','AMOUNT (50 - 1000)','PLAN','GIFT MESSAGE (OPTIONAL)','VOUCHER CODE','PHONE NUMBER TO RECEIVE IT'];
+  function fixLabels(){
+    document.querySelectorAll('label,div,span,p').forEach(function(el){
+      if(el.children.length===0 && labels.indexOf((el.textContent||'').trim())>-1){
+        el.style.setProperty('color','#444','important');
+        el.style.setProperty('font-weight','700','important');
+        el.style.setProperty('opacity','1','important');
+      }
+    });
+  }
+  document.addEventListener('DOMContentLoaded',fixLabels);
+  setInterval(fixLabels,800);
+})();
 </script>
 </body></html>
