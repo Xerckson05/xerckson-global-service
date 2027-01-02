@@ -362,7 +362,8 @@ import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-ap
 import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,sendEmailVerification,updateProfile,signOut,updatePassword,EmailAuthProvider,reauthenticateWithCredential}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";  
 const BACKEND="https://script.google.com/macros/s/AKfycbw0Ei0jOR2vOP_JhZtNeCpbZ8Soe5jANSdpg4OSsARApaooYc2X2eGgiDRD9SN1_Xld/exec";  
 const app=initializeApp({apiKey:"AIzaSyDakYFb2TXWb-Qp4wTwEy0vq69eHYOANZ0",authDomain:"xerckson-global-service.firebaseapp.com",projectId:"xerckson-global-service",storageBucket:"xerckson-global-service.firebasestorage.app",messagingSenderId:"372139979585",appId:"1:372139979585:web:69762377fbf519eb81e7c0"});  
-const auth=getAuth(app);const $=i=>document.getElementById(i);  
+import{getFirestore,doc,setDoc,onSnapshot,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const auth=getAuth(app);const db=getFirestore(app);const $=i=>document.getElementById(i);  
 const money=v=>"₦"+Number(v||0).toLocaleString("en-NG",{minimumFractionDigits:2,maximumFractionDigits:2});  
 const esc=s=>String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));  
 const fmtDate=iso=>{if(!iso)return"—";const d=new Date(iso);return isNaN(d.getTime())?iso:d.toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"});};  
@@ -627,16 +628,21 @@ finally{$("adminCreditBtn").disabled=false;$("adminDebitBtn").disabled=false;}}
 $("adminCreditBtn").onclick=()=>adminAdjust(1);  
 $("adminDebitBtn").onclick=()=>adminAdjust(-1);  
   
+let xrkUnsubSession=null,xrkKicked=false;
+function xrkDeviceId(){let d=localStorage.getItem("xrkDeviceId");if(!d){d="dev_"+Date.now()+"_"+Math.random().toString(36).slice(2,12);localStorage.setItem("xrkDeviceId",d);}return d;}
+async function xrkClaimSession(u){const mine=xrkDeviceId();xrkKicked=false;if(xrkUnsubSession){xrkUnsubSession();xrkUnsubSession=null;}
+try{await setDoc(doc(db,"sessions",u.uid),{deviceId:mine,updatedAt:serverTimestamp()},{merge:true});}catch(e){console.warn("session claim",e);return;}
+xrkUnsubSession=onSnapshot(doc(db,"sessions",u.uid),snap=>{const d=snap.data();if(d&&d.deviceId&&d.deviceId!==mine&&!xrkKicked){xrkKicked=true;if(xrkUnsubSession)xrkUnsubSession();alert("An shiga da account dinka a wata waya. An fitar da kai daga wannan wayar.");signOut(auth);}},e=>console.warn("session listen",e));}
 onAuthStateChanged(auth,u=>{user=u;  
 $("authScreen").classList.toggle("hidden",!!u);$("appScreen").classList.toggle("hidden",!u);  
 if(u){const n=u.displayName||u.email.split("@")[0];$("welcomeName").textContent=n;  
 $("profileName").value=u.displayName||"";$("profileEmail").value=u.email;  
 $("profileVerified").value=u.emailVerified?"Verified":"Not verified";  
-showPage("dashboard");  
+showPage("dashboard");xrkClaimSession(u);  
 wallet().catch(()=>{$("walletBalance").textContent="Error";$("walletBalance2").textContent="Error";});  
 loadOrders().catch(()=>{});loadTransactions().catch(()=>{});  
 checkAdmin();  
-restorePendingFunding();}else{isAdmin=false;$("adminNav").classList.add("hidden");}});  
+restorePendingFunding();}else{if(xrkUnsubSession){xrkUnsubSession();xrkUnsubSession=null;}isAdmin=false;$("adminNav").classList.add("hidden");}});  
 const PAYSTACK_PUBLIC_KEY="pk_test_SAKA_NAKA_ANAN";  
 $("manualWhatsApp").onclick=e=>{const amount=Number($("manualAmount").value);  
 if(!Number.isInteger(amount)||amount<100){e.preventDefault();alert("Enter a valid amount of at least N100.");return;}  
