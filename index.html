@@ -2950,5 +2950,37 @@ async function tab(isTx){
 setInterval(buildHistory,900);
 })();
 </script>
-<!-- END HADIN GYARA -->
+<!-- END HADIN GYARA --><!-- SAKE KULLEWA DUK LOKACIN DA AKA BUDE SHAFIN -->
+<script>
+(function(){
+  sessionStorage.removeItem("xrkUnlocked");
+  document.body.classList.remove("xrk-unlocked");
+
+  var lock=document.getElementById("xrkLock");
+  if(!lock)return;
+
+  var wait=setInterval(function(){
+    if(window._xToken){
+      clearInterval(wait);
+      if(!document.body.classList.contains("xrk-unlocked")){
+        lock.style.display="flex";
+      }
+    }
+  },200);
+
+  /* idan an bar app din a baya fiye da minti 1, ya sake kullewa */
+  var hiddenAt=0;
+  document.addEventListener("visibilitychange",function(){
+    if(document.hidden){hiddenAt=Date.now();return;}
+    if(hiddenAt && Date.now()-hiddenAt>60000 && window._xToken){
+      sessionStorage.removeItem("xrkUnlocked");
+      document.body.classList.remove("xrk-unlocked");
+      lock.style.display="flex";
+      var pin=document.getElementById("xrkLockPin");
+      if(pin)pin.value="";
+    }
+  });
+})();
+</script>
+<!-- END SAKE KULLEWA -->
 </body></html>
