@@ -3263,5 +3263,42 @@ settingsExtra();setInterval(settingsExtra,1000);
   document.addEventListener('DOMContentLoaded',fixAll);
   setInterval(fixAll,800);
 })();
+</script><script>
+(function(){
+  var re=new RegExp('\\u3010entity-([^\\u00a6]+)\\u00a6[^\\u3011]+\\u3011','g');
+  function fixAll(){
+    var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    var node;
+    while(node=walker.nextNode()){
+      if(node.nodeValue && node.nodeValue.indexOf('entity-')>-1){
+        node.nodeValue=node.nodeValue.replace(re,'$1');
+      }
+      var t=(node.nodeValue||'').trim();
+      var labels=['NETWORK','AMOUNT (50 - 1000)','PLAN','GIFT MESSAGE (OPTIONAL)','VOUCHER CODE','PHONE NUMBER TO RECEIVE IT'];
+      if(labels.indexOf(t)>-1 && node.parentElement){
+        node.parentElement.style.color='#444';
+        node.parentElement.style.fontWeight='700';
+        node.parentElement.style.opacity='1';
+      }
+      if((t.indexOf('Gift delivered')>-1||t.indexOf('Gift voucher created')>-1) && node.parentElement){
+        node.parentElement.style.color='#047857';
+        node.parentElement.style.fontWeight='700';
+      }
+      if(t.indexOf('Delivery failed')>-1 && node.parentElement){
+        node.parentElement.style.color='#b91c1c';
+        node.parentElement.style.fontWeight='700';
+      }
+    }
+    document.querySelectorAll('select option').forEach(function(o){
+      var txt=(o.textContent||'').trim();
+      if(txt.indexOf('irtel')>-1) o.value='04';
+      else if(txt.indexOf('T2')===0) o.value='03';
+      else if(txt==='Glo') o.value='02';
+      else if(txt==='MTN') o.value='01';
+    });
+  }
+  document.addEventListener('DOMContentLoaded',fixAll);
+  setInterval(fixAll,800);
+})();
 </script>
 </body></html>
