@@ -1,4 +1,25 @@
-<!DOCTYPE html>  <html lang="en"><head>  
+<!DOCTYPE html>  <html lang="en"><head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>  
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">  
 <title>Xerckson Global Service</title><link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#e50914">
@@ -117,7 +138,7 @@ background:radial-gradient(ellipse at 50% 0%,rgba(229,9,36,.24),transparent 48%)
 @media(max-width:480px){.auth{padding:18px 13px}.auth-card{padding:28px 21px 20px;border-radius:23px}.auth-brand-copy strong{font-size:22px}.auth-card .logo{width:62px;height:62px;flex-basis:62px}.auth-heading h1{font-size:21px}.auth-security{font-size:7px;letter-spacing:.7px}.lock-card{padding:27px 21px 22px}}
 </style>
 
-<script src="https://js.paystack.co/v1/inline.js"></script>  </head><body>
+<script src="https://js.paystack.co/v1/inline.js"></script>  </head><body><div id="xrkAuthLoad" style="position:fixed;inset:0;z-index:999999;background:#08090c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px"><img src="logo.png" alt="" style="width:92px;height:92px;border-radius:50%;object-fit:cover"><div style="width:34px;height:34px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#e50924;animation:xrkSpin .8s linear infinite"></div><style>@keyframes xrkSpin{to{transform:rotate(360deg)}}</style></div><script>(function(){var t=0,iv=setInterval(function(){t++;var a=document.getElementById("authScreen"),b=document.getElementById("appScreen");if(((a&&!a.classList.contains("hidden"))||(b&&!b.classList.contains("hidden")))&&t>2||t>40){clearInterval(iv);var l=document.getElementById("xrkAuthLoad");if(l)l.remove();}},250);})();</script>
   
 <section id="authScreen" class="auth">  
  <div class="auth-glow auth-glow-one"></div><div class="auth-glow auth-glow-two"></div>  
@@ -172,8 +193,8 @@ background:radial-gradient(ellipse at 50% 0%,rgba(229,9,36,.24),transparent 48%)
 <div class="grid">  
 <div class="panel" id="alertBanner" style="border:1px solid gold"><b>🔔 Notification</b><p class="muted">Welcome to Xerckson Global Service. For complaints &amp; inquiries, WhatsApp or call <a href="tel:+2348061217720">08061217720</a>.</p><button class="secondary" id="alertClose">OK</button></div>  
 <div class="panel">Wallet Balance <button class="secondary" id="eyeBtn" title="Show/Hide balance">👁</button><div class="big gold" id="walletBalance">₦...</div><button class="secondary" id="refreshBtn">Refresh</button></div>  
-<div class="panel">Transactions<div class="big" id="dashTxCount">—</div><span class="muted">Recent ledger</span></div>  
-<div class="panel">Orders<div class="big" id="dashOrderCount">—</div><span class="muted">Recent orders</span></div>  
+<div class="panel" style="display:none">Transactions<div class="big" id="dashTxCount">—</div><span class="muted">Recent ledger</span></div>  
+<div class="panel" style="display:none">Orders<div class="big" id="dashOrderCount">—</div><span class="muted">Recent orders</span></div>  
 <div class="panel">Referral<div class="big">₦—</div><span class="muted">Coming soon</span></div>  
 </div>  
 <h3 class="gold">Our Services</h3><div class="services" id="dashServices"></div>  
@@ -305,13 +326,6 @@ background:radial-gradient(ellipse at 50% 0%,rgba(229,9,36,.24),transparent 48%)
 <button class="primary" id="setPinBtn">Set / Change PIN</button>  
 <button class="secondary" id="resetPinBtn">Forgot PIN? Reset with password</button>  
 <div class="status" id="pinMsg"></div></div>  
-<div class="panel"><h3>🔑 Login Passcode (6 digits)</h3><p class="muted">Simple login: after first email/password login, this passcode unlocks the app on this phone. Transaction PIN remains 4 digits.</p>  
-<div class="field"><label>Current passcode (empty if first time)</label><input id="curPasscode" type="password" inputmode="numeric" maxlength="6" placeholder="******"></div>  
-<div class="field"><label>New 6-digit passcode</label><input id="newPasscode" type="password" inputmode="numeric" maxlength="6" placeholder="******"></div>  
-<button class="primary" id="setPasscodeBtn">Set / Change Passcode</button>  
-<button class="secondary" id="resetPasscodeBtn">Forgot passcode? Reset with password</button>  
-<button class="secondary" id="lockNowBtn">Lock App Now</button>  
-<div class="status" id="passcodeMsg"></div></div>  
 <div class="panel"><button class="primary" id="logoutBtn2">Logout</button></div></section>  
 <section id="page-contact" class="page"><h2>Contact Us</h2><div class="panel">  
 <p>☎ Support line: <a href="tel:+2348061217720"><b>08061217720</b></a></p>  
@@ -358,21 +372,21 @@ box.querySelector(".receipt-text").textContent=msg;
 box.querySelector("a").href="https://wa.me/234"+phone.slice(1)+"?text="+encodeURIComponent(msg);  
 box.scrollIntoView({behavior:"smooth",block:"center"});}  
 function hideReceipt(id){$(id).classList.add("hidden");}  
-const SVC=[["📶","Buy Data","All networks","data"],["📱","Airtime","All networks","airtime"],["📺","Cable TV","D\u0053tv, GOtv, StarTimes","cable"],["💡","Electricity","Coming soon",""],["🎓","Exam Pins","Coming soon",""],["✉️","Bulk SMS","Coming soon",""],["🎟️","Recharge PIN","Coming soon",""],["🔁","Airtime Swap","Coming soon",""]];  
+const SVC=[["📶","Buy Data","All networks","data"],["📱","Airtime","All networks","airtime"],["📺","Cable TV","D\u0053tv, GOtv, StarTimes","cable"],["💡","Electricity","Coming soon",""],["🎓","Exam Pins","Coming soon",""],["✉️","Bulk SMS","Available","sms"],["🎟️","Recharge PIN","Coming soon",""],["🔁","Airtime Swap","Coming soon",""]];  
 function render(el){SVC.forEach(s=>{const b=document.createElement("button");b.className="service";b.disabled=!s[3];  
 b.innerHTML='<span class="ico">'+s[0]+"</span><strong>"+s[1]+"</strong><small>"+s[2]+"</small>";  
-if(s[3]){const targetId=s[3]==="data"?"dataPanel":s[3]==="airtime"?"airtimePanel":"cablePanel";  
-b.onclick=()=>{showPage("services");$(targetId).scrollIntoView({behavior:"smooth"});};}  
+if(s[3]){const targetId=s[3]==="data"?"dataPanel":s[3]==="airtime"?"airtimePanel":s[3]==="cable"?"cablePanel":null;  
+b.onclick=()=>{showPage("services");if(targetId)$(targetId).scrollIntoView({behavior:"smooth"});};}  
 el.appendChild(b);});}  
 render($("dashServices"));render($("allServices"));  
 function showPage(n){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));  
 $("page-"+n).classList.add("active");  
-document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===n));  
+document.querySelectorAll(".nav[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===n));  
 $("sidebar").classList.remove("open");window.scrollTo(0,0);  
 if(n==="admin"&&isAdmin)loadAdmin().catch(e=>$("adminMsg").textContent=e.message);  
 if(n==="orders")loadOrders().catch(e=>$("ordersMsg").textContent=e.message);  
 if(n==="transactions")loadTransactions().catch(e=>$("txMsg").textContent=e.message);}  
-document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>showPage(b.dataset.page));  
+document.querySelectorAll(".nav[data-page]").forEach(b=>b.onclick=()=>showPage(b.dataset.page));  
 $("menuBtn").onclick=()=>$("sidebar").classList.toggle("open");  
 function showAuth(login){$("loginForm").classList.toggle("hidden",!login);$("signupForm").classList.toggle("hidden",login);  
 $("showLogin").classList.toggle("active",login);$("showSignup").classList.toggle("active",!login);}  
@@ -726,13 +740,13 @@ async function loadAgent(){try{const a=await post({action:"agentInfo"});
  ("<b>My Agent Code:</b> "+a.agentCode+"<br><b>Status:</b> "+a.agentStatus+"<br><b>Customers (downlines):</b> "+a.downlines+"<br><b>Commission:</b> "+a.commissionPercent+"% per purchase<br><b>Pending commission:</b> ₦"+Number(a.pendingCommission).toLocaleString()+"<br><b>Approved commission balance:</b> ₦"+Number(a.commissionBalance).toLocaleString()+"<br><b>Total earned:</b> ₦"+Number(a.totalCommission).toLocaleString()):  
  "You are not an agent yet."+(a.referredBy?"<br>Your agent code: "+a.referredBy:"");  
  window._agentCode=a.agentCode;}catch(e){if($x("agentInfo"))$x("agentInfo").textContent=e.message;}}  
-function showLock(){$x("lockOverlay").style.display="flex";setTimeout(()=>{const i=$x("lockPasscode");if(i)i.focus();},100);}  
+function showLock(){}  
 async function checkLock(){if(lockChecked||!window.user&&typeof user==="undefined")return;  
  try{if(!user)return;}catch(e){return;}  
  lockChecked=true;const s=await loadSec();loadAgent();  
  const ref=new URLSearchParams(location.search).get("ref");  
  if(ref&&$x("refCode"))$x("refCode").value=ref;  
- if(s&&s.hasPasscode&&sessionStorage.getItem("xerckson_unlocked_"+user.uid)!=="1")showLock();}  
+ }  
 setInterval(checkLock,1000);  
 if($x("unlockBtn"))$x("unlockBtn").onclick=async()=>{try{  
  await post({action:"verifyPasscode",passcode:$x("lockPasscode").value.trim()});  
@@ -913,17 +927,7 @@ box.querySelector("#aiForm").onsubmit=function(e){e.preventDefault();
  add(q,"user");inp.value="";const t=add("AI yana rubutawa...","bot");  
  setTimeout(function(){t.remove();add(reply(q),"bot");},600);};  
 })();  
-</script>  <div id="lockOverlay" class="lock-overlay">  
- <div class="lock-card">  
-  <div class="lock-logo">X</div>  
-  <div class="lock-kicker">SECURE ACCESS</div>  
-  <h2>XERCKSON <span>GLOBAL SERVICE</span></h2>  
-  <p>Enter your 6-digit login passcode</p>  
-  <input id="lockPasscode" class="lock-input" type="password" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="••••••" aria-label="Six digit login passcode">  
-  <button id="unlockBtn" class="primary" type="button">UNLOCK ACCOUNT <span aria-hidden="true">→</span></button>  
-  <div id="lockMsg" class="lock-msg" role="status" aria-live="polite"></div>  
- </div>  
-</div><!-- XERCKSON INSIDE DESIGN: saka kafin </body> -->
+</script>  <!-- XERCKSON INSIDE DESIGN: saka kafin </body> -->
 <style>
 body{background:#08090c;color:#fff;font-size:13px}
 #appScreen{background:radial-gradient(ellipse at 50% -10%,rgba(229,9,36,.25),transparent 45%),#08090c;min-height:100vh}
@@ -970,13 +974,7 @@ body{background:#08090c;color:#fff;font-size:13px}
 #bottomNav button.active{color:#ff334e;font-weight:800}
 }
 </style>
-<nav id="bottomNav">
-<button data-bpage="dashboard" class="active"><span>⌂</span>Home</button>
-<button data-bpage="wallet"><span>◈</span>Wallet</button>
-<button data-bpage="services"><span>▦</span>Buy</button>
-<button data-bpage="orders"><span>↺</span>History</button>
-<button data-bpage="profile"><span>♙</span>Profile</button>
-</nav>
+
 <script>
 (function(){
 var panels=["dataPanel","airtimePanel","cablePanel"];
@@ -1003,7 +1001,7 @@ document.querySelectorAll("#bottomNav button").forEach(function(b){
  };
 });
 // menu na sidebar: idan Buy Services aka danna, duk panels su bayyana
-document.querySelectorAll(".nav").forEach(function(n){
+document.querySelectorAll(".nav[data-page]").forEach(function(n){
  n.addEventListener("click",function(){
   if(n.dataset.page==="services")all();
   document.querySelectorAll("#bottomNav button").forEach(function(x){x.classList.toggle("active",x.dataset.bpage===n.dataset.page);});
@@ -1027,99 +1025,6 @@ window._geminiPost=async function(p){if(!window._xToken)throw new Error("Ka jira
 var r=await of("https://script.google.com/macros/s/AKfycbw0Ei0jOR2vOP_JhZtNeCpbZ8Soe5jANSdpg4OSsARApaooYc2X2eGgiDRD9SN1_Xld/exec",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({},p,{idToken:window._xToken}))});
 var d=await r.json();if(!d.success)throw new Error((d.message||"Request failed")+" ("+(d.error||"")+")");return d;};})();
 </script>
-<!-- XERCKSON INSIDE DESIGN: saka kafin </body> -->
-<style>
-body{background:#08090c;color:#fff;font-size:13px}
-#appScreen{background:radial-gradient(ellipse at 50% -10%,rgba(229,9,36,.25),transparent 45%),#08090c;min-height:100vh}
-.top{height:54px;background:rgba(10,11,15,.96);border-bottom:2px solid #e50924;padding:0 12px}
-.brand{font-size:13px;letter-spacing:1px}.brand span{color:#ff334e}
-#menuBtn,#logoutBtn{padding:7px 10px;font-size:12px;border-radius:10px;background:#17191f;border:1px solid rgba(255,255,255,.15)}
-.layout{grid-template-columns:190px 1fr}
-.side{background:#0d0e12;border-right:1px solid rgba(255,255,255,.08);padding:12px 8px}
-.nav{padding:9px 10px;font-size:12.5px;border-radius:10px;color:#d7dae0}
-.nav.active{background:linear-gradient(110deg,#e50924,#ff334e);color:#fff}
-.main{padding:14px 12px 96px;max-width:980px}
-.main h2{font-size:17px;margin:4px 0 12px}.main h3{font-size:14px;margin:10px 0 8px}
-.gold{color:#ff334e}.muted{color:#aeb2ba}
-.panel{background:linear-gradient(155deg,#1b1c22,#101116 75%);border:1px solid rgba(255,255,255,.1);border-top:2px solid #e50924;border-radius:16px;padding:13px;margin-bottom:11px;color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.45)}
-.grid{grid-template-columns:repeat(4,1fr);gap:9px}.big{font-size:19px}
-.services{grid-template-columns:repeat(4,1fr);gap:9px}
-.service{background:linear-gradient(155deg,#1e1f26,#111218);border:1px solid rgba(255,255,255,.1);border-top:3px solid #e50924;border-radius:15px;padding:12px 4px;color:#fff;font-size:11.5px}
-.service .ico{width:40px;height:40px;margin:0 auto 6px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#e50924,#a80018);font-size:18px}
-.service small{color:#aeb2ba;font-size:10px}.service:disabled{opacity:.45}
-.field{margin:9px 0}.field label{font-size:10px;font-weight:800;letter-spacing:1px;color:#e8e9ec;text-transform:uppercase}
-.field input,.field select{padding:10px 11px;border-radius:11px;border:1px solid #373a43;background:#0b0c10;color:#fff;font-size:13px}
-.field input:focus,.field select:focus{outline:none;border-color:#f02a45;box-shadow:0 0 0 3px rgba(229,9,36,.15)}
-.primary{background:linear-gradient(105deg,#d90824,#f51e3b 58%,#c9001d);padding:11px 14px;border-radius:12px;font-size:13px}
-.secondary{background:#22232b;border:1px solid rgba(255,255,255,.13);padding:9px 12px;border-radius:11px;font-size:12.5px}
-.plans-grid{grid-template-columns:repeat(3,1fr);gap:8px}
-.plan-card{background:#14151b;color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:10px 4px;min-height:74px}
-.plan-card b{font-size:12.5px}.plan-card span{color:#aeb2ba;font-size:10px}.plan-card strong{color:#ff4d64;font-size:12.5px}
-.plan-card.active{border:2px solid #e50924;background:rgba(229,9,36,.14)}
-.fund-info{background:#14151b;border:1px solid rgba(255,51,78,.35);border-radius:13px;padding:11px}
-.tbl{font-size:11.5px}.tbl th{background:#14151b;color:#fff}.tbl th,.tbl td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,.08)}
-.receipt{background:#101a13;border-color:#25D366}.receipt-text{color:#b7f4cd;font-size:12.5px}
-.status{color:#ff9aa8;font-size:12px}a{color:#ff5268}
-#alertBanner{border:1px solid rgba(229,9,36,.5)!important}
-#aiBtn{background:linear-gradient(145deg,#e50924,#a80018)!important;left:12px!important;bottom:78px!important;width:46px!important;height:46px!important;font-size:20px!important}
-#aiBox{bottom:132px!important}#aiHead{background:#14151b!important}
-#bottomNav{display:none}
-@media(max-width:760px){
-.layout{grid-template-columns:minmax(0,1fr)}
-.side.open{top:54px;width:225px;background:#0d0e12;z-index:50}
-.grid{grid-template-columns:repeat(2,1fr)}
-#bottomNav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:900;background:rgba(10,11,15,.97);border-top:1px solid rgba(255,255,255,.12);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-#bottomNav button{flex:1;background:none;color:#aeb2ba;font-size:10px;padding:4px 0;border:0}
-#bottomNav button span{display:block;font-size:17px;line-height:1.1}
-#bottomNav button.active{color:#ff334e;font-weight:800}
-}
-</style>
-
-<script>
-(function(){
-if(!document.getElementById("bottomNav")){var bn=document.createElement("nav");bn.id="bottomNav";bn.innerHTML='<button data-bpage="dashboard" class="active"><span>⌂</span>Home</button><button data-bpage="wallet"><span>◈</span>Wallet</button><button data-bpage="services"><span>▦</span>Buy</button><button data-bpage="orders"><span>↺</span>History</button><button data-bpage="profile"><span>♙</span>Profile</button>';document.body.appendChild(bn);}
-var panels=["dataPanel","airtimePanel","cablePanel"];
-function only(id){panels.forEach(function(p){var e=document.getElementById(p);if(e)e.style.display=(p===id?"block":"none");});window.scrollTo(0,0);}
-function all(){panels.forEach(function(p){var e=document.getElementById(p);if(e)e.style.display="block";});}
-// danna service: ya bude shi kadai a ciki, ba a kasa ba
-document.addEventListener("click",function(e){
- var b=e.target.closest?e.target.closest(".service"):null;if(!b||b.disabled)return;
- var t=b.textContent;
- setTimeout(function(){
-  if(t.indexOf("Buy Data")>-1)only("dataPanel");
-  else if(t.indexOf("Airtime")>-1)only("airtimePanel");
-  else if(t.indexOf("Cable")>-1)only("cablePanel");
- },0);
-},true);
-// bottom nav: danna nav din sidebar mai page din
-document.querySelectorAll("#bottomNav button").forEach(function(b){
- b.onclick=function(){
-  document.querySelectorAll("#bottomNav button").forEach(function(x){x.classList.remove("active");});
-  b.classList.add("active");
-  if(b.dataset.bpage==="services")all();
-  var n=document.querySelector('.nav[data-page="'+b.dataset.bpage+'"]');
-  if(n)n.click();
- };
-});
-// menu na sidebar: idan Buy Services aka danna, duk panels su bayyana
-document.querySelectorAll(".nav").forEach(function(n){
- n.addEventListener("click",function(){
-  if(n.dataset.page==="services")all();
-  document.querySelectorAll("#bottomNav button").forEach(function(x){x.classList.toggle("active",x.dataset.bpage===n.dataset.page);});
- });
-});
-// WhatsApp button ya yi karami ya hau sama da bottom nav
-setTimeout(function(){
- document.querySelectorAll("a").forEach(function(a){
-  if(a.style.position==="fixed"&&a.href.indexOf("wa.me")>-1){
-   a.style.width="46px";a.style.height="46px";a.style.fontSize="21px";
-   a.style.right="12px";a.style.bottom="78px";
-  }
- });
-},300);
-})();
-</script>
-
 <!-- XERCKSON STEP FLOW + GEMINI: saka kafin </body>, bayan INSIDE-DESIGN patch -->
 <style>
 .stepTag{display:inline-block;background:#e50924;color:#fff;font-size:10px;font-weight:800;letter-spacing:1px;padding:3px 9px;border-radius:999px;margin-bottom:7px}
@@ -1347,75 +1252,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 <!-- END XERCKSON LIGHT + LANGUAGE -->
 <!-- HADIN GYARA DUKA v2 : paste kafin </body> -->
-<!-- XERCKSON LIGHT DESIGN + LANGUAGE (English default / Hausa in Settings) -->
-<style>
-/* Rage black: ciki white/red kamar hoton, login ba a taba ba */
-#appScreen{background:#f4f4f6!important;color:#17191f!important;min-height:100vh}
-#appScreen .top{background:linear-gradient(120deg,#050505 60%,#a30017)!important;color:#fff!important}
-#appScreen .main,#appScreen .layout{background:#f4f4f6!important}
-#appScreen .panel,#appScreen .service,#appScreen .plan-card{background:#fff!important;color:#17191f!important;border:1px solid #e6e6ea!important;border-top:4px solid #e50924!important;box-shadow:0 4px 16px rgba(0,0,0,.06)!important}
-#appScreen .panel h2,#appScreen .panel h3,#appScreen h2,#appScreen .big{color:#17191f!important}
-#appScreen .muted,#appScreen small{color:#68707d!important}
-#appScreen input,#appScreen select,#appScreen textarea{background:#fff!important;color:#17191f!important;border:1px solid #cfd3da!important}
-#appScreen .side,#appScreen .sidebar{background:#fff!important;color:#17191f!important;border-right:1px solid #e6e6ea}
-#appScreen .nav{color:#17191f!important}
-#appScreen .nav.active{background:#ffe9ec!important;color:#c4001d!important;font-weight:800}
-#appScreen .primary{background:linear-gradient(135deg,#ff1a2e,#b3001b)!important;color:#fff!important}
-#appScreen .secondary{background:#17191f!important;color:#fff!important}
-#appScreen .tbl th{background:#f4f4f6!important;color:#17191f!important}
-#appScreen .tbl td{color:#17191f!important}
-</style>
-<script>
-(function(){
-var HA={
-"Dashboard":"Dashboard","Buy Services":"Saye","My Wallet":"Wallet Dina","Wallet Transactions":"Ma'amalolin Wallet","My Orders":"Orders Dina","Referral & Commission":"Referral da Commission","Profile":"Profile","Settings":"Settings","Admin":"Admin","Logout":"Fita","Welcome":"Barka da zuwa","Notification":"Sanarwa","Wallet Balance":"Kudin Wallet","Refresh":"Sabunta","Transactions":"Ma'amaloli","Recent ledger":"Na baya-bayan nan","Orders":"Orders","Recent orders":"Orders na baya-bayan nan","Referral":"Referral","Coming soon":"Nan gaba","Coming Soon":"Nan Gaba","Our Services":"Services Dinmu","Buy Data":"Sayi Data","All networks":"Duk networks","Airtime":"Airtime","Cable TV":"Cable TV","Electricity":"Wutar Lantarki","Exam Pins":"Exam Pins","Bulk SMS":"Bulk SMS","Recharge PIN":"Recharge PIN","Airtime Swap":"Musayar Airtime","Home":"Gida","Wallet":"Wallet","Buy":"Saye","History":"Tarihi",
-"Select Network":"Zabi Network","Select Provider":"Zabi Provider","Select Plan":"Zabi Plan","Phone Number":"Lambar Waya","Enter phone number":"Sa lambar waya","Buy Now":"Saye Yanzu","Load Plans":"Kawo Plans","Verify":"Tabbatar","Smartcard / IUC Number":"Lambar Smartcard / IUC","Enter amount":"Sa adadi","Amount":"Adadi","Fund Wallet":"Cika Wallet","Manual Funding":"Cikawa da Hannu","Pay with Paystack":"Biya da Paystack","Get Virtual Account":"Sami Virtual Account",
-"Change Password":"Canza Password","Current password":"Password na yanzu","New password":"Sabon password","Reset password by email":"Sake password ta email","Transaction PIN":"PIN na Saye","PIN is required for every purchase.":"Ana bukatar PIN a duk saye.","Current PIN (leave empty if setting for the first time)":"PIN na yanzu (ka bar shi fanko idan farko ne)","New PIN":"Sabon PIN","Set PIN":"Sa PIN","Reset PIN":"Sake PIN","Login Passcode":"Passcode na Shiga","Set Passcode":"Sa Passcode","Reset Passcode":"Sake Passcode","Lock Now":"Kulle Yanzu",
-"Language":"Harshe","English":"Turanci (English)","Hausa":"Hausa","Choose app language. English is the default.":"Zabi harshen app. Turanci ne na asali.",
-"Happy New Year 2027!":"Barka da Sabuwar Shekara 2027!","Na Gode, Mu Fara":"Na Gode, Mu Fara","Contact Us":"Tuntube Mu","About Us":"Game da Mu","Support":"Taimako","Live Chat":"Live Chat","Become an Agent":"Zama Agent","Copy":"Kwafa","Submit Verification":"Tura Tabbatarwa","Verified":"An Tabbatar","Not verified":"Ba a tabbatar ba","Full name":"Cikakken suna","Email":"Email","Phone (optional)":"Waya (idan kana so)","Password":"Password","Login":"Shiga","Create Account":"Bude Account","Forgot password?":"Ka manta password?","Login to Account":"Shiga Account"
-};
-var EN={}; Object.keys(HA).forEach(function(k){EN[HA[k]]=k;});
-function lang(){return localStorage.getItem('xrkLang')||'en';}
-function trText(t){
-  var dict = lang()==='ha'?HA:EN;
-  var trimmed=t.trim();
-  if(dict[trimmed]) return t.replace(trimmed,dict[trimmed]);
-  // partial phrases inside longer text
-  var out=t;
-  Object.keys(dict).sort(function(a,b){return b.length-a.length;}).forEach(function(k){
-    if(k.length>3 && out.indexOf(k)>-1) out=out.split(k).join(dict[k]);
-  });
-  return out;
-}
-function apply(root){
-  root=root||document.body;
-  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
-  var nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
-  nodes.forEach(function(n){
-    if(n.parentElement && /SCRIPT|STYLE/.test(n.parentElement.tagName)) return;
-    var v=trText(n.nodeValue); if(v!==n.nodeValue) n.nodeValue=v;
-  });
-  root.querySelectorAll && root.querySelectorAll('input[placeholder]').forEach(function(i){i.placeholder=trText(i.placeholder);});
-}
-function addSetting(){
-  var page=document.getElementById('page-settings');
-  if(!page || document.getElementById('xrkLangBox')) return;
-  var box=document.createElement('div'); box.className='panel'; box.id='xrkLangBox';
-  box.innerHTML='<h3>🌐 Language</h3><p class="muted">Choose app language. English is the default.</p>'+
-  '<div class="field"><select id="xrkLangSel"><option value="en">English</option><option value="ha">Hausa</option></select></div>';
-  page.insertBefore(box,page.children[1]||null);
-  var sel=document.getElementById('xrkLangSel'); sel.value=lang();
-  sel.onchange=function(){localStorage.setItem('xrkLang',sel.value); apply(document.body); sel.value=sel.value;};
-}
-function init(){addSetting(); apply(document.body);
-  new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)apply(n);});});})
-  .observe(document.body,{childList:true,subtree:true});
-}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-})();
-</script>
-<!-- END XERCKSON LIGHT + LANGUAGE -->
-
 <!-- XERCKSON DASHBOARD HEADER v2 -->
 <style>
 #appScreen .top{display:none!important}
@@ -1599,7 +1435,7 @@ function menu(){
   '<button data-a="verify">✅ Verification <span>›</span></button>'+
   '<button data-a="profile">👤 Profile <span>›</span></button>'+
   '<button data-a="pin">🔢 Transaction PIN <span>›</span></button>'+
-  '<button data-a="passcode">🔐 Login Passcode <span>›</span></button>'+
+  
   '<button data-a="password">🔑 Change Password <span>›</span></button>'+
   '<button data-a="contact">📞 Contact Us <span>›</span></button>'+
   '<button data-a="about">ℹ️ About Us <span>›</span></button>'+
@@ -2323,157 +2159,11 @@ setInterval(addButtons,1000);
 })();
 </script>
 <!-- END XERCKSON MORE SERVICES -->
- <!-- XERCKSON WELCOME BACK + FINGERPRINT + SERVICE A GURINSA -->
-<style>
-#xrkWelcome{position:fixed;inset:0;z-index:999999;background:#f4f4f6;display:flex;flex-direction:column;font-family:Arial,sans-serif}
-#xrkWelcome .top{background:linear-gradient(180deg,#ff5a00,#d9001f 70%,#b3001b);color:#fff;text-align:center;padding:64px 20px 46px;border-radius:0 0 0 0}
-#xrkWelcome .ava{width:118px;height:118px;margin:0 auto 18px;border-radius:50%;background:#fff;border:5px solid #fff;overflow:hidden;display:grid;place-items:center;font-size:52px;font-weight:900;color:#d9001f}
-#xrkWelcome .ava img{width:100%;height:100%;object-fit:cover}
-#xrkWelcome h1{margin:0;font-size:34px}
-#xrkWelcome .uname{font-size:19px;margin-top:6px;opacity:.95}
-#xrkWelcome .body{padding:38px 26px;text-align:center}
-#xrkWelcome input{width:100%;padding:17px;border:0;border-radius:14px;background:#fff;box-shadow:0 6px 22px rgba(0,0,0,.10);font-size:20px;letter-spacing:8px;text-align:center;outline:none}
-#xrkWelcome .finger{margin:24px auto 4px;background:none;border:0;font-size:21px;font-weight:800;color:#17191f}
-#xrkWelcome .signin{width:100%;margin-top:18px;padding:18px;border:0;border-radius:14px;background:linear-gradient(90deg,#c4001d,#7d0011);color:#fff;font-size:17px;font-weight:900;letter-spacing:1px}
-#xrkWelcome .msg{min-height:20px;color:#c4001d;font-size:13px;margin-top:12px;white-space:pre-wrap}
-#xrkWelcome .forgot{color:#68707d;margin-top:22px;font-size:15px}
-#xrkWelcome .signout{background:none;border:0;color:#d9001f;font-weight:800;font-size:16px;margin-top:14px}
-#xrkWelcome .enable{background:none;border:0;color:#68707d;font-size:13px;text-decoration:underline;margin-top:8px}
-.service-form-slot{grid-column:1/-1;width:100%}
-</style>
-<div id="xrkWelcome">
-  <div class="top">
-    <div class="ava"><img src="logo.png" onerror="this.remove();this.parentNode.textContent='X'"></div>
-    <h1>Welcome Back</h1>
-    <div class="uname" id="xrkWelcomeName">Xerckson</div>
-  </div>
-  <div class="body">
-    <input id="xrkWelcomePass" type="password" inputmode="numeric" maxlength="6" placeholder="Passcode">
-    <div><button class="finger" id="xrkFingerBtn" type="button">☝ Fingerprint / Face ID</button></div>
-    <button class="signin" id="xrkWelcomeBtn" type="button">SIGN IN</button>
-    <div class="msg" id="xrkWelcomeMsg">Ana dubawa...</div>
-    <div class="forgot">Forgot your Passcode or this is not you?</div>
-    <button class="signout" id="xrkWelcomeOut" type="button">Signout</button><br>
-    <button class="enable" id="xrkEnableFinger" type="button">Enable Fingerprint / Face ID on this phone</button>
-  </div>
-</div>
+ <!-- SERVICE A GURINSA -->
+<style>.service-form-slot{grid-column:1/-1;width:100%}</style>
 <script>
 (function(){
 var $=function(id){return document.getElementById(id);};
-var GRACE=5*60*1000; /* interval: minti 5 */
-var box=$("xrkWelcome"),msg=$("xrkWelcomeMsg");
-var hint=localStorage.getItem("xrkWelcomeUser")||"";
-if(hint)$("xrkWelcomeName").textContent=hint;
-var lastUnlock=Number(localStorage.getItem("xrkLastUnlock")||0);
-var grace=Date.now()-lastUnlock<GRACE;
-var done=false,pendingEnroll=false;
-
-function enter(){
-  done=true;
-  localStorage.setItem("xrkLastUnlock",String(Date.now()));
-  var lock=$("lockOverlay"); if(lock)lock.style.display="none";
-  box.remove();
-  if(pendingEnroll)enrollFinger();
-}
-function saveHint(){
-  var n=$("welcomeName"),e=$("profileEmail");
-  var name=n?n.textContent.trim():"";
-  if(name&&name!=="Customer"){
-    localStorage.setItem("xrkWelcomeUser",name);
-    $("xrkWelcomeName").textContent=name;
-  }else if(e&&e.value){
-    localStorage.setItem("xrkWelcomeUser",e.value.split("@")[0]);
-  }
-}
-/* Duba: idan ba a yi login ba, a cire Welcome a nuna login na asali.
-   Idan an yi login amma babu passcode, a cire shi.
-   Idan akwai passcode kuma interval ya wuce, ya tsaya a nan. */
-var tries=0;
-var iv=setInterval(async function(){
-  if(done){clearInterval(iv);return;}
-  tries++; saveHint();
-  var auth=$("authScreen"),app=$("appScreen");
-  if(auth&&!auth.classList.contains("hidden")){done=true;box.remove();clearInterval(iv);return;}
-  if(grace){
-    var lock=$("lockOverlay"); if(lock)lock.style.display="none";
-    if(app&&!app.classList.contains("hidden")){enter();clearInterval(iv);}
-    return;
-  }
-  if(app&&!app.classList.contains("hidden")&&window._xToken){
-    try{
-      var s=await window._geminiPost({action:"securityStatus"});
-      clearInterval(iv);
-      if(s&&s.hasPasscode){msg.textContent="Saka passcode dinka ko ka yi Fingerprint.";}
-      else enter();
-    }catch(e){ if(tries>40){clearInterval(iv);msg.textContent="Saka passcode dinka.";} }
-  }
-  if(tries>60){clearInterval(iv);if(!done)msg.textContent="Saka passcode dinka ko ka yi Signout ka shiga da password.";}
-},250);
-
-$("xrkWelcomeBtn").onclick=async function(){
-  var p=$("xrkWelcomePass").value.trim();
-  if(p.length!==6){msg.textContent="Passcode lambobi 6 ne.";return;}
-  msg.textContent="Ana tabbatarwa...";
-  try{
-    await window._geminiPost({action:"verifyPasscode",passcode:p});
-    enter();
-  }catch(e){msg.textContent=e.message;}
-};
-$("xrkWelcomePass").addEventListener("keydown",function(e){
-  if(e.key==="Enter")$("xrkWelcomeBtn").click();
-});
-$("xrkWelcomeOut").onclick=function(){
-  localStorage.removeItem("xrkWelcomeUser");
-  localStorage.removeItem("xrkLastUnlock");
-  done=true;box.remove();
-  var b=$("logoutBtn"); if(b)b.click();
-};
-
-/* Fingerprint / Face ID: WebAuthn na wayar kanta */
-function b64(buf){return btoa(String.fromCharCode.apply(null,new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
-function unb64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var bin=atob(s),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a.buffer;}
-async function enrollFinger(){
-  try{
-    if(!window.PublicKeyCredential)throw new Error("Wannan waya/browser ba ta goyon bayan Fingerprint a website ba.");
-    var cred=await navigator.credentials.create({publicKey:{
-      challenge:crypto.getRandomValues(new Uint8Array(32)),
-      rp:{name:"Xerckson Global Service"},
-      user:{id:crypto.getRandomValues(new Uint8Array(16)),
-            name:hint||"xerckson",displayName:hint||"Xerckson"},
-      pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],
-      authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"},
-      timeout:60000
-    }});
-    localStorage.setItem("xrkFingerId",b64(cred.rawId));
-    alert("✅ Fingerprint / Face ID ya kunna. Gaba zaka iya shiga da shi.");
-  }catch(e){alert("Fingerprint bai kunna ba: "+e.message);}
-}
-$("xrkEnableFinger").onclick=function(){
-  pendingEnroll=true;
-  msg.textContent="Ka fara saka passcode ka danna SIGN IN, sannan Fingerprint zai kunna.";
-  $("xrkWelcomePass").focus();
-};
-$("xrkFingerBtn").onclick=async function(){
-  var id=localStorage.getItem("xrkFingerId");
-  if(!id){msg.textContent="Ba a kunna Fingerprint ba tukuna. Ka danna Enable a kasa, ka saka passcode.";return;}
-  msg.textContent="Saka yatsanka / duba wayar...";
-  try{
-    await navigator.credentials.get({publicKey:{
-      challenge:crypto.getRandomValues(new Uint8Array(32)),
-      allowCredentials:[{type:"public-key",id:unb64(id)}],
-      userVerification:"required",timeout:60000
-    }});
-    enter();
-  }catch(e){msg.textContent="Fingerprint bai yi ba: "+e.message;}
-};
-
-/* Idan ka set passcode yanzu, ba zai kulle nan take ba:
-   interval din minti 5 zai fara daga lokacin set din */
-document.addEventListener("click",function(e){
-  if(e.target.id==="setPasscodeBtn"||e.target.id==="resetPasscodeBtn")
-    setTimeout(function(){localStorage.setItem("xrkLastUnlock",String(Date.now()));},1500);
-},true);
-
 /* SERVICE A GURINSA: form ya bude a karkashin card din da ka danna,
    ba ya kai ka kasa ba */
 var MAP={"Buy Data":"dataPanel","Airtime":"airtimePanel","Cable TV":"cablePanel",
@@ -2506,7 +2196,7 @@ document.addEventListener("click",function(e){
 },true);
 })();
 </script>
-<!-- END WELCOME BACK + FINGERPRINT -->
+
 <!-- XERCKSON BANNER + EARN/REFERRAL -->
 <style>
 #xrkBanner{margin:14px 0;border-radius:22px;padding:22px;color:#fff;min-height:118px;transition:background .5s;cursor:pointer}
@@ -2720,4 +2410,4 @@ setInterval(build,800);build();
 })();
 </script>
 <!-- END GYARAN WURIN BANNER -->
-</body></html>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
