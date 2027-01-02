@@ -118,150 +118,6 @@ background:radial-gradient(ellipse at 50% 0%,rgba(229,9,36,.24),transparent 48%)
 </style>
 
 <script src="https://js.paystack.co/v1/inline.js"></script>  </head><body>
-
-<!-- PASSCODE KAFIN DASHBOARD + TRANSACTIONS/ORDERS A HISTORY -->
-<style>
-body:not(.xrk-unlocked) #customerDashboard,
-body:not(.xrk-unlocked) #view-dashboard,
-body:not(.xrk-unlocked) [id*="dashboard" i],
-body:not(.xrk-unlocked) .dashboard{visibility:hidden !important}
-#xrkLock{position:fixed;inset:0;z-index:99999;background:#fff;
- display:none;flex-direction:column;align-items:center;justify-content:center;
- padding:28px;text-align:center}
-#xrkLock h2{margin:10px 0 4px;font-size:26px}
-#xrkLock p{color:#666;margin:0 0 20px}
-#xrkLock input{width:210px;text-align:center;font-size:30px;letter-spacing:10px;
- padding:14px;border:2px solid #eee;border-radius:16px;outline:none}
-#xrkLock input:focus{border-color:#d9001f}
-#xrkLockMsg{color:#d9001f;font-size:14px;min-height:20px;margin-top:12px}
-#xrkHist{margin:14px 0}
-#xrkHist .tabs{display:flex;gap:8px;margin-bottom:12px}
-#xrkHist .tabs button{flex:1;padding:12px;border:0;border-radius:12px;
- background:#f1f1f4;font-weight:800}
-#xrkHist .tabs button.on{background:#d9001f;color:#fff}
-#xrkHist .row{background:#fff;border:1px solid #f0f0f0;border-radius:14px;
- padding:13px;margin-bottom:9px;font-size:14px}
-#xrkHist .row small{color:#888;display:block;margin-top:3px}
-</style>
-
-<div id="xrkLock">
-  <div style="font-size:44px">👋</div>
-  <h2>Welcome Back</h2>
-  <p>Enter your 6-digit login passcode</p>
-  <input id="xrkLockPin" type="password" inputmode="numeric"
-         maxlength="6" placeholder="••••••">
-  <div id="xrkLockMsg"></div>
-</div>
-
-<script>
-(function(){
-var $=function(id){return document.getElementById(id);};
-var lock=$("xrkLock"),pin=$("xrkLockPin"),msg=$("xrkLockMsg");
-
-/* ---------- PASSCODE KAFIN DASHBOARD ---------- */
-function unlock(){
-  sessionStorage.setItem("xrkUnlocked","1");
-  document.body.classList.add("xrk-unlocked");
-  lock.style.display="none";
-}
-if(sessionStorage.getItem("xrkUnlocked")==="1"){
-  document.body.classList.add("xrk-unlocked");
-}else{
-  /* nuna lock din da zarar an yi login, dashboard a boye yake */
-  var wait=setInterval(function(){
-    if(window._xToken){
-      clearInterval(wait);
-      lock.style.display="flex";
-      setTimeout(function(){pin.focus();},300);
-      /* idan ba a sa passcode ba tukuna, kada mu kulle mutum a waje */
-      window._geminiPost({action:"securityStatus"}).then(function(r){
-        if(r && r.passcodeSet===false)unlock();
-      }).catch(function(){});
-    }
-  },200);
-}
-pin.addEventListener("input",async function(){
-  pin.value=pin.value.replace(/\D/g,"").slice(0,6);
-  if(pin.value.length<6)return;
-  msg.textContent="Checking...";
-  try{
-    await window._geminiPost({action:"verifyPasscode",passcode:pin.value});
-    msg.textContent="";
-    unlock();
-  }catch(e){
-    msg.textContent="Incorrect passcode. Try again.";
-    pin.value="";pin.focus();
-  }
-});
-
-/* ---------- CIRE TRANSACTIONS / ORDERS DAGA HOME ---------- */
-function cardOf(text){
-  var els=document.querySelectorAll("div,section,article");
-  for(var i=0;i<els.length;i++){
-    if((els[i].textContent||"").trim().indexOf(text)===0 &&
-       els[i].children.length<8)return els[i];
-  }
-  return null;
-}
-function hideHomeCards(){
-  ["Transactions","Orders","Referral"].forEach(function(name){
-    var c=cardOf(name);if(!c)return;
-    if(name==="Referral" &&
-       (c.textContent||"").indexOf("Coming soon")===-1)return;
-    var box=c;
-    while(box.parentElement && box.parentElement.children.length===1){
-      box=box.parentElement;
-    }
-    box.style.display="none";
-  });
-  /* idan grid din ya rage babu komai, a boye shi ma */
-  var tx=cardOf("Transactions");
-  if(tx&&tx.parentElement)tx.parentElement.style.display="none";
-}
-setInterval(hideHomeCards,700);
-
-/* ---------- TRANSACTIONS + ORDERS A CIKIN HISTORY ---------- */
-function historyBox(){
-  return document.querySelector(
-    "#page-history,#historyPage,#view-history,#history,"+
-    "[data-page='history'] section,section[data-page='history']");
-}
-function buildHistory(){
-  if($("xrkHist"))return;
-  var host=historyBox();if(!host)return;
-  var d=document.createElement("div");d.id="xrkHist";
-  d.innerHTML='<div class="tabs">'+
-    '<button id="xrkTabTx" class="on">Transactions</button>'+
-    '<button id="xrkTabOrd">Orders</button></div>'+
-    '<div id="xrkHistList">Loading...</div>';
-  host.appendChild(d);
-  $("xrkTabTx").onclick=function(){tab(true);};
-  $("xrkTabOrd").onclick=function(){tab(false);};
-  tab(true);
-}
-async function tab(isTx){
-  $("xrkTabTx").className=isTx?"on":"";
-  $("xrkTabOrd").className=isTx?"":"on";
-  var list=$("xrkHistList");list.textContent="Loading...";
-  try{
-    var r=await window._geminiPost(
-      {action:isTx?"myTransactions":"myOrders"});
-    var rows=r.transactions||r.orders||r.items||r.rows||[];
-    if(!rows.length){list.innerHTML='<div class="row">Nothing here yet.</div>';return;}
-    list.innerHTML=rows.map(function(x){
-      var title=x.description||x.service||x.plan||x.type||x.network||"Record";
-      var amt=x.amount!==undefined?"₦"+Number(x.amount).toLocaleString():"";
-      var sub=[x.phone||x.recipient||"",x.status||"",
-               x.date||x.createdAt||x.time||""].filter(Boolean).join(" • ");
-      return '<div class="row"><b>'+title+'</b> '+amt+
-             '<small>'+sub+'</small></div>';
-    }).join("");
-  }catch(e){list.innerHTML='<div class="row">'+e.message+'</div>';}
-}
-setInterval(buildHistory,900);
-})();
-</script>
-<!-- END PASSCODE + HISTORY -->
   
 <section id="authScreen" class="auth">  
  <div class="auth-glow auth-glow-one"></div><div class="auth-glow auth-glow-two"></div>  
@@ -2863,26 +2719,236 @@ setInterval(build,800);build();
   fix();
 })();
 </script>
-<!-- END GYARAN WURIN BANNER --><!-- RAGE GIRMAN FLYER DA REFERRAL -->
+<!-- END GYARAN WURIN BANNER --><!-- HADIN GYARA: WELCOME BACK + RAGE FLYER + HISTORY -->
 <style>
-#xrkBanner{
-  min-height:0 !important;
-  padding:13px 16px !important;
-  margin:8px 0 4px !important;
-  border-radius:16px !important;
-}
+body:not(.xrk-unlocked) #customerDashboard,
+body:not(.xrk-unlocked) #view-dashboard,
+body:not(.xrk-unlocked) [id*="dashboard" i],
+body:not(.xrk-unlocked) .dashboard{visibility:hidden !important}
+
+/* Welcome Back kamar hoton */
+#xrkLock{position:fixed;inset:0;z-index:99999;display:none;
+ flex-direction:column;background:#fff;overflow:auto}
+#xrkLockTop{background:linear-gradient(180deg,#f97316,#dc2626 70%,#b91c1c);
+ color:#fff;text-align:center;padding:52px 24px 38px}
+#xrkLockAvatar{width:104px;height:104px;border-radius:50%;background:#fff;
+ margin:0 auto 16px;display:flex;align-items:center;justify-content:center;
+ font-size:42px;font-weight:900;color:#dc2626;border:4px solid rgba(255,255,255,.6)}
+#xrkLockTop h2{margin:0;font-size:34px;font-weight:900}
+#xrkLockName{margin-top:6px;font-size:19px;font-weight:700;opacity:.95}
+#xrkLockBody{padding:34px 26px;text-align:center}
+#xrkLockField{display:flex;align-items:center;gap:12px;background:#fff;
+ border:1px solid #f0f0f0;border-radius:16px;padding:6px 18px;
+ box-shadow:0 8px 24px rgba(0,0,0,.08)}
+#xrkLockPin{flex:1;border:0;outline:none;font-size:19px;padding:14px 0;
+ letter-spacing:6px;background:transparent}
+#xrkFinger{margin:24px auto 4px;background:none;border:0;font-size:21px;
+ font-weight:800;cursor:pointer}
+#xrkSignIn{width:100%;margin-top:20px;padding:19px;border:0;border-radius:16px;
+ background:linear-gradient(90deg,#b91c1c,#7f1d1d);color:#fff;
+ font-size:17px;font-weight:900;letter-spacing:1px;cursor:pointer}
+#xrkLockMsg{color:#dc2626;font-size:14px;min-height:20px;margin-top:12px}
+#xrkForgot{color:#666;margin-top:22px;font-size:15px}
+#xrkSignout{color:#dc2626;font-weight:800;background:none;border:0;
+ font-size:17px;margin-top:14px;cursor:pointer}
+
+/* rage flyer da referral */
+#xrkBanner{min-height:0 !important;padding:13px 16px !important;
+ margin:8px 0 4px !important;border-radius:16px !important}
 #xrkBanner h3{font-size:16px !important;margin:0 0 2px !important}
 #xrkBanner p{font-size:12px !important;line-height:1.3 !important}
 #xrkDots{margin:0 0 6px !important}
 #xrkDots span{width:6px !important;height:6px !important}
 #xrkDots span.on{width:16px !important}
-#xrkEarn{
-  padding:12px 58px !important;
-  margin:0 0 10px !important;
-  border-radius:16px !important;
-}
+#xrkEarn{padding:12px 58px !important;margin:0 0 10px !important;
+ border-radius:16px !important}
 #xrkEarn h3{font-size:15px !important;margin:0 0 2px !important}
 #xrkEarn p{font-size:11.5px !important;line-height:1.3 !important}
+
+/* History tabs */
+#xrkHist{margin:14px 0}
+#xrkHist .tabs{display:flex;gap:8px;margin-bottom:12px}
+#xrkHist .tabs button{flex:1;padding:12px;border:0;border-radius:12px;
+ background:#f1f1f4;font-weight:800}
+#xrkHist .tabs button.on{background:#d9001f;color:#fff}
+#xrkHist .row{background:#fff;border:1px solid #f0f0f0;border-radius:14px;
+ padding:13px;margin-bottom:9px;font-size:14px}
+#xrkHist .row small{color:#888;display:block;margin-top:3px}
 </style>
-<!-- END RAGE GIRMAN FLYER -->
+
+<div id="xrkLock">
+  <div id="xrkLockTop">
+    <div id="xrkLockAvatar">X</div>
+    <h2>Welcome Back</h2>
+    <div id="xrkLockName"></div>
+  </div>
+  <div id="xrkLockBody">
+    <div id="xrkLockField">
+      <span>🔑</span>
+      <input id="xrkLockPin" type="password" inputmode="numeric"
+             maxlength="6" placeholder="Passcode">
+      <span id="xrkEye" style="cursor:pointer">👁️</span>
+    </div>
+    <button id="xrkFinger">🫆 Fingerprint</button>
+    <button id="xrkSignIn">SIGN IN</button>
+    <div id="xrkLockMsg"></div>
+    <div id="xrkForgot">Forgot your Passcode or this is not you?</div>
+    <button id="xrkSignout">Signout</button>
+  </div>
+</div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+var lock=$("xrkLock"),pin=$("xrkLockPin"),msg=$("xrkLockMsg");
+
+function unlock(){
+  sessionStorage.setItem("xrkUnlocked","1");
+  document.body.classList.add("xrk-unlocked");
+  lock.style.display="none";
+}
+function findName(){
+  var n=localStorage.getItem("xrkUsername")||"";
+  if(!n){
+    var els=document.querySelectorAll("h1,h2,h3,div,span");
+    for(var i=0;i<els.length;i++){
+      var t=(els[i].textContent||"").trim();
+      if(t.indexOf("Welcome back")>-1 && t.length<60){
+        var m=t.match(/Welcome back!?\s*[•·-]?\s*(?:Good \w+)?\s*(\S+)?/i);
+        if(m&&m[1]){n=m[1];break;}
+      }
+    }
+  }
+  if(n){
+    $("xrkLockName").textContent=n;
+    $("xrkLockAvatar").textContent=n.charAt(0).toUpperCase();
+    localStorage.setItem("xrkUsername",n);
+  }
+}
+if(sessionStorage.getItem("xrkUnlocked")==="1"){
+  document.body.classList.add("xrk-unlocked");
+}else{
+  var wait=setInterval(function(){
+    if(window._xToken){
+      clearInterval(wait);
+      findName();
+      lock.style.display="flex";
+      window._geminiPost({action:"securityStatus"}).then(function(r){
+        if(r && r.passcodeSet===false)unlock();
+      }).catch(function(){});
+    }
+  },200);
+}
+async function tryUnlock(){
+  if(pin.value.length<6){msg.textContent="Enter your 6-digit passcode.";return;}
+  msg.textContent="Checking...";
+  try{
+    await window._geminiPost({action:"verifyPasscode",passcode:pin.value});
+    msg.textContent="";unlock();
+  }catch(e){
+    msg.textContent="Incorrect passcode. Try again.";
+    pin.value="";pin.focus();
+  }
+}
+pin.addEventListener("input",function(){
+  pin.value=pin.value.replace(/\D/g,"").slice(0,6);
+  if(pin.value.length===6)tryUnlock();
+});
+$("xrkSignIn").onclick=tryUnlock;
+$("xrkEye").onclick=function(){
+  pin.type=pin.type==="password"?"text":"password";
+};
+$("xrkFinger").onclick=async function(){
+  var cred=localStorage.getItem("xrkCredId");
+  if(!cred||!window.PublicKeyCredential){
+    msg.textContent="Fingerprint not set up yet. Use your passcode.";
+    return;
+  }
+  try{
+    var id=Uint8Array.from(atob(cred),function(c){return c.charCodeAt(0);});
+    await navigator.credentials.get({publicKey:{
+      challenge:crypto.getRandomValues(new Uint8Array(32)),
+      allowCredentials:[{type:"public-key",id:id}],
+      userVerification:"required",timeout:60000}});
+    unlock();
+  }catch(e){msg.textContent="Fingerprint failed. Use your passcode.";}
+};
+$("xrkSignout").onclick=function(){
+  sessionStorage.removeItem("xrkUnlocked");
+  var btns=document.querySelectorAll("button,a");
+  for(var i=0;i<btns.length;i++){
+    var t=(btns[i].textContent||"").trim().toLowerCase();
+    if(t==="logout"||t==="sign out"||t==="signout"){btns[i].click();return;}
+  }
+  location.reload();
+};
+
+/* cire Transactions / Orders / Referral Coming soon daga Home */
+function cardOf(text){
+  var els=document.querySelectorAll("div,section,article");
+  for(var i=0;i<els.length;i++){
+    if((els[i].textContent||"").trim().indexOf(text)===0 &&
+       els[i].children.length<8)return els[i];
+  }
+  return null;
+}
+function hideHomeCards(){
+  ["Transactions","Orders","Referral"].forEach(function(name){
+    var c=cardOf(name);if(!c)return;
+    if(name==="Referral" &&
+       (c.textContent||"").indexOf("Coming soon")===-1)return;
+    var box=c;
+    while(box.parentElement && box.parentElement.children.length===1){
+      box=box.parentElement;
+    }
+    box.style.display="none";
+  });
+  var tx=cardOf("Transactions");
+  if(tx&&tx.parentElement)tx.parentElement.style.display="none";
+}
+setInterval(hideHomeCards,700);
+
+/* Transactions + Orders a History */
+function buildHistory(){
+  if($("xrkHist"))return;
+  var host=document.querySelector(
+    "#page-history,#historyPage,#view-history,#history,"+
+    "[data-page='history'] section,section[data-page='history']");
+  if(!host)return;
+  var d=document.createElement("div");d.id="xrkHist";
+  d.innerHTML='<div class="tabs">'+
+    '<button id="xrkTabTx" class="on">Transactions</button>'+
+    '<button id="xrkTabOrd">Orders</button></div>'+
+    '<div id="xrkHistList">Loading...</div>';
+  host.appendChild(d);
+  $("xrkTabTx").onclick=function(){tab(true);};
+  $("xrkTabOrd").onclick=function(){tab(false);};
+  tab(true);
+}
+async function tab(isTx){
+  $("xrkTabTx").className=isTx?"on":"";
+  $("xrkTabOrd").className=isTx?"":"on";
+  var list=$("xrkHistList");list.textContent="Loading...";
+  try{
+    var r=await window._geminiPost(
+      {action:isTx?"myTransactions":"myOrders"});
+    var rows=r.transactions||r.orders||r.items||r.rows||[];
+    if(!rows.length){
+      list.innerHTML='<div class="row">Nothing here yet.</div>';return;
+    }
+    list.innerHTML=rows.map(function(x){
+      var title=x.description||x.service||x.plan||x.type||x.network||"Record";
+      var amt=x.amount!==undefined?
+        "₦"+Number(x.amount).toLocaleString():"";
+      var sub=[x.phone||x.recipient||"",x.status||"",
+               x.date||x.createdAt||x.time||""].filter(Boolean).join(" • ");
+      return '<div class="row"><b>'+title+'</b> '+amt+
+             '<small>'+sub+'</small></div>';
+    }).join("");
+  }catch(e){list.innerHTML='<div class="row">'+e.message+'</div>';}
+}
+setInterval(buildHistory,900);
+})();
+</script>
+<!-- END HADIN GYARA -->
 </body></html>
