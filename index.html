@@ -1014,7 +1014,7 @@ setTimeout(function(){
 var HA={
 "Dashboard":"Dashboard","Buy Services":"Saye","My Wallet":"Wallet Dina","Wallet Transactions":"Ma'amalolin Wallet","My Orders":"Orders Dina","Referral & Commission":"Referral da Commission","Profile":"Profile","Settings":"Settings","Admin":"Admin","Logout":"Fita","Welcome":"Barka da zuwa","Notification":"Sanarwa","Wallet Balance":"Kudin Wallet","Refresh":"Sabunta","Transactions":"Ma'amaloli","Recent ledger":"Na baya-bayan nan","Orders":"Orders","Recent orders":"Orders na baya-bayan nan","Referral":"Referral","Coming soon":"Nan gaba","Coming Soon":"Nan Gaba","Our Services":"Services Dinmu","Buy Data":"Sayi Data","All networks":"Duk networks","Airtime":"Airtime","Cable TV":"Cable TV","Electricity":"Wutar Lantarki","Exam Pins":"Exam Pins","Bulk SMS":"Bulk SMS","Recharge PIN":"Recharge PIN","Airtime Swap":"Musayar Airtime","Home":"Gida","Wallet":"Wallet","Buy":"Saye","History":"Tarihi",
 "Select Network":"Zabi Network","Select Provider":"Zabi Provider","Select Plan":"Zabi Plan","Phone Number":"Lambar Waya","Enter phone number":"Sa lambar waya","Buy Now":"Saye Yanzu","Load Plans":"Kawo Plans","Verify":"Tabbatar","Smartcard / IUC Number":"Lambar Smartcard / IUC","Enter amount":"Sa adadi","Amount":"Adadi","Fund Wallet":"Cika Wallet","Manual Funding":"Cikawa da Hannu","Pay with Paystack":"Biya da Paystack","Get Virtual Account":"Sami Virtual Account",
-"Change Password":"Canza Password","Current password":"Password na yanzu","New password":"Sabon password","Reset password by email":"Sake password ta email","Transaction PIN":"PIN na Saye","PIN is required for every purchase.":"Ana bukatar PIN a duk saye.","Current PIN (leave empty if setting for the first time)":"PIN na yanzu (ka bar shi fanko idan farko ne)","New PIN":"Sabon PIN","Set PIN":"Sa PIN","Reset PIN":"Sake PIN",
+"Change Password":"Canza Password","Current password":"Password na yanzu","New password":"Sabon password","Reset password by email":"Sake password ta email","Transaction PIN":"PIN na Saye","PIN is required for every purchase.":"Ana bukatar PIN a duk saye.","Current PIN (leave empty if setting for the first time)":"PIN na yu (ka bar shi fanko idan farko ne)","New PIN":"Sabon PIN","Set PIN":"Sa PIN","Reset PIN":"Sake PIN",
 "Language":"Harshe","English":"Turanci (English)","Hausa":"Hausa","Choose app language. English is the default.":"Zabi harshen app. Turanci ne na asali.",
 "Contact Us":"Tuntube Mu","About Us":"Game da Mu","Support":"Taimako","Live Chat":"Live Chat","Become an Agent":"Zama Agent","Copy":"Kwafa","Submit Verification":"Tura Tabbatarwa","Verified":"An Tabbatar","Not verified":"Ba a tabbatar ba","Full name":"Cikakken suna","Email":"Email","Phone (optional)":"Waya (idan kana so)","Password":"Password","Login":"Shiga","Create Account":"Bude Account","Forgot password?":"Ka manta password?","Login to Account":"Shiga Account"
 };
@@ -1667,7 +1667,7 @@ function wire(){
  $("vTabRedeem").onclick=function(){tab("Redeem");};
  $("vTabMine").onclick=function(){tab("Mine");};
  $("vModeData").onclick=function(){mode="data";$("vModeData").className="on";$("vModeAir").className="";$("vDataBox").style.display="";$("vAirBox").style.display="none";};
- $("vModeAir").onclick=function(){mode="airtime";$("vModeAir").className="on";$("vModeData").className="";$("vAirBox").style.display="";$("vDataBox").style.display="none";};
+ $("vModeAir").onclick=function(){mode="airtime";$("vModeAir").className="on";$("vModeData").className="";$("vDataBox").style.display="none";$("vAirBox").style.display="";};
  $("vNet").onchange=async function(){
   selPlan=null;plans=[];if(!$("vNet").value||mode!=="data")return;
   $("vPlan").innerHTML='<option value="">Loading plans...</option>';
@@ -1927,6 +1927,75 @@ function addBioSetting(){
   if(ref)m.insertBefore(b,ref);else m.appendChild(b);
 }
 addBioSetting();setInterval(addBioSetting,1000);
+})();
+</script>
+
+<!-- BULK SMS FIX: kada ya koma Coming Soon -->
+<script>
+(function(){
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function money(v){return "₦"+Number(v||0).toLocaleString("en-NG",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function openSmsFallback(){
+  var page=$("page-services");if(!page)return;
+  var nav=document.querySelector('.nav[data-page="services"]');if(nav)nav.click();
+  var p=$("smsFixPanel");
+  if(!p){
+    p=document.createElement("div");p.className="panel";p.id="smsFixPanel";p.style.marginTop="18px";
+    p.innerHTML='<h3>Bulk SMS</h3>'+
+    '<div class="field"><label>Sender ID (3-11 letters)</label><input id="smsFixSender" maxlength="11" placeholder="XERCKSON"></div>'+
+    '<div class="field"><label>Recipients (one per line or comma)</label><textarea id="smsFixTo" rows="4" style="width:100%;padding:11px;border-radius:12px" placeholder="08031234567, 08061234567"></textarea></div>'+
+    '<div class="field"><label>Message</label><textarea id="smsFixMsg" rows="4" maxlength="905" style="width:100%;padding:11px;border-radius:12px" placeholder="Type your message"></textarea></div>'+
+    '<p class="muted" id="smsFixTotal"></p>'+
+    '<button class="primary full" id="smsFixBuy" type="button">Send Bulk SMS</button>'+
+    '<div class="status" id="smsFixStatus"></div>';
+    page.appendChild(p);
+    function upd(){
+      var nums=$("smsFixTo").value.split(/[\s,;]+/).filter(function(n){return /^(\+?234|0)\d{10}$/.test(n);});
+      var len=$("smsFixMsg").value.length;
+      var pages=len<=160?1:Math.ceil(len/153);
+      $("smsFixTotal").textContent=nums.length+" recipient(s) • "+len+" chars • "+pages+" page(s) • Total: "+money(8*pages*nums.length);
+    }
+    $("smsFixTo").oninput=upd;$("smsFixMsg").oninput=upd;upd();
+    $("smsFixBuy").onclick=async function(){
+      if(!/^[A-Za-z]{3,11}$/.test($("smsFixSender").value.trim())){$("smsFixStatus").textContent="Sender ID must be 3-11 letters.";return;}
+      if(!$("smsFixMsg").value.trim()){$("smsFixStatus").textContent="Type message first.";return;}
+      var pin=prompt("Enter your 4-digit transaction PIN to continue.");if(!pin)return;
+      var req="XRK_"+Date.now()+"_"+Math.random().toString(36).slice(2,9).toUpperCase();
+      $("smsFixStatus").textContent="Processing, do not press again...";
+      try{
+        var r=await window._geminiPost({action:"moreBuy",service:"sms",sender:$("smsFixSender").value.trim(),to:$("smsFixTo").value.trim(),msg:$("smsFixMsg").value.trim(),pin:pin.trim(),requestId:req});
+        $("smsFixStatus").textContent="Status: "+(r.status||"UNKNOWN")+"\nAmount: "+money(r.amount)+"\nRequest ID: "+(r.requestId||req)+(r.resultText?"\n"+r.resultText:"");
+      }catch(e){$("smsFixStatus").textContent="UNKNOWN: "+e.message+"\nCheck My Orders. Request ID: "+req;}
+    };
+  }
+  ["dataPanel","airtimePanel","cablePanel","svcPanel","morePanel","voucherPanel"].forEach(function(id){
+    var el=$(id);if(el)el.style.display="none";
+  });
+  p.style.display="block";p.classList.remove("hidden");
+  var anchor=null;
+  document.querySelectorAll("#allServices .service").forEach(function(b){
+    if(b.textContent.indexOf("Bulk SMS")>-1)anchor=b;
+  });
+  if(anchor)anchor.after(p);
+  setTimeout(function(){p.scrollIntoView({behavior:"smooth",block:"start"});},100);
+}
+function fix(){
+  document.querySelectorAll("#dashServices .service,#allServices .service").forEach(function(b){
+    if(b.textContent.indexOf("Bulk SMS")===-1)return;
+    b.disabled=false;
+    var s=b.querySelector("small");if(s)s.textContent="Available";
+    if(!b.dataset.smsFixed){
+      b.dataset.smsFixed="1";
+      var old=b.onclick;
+      b.onclick=function(){
+        if($("morePanel")&&old){old.call(b);}
+        else openSmsFallback();
+      };
+    }
+  });
+}
+fix();setInterval(fix,700);
 })();
 </script>
 </body></html>
