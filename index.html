@@ -944,29 +944,13 @@ var standalone=window.matchMedia('(display-mode: standalone)').matches||window.n
 if(standalone||localStorage.getItem('xrkInstallDone'))return;
 var dismissed=+localStorage.getItem('xrkInstallLater')||0;
 if(Date.now()-dismissed<3*24*60*60*1000)return;
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;window.__xrkDeferred=e;setTimeout(function(){box.style.display='block';},1500);});
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;setTimeout(function(){box.style.display='block';},1500);});
+setTimeout(function(){if(!deferred){txt.textContent='Danna Install domin saka app din a wayarka.';}box.style.display='block';},2000);
 var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
 if(ios){txt.textContent='Danna Share, sannan Add to Home Screen.';btn.textContent='Na gane';setTimeout(function(){box.style.display='block';},1500);}
-btn.onclick=function(){if(deferred){deferred.prompt();deferred.userChoice.then(function(c){if(c.outcome==='accepted')localStorage.setItem('xrkInstallDone','1');box.style.display='none';deferred=null;});}else{box.style.display='none';}};
+btn.onclick=function(){if(deferred){deferred.prompt();deferred.userChoice.then(function(c){if(c.outcome==='accepted')localStorage.setItem('xrkInstallDone','1');box.style.display='none';deferred=null;});}else{alert(/iphone|ipad|ipod/i.test(navigator.userAgent)?'Danna Share, sannan Add to Home Screen.':'Danna digo uku \u22ee a saman Chrome, sannan Install app.');}};
 later.onclick=function(){localStorage.setItem('xrkInstallLater',Date.now());box.style.display='none';};
 window.addEventListener('appinstalled',function(){localStorage.setItem('xrkInstallDone','1');box.style.display='none';});
-})();</script>
-<script>(function(){
-function addBtn(){
- var m=document.getElementById('xrkSetMenu'); if(!m||document.getElementById('xrkInstallSet'))return;
- var b=document.createElement('button'); b.id='xrkInstallSet'; b.type='button';
- var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
- b.innerHTML=standalone?'📲 App Installed <span>✓</span>':'📲 Install App <span>›</span>';
- var logout=m.querySelector('[data-a="logout"]');
- if(logout)m.insertBefore(b,logout); else m.appendChild(b);
- b.onclick=function(){
-  if(standalone){alert('App din ya riga ya install a wayarka.');return;}
-  if(window.__xrkDeferred){window.__xrkDeferred.prompt();window.__xrkDeferred.userChoice.then(function(c){if(c.outcome==='accepted')localStorage.setItem('xrkInstallDone','1');window.__xrkDeferred=null;});return;}
-  if(/iphone|ipad|ipod/i.test(navigator.userAgent))alert('Domin install:\n1. Danna Share a kasa\n2. Zabi Add to Home Screen\n3. Danna Add');
-  else alert('Domin install:\n1. Danna digo uku ⋮ a saman Chrome\n2. Zabi Install app ko Add to Home screen\n3. Danna Install');
- };
-}
-setInterval(addBtn,700); addBtn();
 })();</script>
 </body> -->
 <style>
