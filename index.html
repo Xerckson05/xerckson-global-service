@@ -2427,7 +2427,7 @@ var SERVICES=[["🚌","Bus Ticket","bus","From where to where? Date? How many pa
 function panel(){
  var p=$("travelPanel");if(p)return p;
  p=document.createElement("div");p.id="travelPanel";p.className="panel";p.style.display="none";
- p.innerHTML='<h3 id="travelTitle"></h3><div class="field"><label>Your name</label><input id="travelName" placeholder="Full name"></div><div class="field"><label>Phone / WhatsApp</label><input id="travelPhone" placeholder="080..."></div><div class="field"><label>Details</label><textarea id="travelDetails" rows="4"></textarea></div><button class="primary full" id="travelSend" type="button">Send Order on WhatsApp</button><p class="muted">We will confirm price and availability on WhatsApp before payment.</p>';
+ p.innerHTML='<h3 id="travelTitle"></h3><div class="field"><label>Your name</label><input id="travelName" placeholder="Full name"></div><div class="field"><label>Phone / WhatsApp</label><input id="travelPhone" placeholder="080..."></div><div class="field"><label>Details</label><textarea id="travelDetails" rows="4" style="width:100%;box-sizing:border-box"></textarea></div><button class="primary full" id="travelSend" type="button">Send Order on WhatsApp</button><p class="muted">We will confirm price and availability on WhatsApp before payment.</p>';
  var g=$("dashServices");if(g&&g.parentNode)g.parentNode.insertBefore(p,g.nextSibling);
  $("travelSend").onclick=function(){
   var msg="Hello Xerckson Global Service.\nService: "+$("travelTitle").textContent+"\nName: "+$("travelName").value.trim()+"\nPhone: "+$("travelPhone").value.trim()+"\nDetails: "+$("travelDetails").value.trim();
