@@ -1,4 +1,12 @@
-<!DOCTYPE html>  <html lang="en"><head>  
+<!DOCTYPE html>  <html lang="en"><!-- AUTH LOADING: kada login ya bayyana kafin Firebase ya gama -->
+<style>
+html.xrk-wait #authScreen{visibility:hidden}
+html.xrk-wait::before{content:"X";position:fixed;inset:0;z-index:999999;display:grid;place-items:center;background:radial-gradient(ellipse at 50% -12%,rgba(229,9,36,.27),transparent 45%),#08090c;color:#fff;font:italic 900 64px Arial}
+html.xrk-wait::after{content:"XERCKSON GLOBAL SERVICE";position:fixed;left:0;right:0;top:58%;z-index:999999;text-align:center;color:#ff334e;font:900 12px Arial;letter-spacing:4px}
+</style>
+<script>
+try{if(localStorage.getItem("xrkLoggedIn")==="1")document.documentElement.classList.add("xrk-wait");}catch(e){}
+</script><head>  
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">  
 <title>Xerckson Global Service</title><link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#e50914">
@@ -1749,6 +1757,30 @@ function clean(){
   });
 }
 clean();setInterval(clean,700);
+})();
+</script><script>
+(function(){
+function done(){document.documentElement.classList.remove("xrk-wait");}
+function check(){
+  var app=document.getElementById("appScreen");
+  var auth=document.getElementById("authScreen");
+  if(app&&!app.classList.contains("hidden")){
+    try{localStorage.setItem("xrkLoggedIn","1");}catch(e){}
+    done();return true;
+  }
+  return false;
+}
+check();
+var obs=new MutationObserver(check);
+var app=document.getElementById("appScreen");
+if(app)obs.observe(app,{attributes:true,attributeFilter:["class"]});
+setTimeout(done,4000);
+["logoutBtn","logoutBtn2"].forEach(function(id){
+  var b=document.getElementById(id);
+  if(b)b.addEventListener("click",function(){
+    try{localStorage.removeItem("xrkLoggedIn");}catch(e){}
+  });
+});
 })();
 </script>
 </body></html>
