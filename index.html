@@ -1724,5 +1724,31 @@ function settingsExtra(){
 }
 settingsExtra();setInterval(settingsExtra,1000);
 })();
+</script><!-- FINAL: NO PASSCODE + HOME CLEAN + BUY DATA FIRST -->
+<script>
+(function(){
+try{localStorage.removeItem("xerckson_locked");}catch(e){}
+function clean(){
+  var lock=document.getElementById("lockScreen");
+  if(lock)lock.remove();
+  ["dashTxCount","dashOrderCount"].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el){var p=el.closest(".panel");if(p)p.style.display="none";}
+  });
+  ["dashServices","allServices"].forEach(function(gid){
+    var g=document.getElementById(gid);if(!g)return;
+    var cards=Array.prototype.slice.call(g.querySelectorAll(".service"));
+    cards.sort(function(a,b){
+      var an=(a.querySelector("strong")||a).textContent.trim();
+      var bn=(b.querySelector("strong")||b).textContent.trim();
+      if(an==="Buy Data")return -1;
+      if(bn==="Buy Data")return 1;
+      return 0;
+    });
+    cards.forEach(function(c){g.appendChild(c);});
+  });
+}
+clean();setInterval(clean,700);
+})();
 </script>
 </body></html>
