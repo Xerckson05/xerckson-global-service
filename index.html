@@ -1995,5 +1995,259 @@ function fix(){
 }
 fix();setInterval(fix,700);
 })();
+</script><!-- XERCKSON WELCOME BACK LOCK (HOTO LAYOUT + XERCKSON THEME) -->
+<style>
+#xrkLock{
+  position:fixed;inset:0;z-index:999998;display:none;overflow:auto;
+  font-family:Arial,sans-serif;color:#fff;
+  background:radial-gradient(ellipse at 50% -12%,rgba(229,9,36,.30),transparent 48%),
+             radial-gradient(ellipse at 0% 100%,rgba(229,9,36,.14),transparent 38%),#08090c;
+}
+#xrkLock.on{display:block}
+#xrkLock .top2{
+  position:relative;text-align:center;padding:54px 20px 34px;
+  background:linear-gradient(180deg,rgba(229,9,36,.24),rgba(13,14,18,.15) 75%,transparent);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+#xrkLock .ava{
+  position:relative;width:112px;height:112px;margin:0 auto 18px;border-radius:50%;
+  background:radial-gradient(circle at 35% 25%,#41434a,#17191f 62%,#090a0d);
+  border:2px solid #f12643;
+  box-shadow:0 0 0 4px rgba(229,9,36,.12),0 0 28px rgba(229,9,36,.38),inset 0 0 18px rgba(255,255,255,.08);
+  overflow:hidden;display:grid;place-items:center;color:#fff;font-size:38px;font-weight:900;
+}
+#xrkLock .ava:after{
+  content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,.22);border-radius:50%;pointer-events:none;
+}
+#xrkLock .ava img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+#xrkLock h2{margin:0;font-size:30px;font-weight:900;letter-spacing:-.3px;color:#fff}
+#xrkLock .nm{margin-top:8px;font-size:17px;font-weight:700;color:#ff5268;letter-spacing:.6px}
+#xrkLock .body2{max-width:430px;margin:0 auto;padding:34px 20px 44px}
+#xrkLock .lock-card{
+  background:linear-gradient(155deg,rgba(29,30,36,.98),rgba(13,14,18,.99) 72%);
+  border:1px solid rgba(255,255,255,.12);border-top:3px solid #f01835;border-radius:24px;
+  padding:24px 20px 22px;
+  box-shadow:0 24px 65px rgba(0,0,0,.62),0 0 36px rgba(229,9,36,.12);
+}
+#xrkLock .pw{
+  display:flex;align-items:center;gap:12px;
+  background:#0b0c10;border:1px solid #373a43;border-radius:14px;
+  padding:4px 14px;box-shadow:inset 0 1px 5px rgba(0,0,0,.28);
+}
+#xrkLock .pw:focus-within{
+  border-color:#f02a45;box-shadow:0 0 0 3px rgba(229,9,36,.16),inset 0 1px 5px rgba(0,0,0,.25);
+}
+#xrkLock .pw input{
+  flex:1;border:0!important;outline:0;padding:14px 0;font-size:16px;
+  background:transparent!important;color:#fff!important;
+}
+#xrkLock .pw input::placeholder{color:#737985}
+#xrkLock .eye{background:none;border:0;font-size:19px;cursor:pointer;color:#aeb2ba}
+#xrkLock .finger{
+  display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.10);border-radius:14px;
+  margin:22px 0 18px;padding:13px;font-size:18px;font-weight:800;color:#fff;cursor:pointer;
+  transition:border-color .2s,background .2s;
+}
+#xrkLock .finger:hover{border-color:#f02a45;background:rgba(229,9,36,.10)}
+#xrkLock .signin{
+  width:100%;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px;
+  background:linear-gradient(105deg,#d90824,#f51e3b 58%,#c9001d);
+  color:#fff;font-size:16px;font-weight:900;letter-spacing:1.2px;cursor:pointer;
+  box-shadow:0 10px 24px rgba(229,9,36,.30),inset 0 1px rgba(255,255,255,.18);
+}
+#xrkLock .msg{text-align:center;color:#ff9aa8;font-size:13px;min-height:18px;margin-top:12px;white-space:pre-line}
+#xrkLock .forgot{text-align:center;color:#aeb2ba;font-size:14px;margin:24px 0 14px;cursor:pointer}
+#xrkLock .forgot:hover{color:#fff;text-decoration:underline}
+#xrkLock .out{display:block;margin:0 auto;background:none;border:0;color:#ff334e;font-size:17px;font-weight:800;cursor:pointer}
+</style>
+
+<div id="xrkLock" aria-modal="true" role="dialog">
+  <div class="top2">
+    <div class="ava"><img src="logo.png" alt="Xerckson logo" onerror="this.remove();this.parentNode.textContent='X'"></div>
+    <h2>Welcome Back</h2>
+    <div class="nm" id="xrkLockName">xerckson</div>
+  </div>
+  <div class="body2">
+    <div class="lock-card">
+      <form id="xrkLockForm">
+        <div class="pw">
+          <span aria-hidden="true">🔑</span>
+          <input id="xrkLockPw" type="password" placeholder="Password" autocomplete="current-password" required>
+          <button type="button" class="eye" id="xrkLockEye" aria-label="Show/hide password">🙈</button>
+        </div>
+        <button type="button" class="finger" id="xrkLockFinger">
+          <span style="font-size:28px;line-height:1">🫆</span>
+          <span>Fingerprint</span>
+        </button>
+        <button class="signin" type="submit">SIGN IN</button>
+        <div class="msg" id="xrkLockMsg"></div>
+      </form>
+      <div class="forgot" id="xrkLockForgot">Forgot your Password or this is not you?</div>
+      <button class="out" id="xrkLockOut" type="button">Signout</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+var LOCK_MINUTES = 3; // 2 zuwa 5 mintuna
+var LOCK_MS = LOCK_MINUTES * 60 * 1000;
+var lock = document.getElementById("xrkLock");
+
+function $(id){return document.getElementById(id);}
+function loggedIn(){var a=$("appScreen");return a&&!a.classList.contains("hidden");}
+
+function saveUser(){
+  if(!loggedIn())return;
+  try{
+    localStorage.setItem("xrkLoggedIn","1");
+    var em=$("profileEmail");if(em&&em.value)localStorage.setItem("xrkEmail",em.value.trim());
+    var nm=$("welcomeName");if(nm&&nm.textContent.trim())localStorage.setItem("xrkName",nm.textContent.trim());
+  }catch(e){}
+  document.documentElement.classList.remove("xrk-wait");
+}
+
+function touch(){
+  if(!lock.classList.contains("on")){
+    try{localStorage.setItem("xrkLastSeen",String(Date.now()));}catch(e){}
+  }
+}
+
+function showLock(){
+  if(!loggedIn())return;
+  var name = localStorage.getItem("xrkName") || ($("welcomeName") && $("welcomeName").textContent.trim()) || "xerckson";
+  $("xrkLockName").textContent = name;
+  $("xrkLockPw").value = "";
+  $("xrkLockMsg").textContent = "";
+  lock.classList.add("on");
+}
+
+function hideLock(){lock.classList.remove("on");touch();}
+
+function checkAway(){
+  if(!loggedIn())return;
+  var last = Number(localStorage.getItem("xrkLastSeen")||0);
+  if(last && (Date.now() - last) >= LOCK_MS) showLock();
+  else touch();
+}
+
+var appEl = $("appScreen");
+if(appEl){
+  new MutationObserver(function(){saveUser();}).observe(appEl,{attributes:true,attributeFilter:["class"]});
+}
+saveUser();
+setTimeout(function(){document.documentElement.classList.remove("xrk-wait");checkAway();},1000);
+setInterval(function(){saveUser();if(!document.hidden && !lock.classList.contains("on"))touch();},5000);
+
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){try{localStorage.setItem("xrkLastSeen",String(Date.now()));}catch(e){}}
+  else checkAway();
+});
+window.addEventListener("pagehide",function(){try{localStorage.setItem("xrkLastSeen",String(Date.now()));}catch(e){}});
+window.addEventListener("focus",checkAway);
+
+$("xrkLockEye").onclick=function(){
+  var i=$("xrkLockPw");
+  var isPw=i.type==="password";
+  i.type=isPw?"text":"password";
+  this.textContent=isPw?"👁":"🙈";
+};
+
+$("xrkLockForm").onsubmit=function(e){
+  e.preventDefault();
+  var pw=$("xrkLockPw").value;
+  var email=localStorage.getItem("xrkEmail")||($("profileEmail")&&$("profileEmail").value.trim())||"";
+  if(!pw){$("xrkLockMsg").textContent="Saka password dinka.";return;}
+  if(!email){$("xrkLockMsg").textContent="Ba a sami email ba. Danna Signout ka sake login.";return;}
+  $("xrkLockMsg").textContent="Ana tabbatar da password...";
+  $("loginEmail").value=email;$("loginPassword").value=pw;
+  var before=$("authStatus").textContent;
+  $("loginForm").requestSubmit();
+  var tries=0,t=setInterval(function(){
+    tries++;
+    var st=$("authStatus").textContent;
+    if(st&&st!==before&&/failed|wrong|invalid/i.test(st)){
+      clearInterval(t);$("xrkLockMsg").textContent="Password ba daidai ba ne. Sake gwadawa.";
+    }else if(tries>=16){clearInterval(t);hideLock();}
+  },250);
+};
+
+function b64(buf){return btoa(String.fromCharCode.apply(null,new Uint8Array(buf)));}
+function unb64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0);}).buffer;}
+
+async function enrollBio(email){
+  if(!window.PublicKeyCredential||!email)return false;
+  var c=await navigator.credentials.create({publicKey:{
+    challenge:crypto.getRandomValues(new Uint8Array(32)),
+    rp:{name:"Xerckson Global Service"},
+    user:{id:crypto.getRandomValues(new Uint8Array(16)),name:email,displayName:localStorage.getItem("xrkName")||email},
+    pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],
+    authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"},
+    timeout:60000
+  }});
+  localStorage.setItem("xrkBio_"+email,b64(c.rawId));
+  return true;
+}
+
+$("xrkLockFinger").onclick=async function(){
+  var email=localStorage.getItem("xrkEmail")||($("profileEmail")&&$("profileEmail").value.trim())||"";
+  if(!window.PublicKeyCredential){
+    $("xrkLockMsg").textContent="Na'urar ba ta goyon bayan Fingerprint a browser ɗin nan. Yi amfani da password.";
+    return;
+  }
+  var saved=email?localStorage.getItem("xrkBio_"+email):"";
+  try{
+    if(!saved){
+      $("xrkLockMsg").textContent="Ana kunna Fingerprint a wannan wayar...";
+      await enrollBio(email);
+      hideLock();
+      return;
+    }
+    await navigator.credentials.get({publicKey:{
+      challenge:crypto.getRandomValues(new Uint8Array(32)),
+      allowCredentials:[{type:"public-key",id:unb64(saved)}],
+      userVerification:"required",timeout:60000
+    }});
+    hideLock();
+  }catch(e){
+    $("xrkLockMsg").textContent="Fingerprint bai yi nasara ba. Saka password a sama.";
+  }
+};
+
+$("xrkLockForgot").onclick=function(){
+  var email=localStorage.getItem("xrkEmail")||"";
+  if(email)$("loginEmail").value=email;
+  lock.classList.remove("on");
+  var b=$("forgotBtn");if(b)b.click();
+};
+
+function fullLogout(){
+  try{localStorage.removeItem("xrkLoggedIn");localStorage.removeItem("xrkLastSeen");}catch(e){}
+  lock.classList.remove("on");
+  var b=$("logoutBtn");if(b)b.click();
+}
+$("xrkLockOut").onclick=fullLogout;
+["logoutBtn","logoutBtn2"].forEach(function(id){
+  var b=$(id);if(b)b.addEventListener("click",function(){
+    try{localStorage.removeItem("xrkLoggedIn");localStorage.removeItem("xrkLastSeen");}catch(e){}
+  });
+});
+
+function addBioSetting(){
+  var m=$("xrkSetMenu");if(!m||m.dataset.bio)return;m.dataset.bio="1";
+  var b=document.createElement("button");
+  b.innerHTML="🫆 Fingerprint / Face ID <span>›</span>";
+  b.onclick=async function(){
+    var email=localStorage.getItem("xrkEmail")||($("profileEmail")&&$("profileEmail").value.trim())||"";
+    try{var ok=await enrollBio(email);if(ok)alert("✅ An kunna Fingerprint / Face ID.");}
+    catch(e){alert("Ba a kunna ba: "+e.message);}
+  };
+  var ref=m.querySelector('[data-a="contact"]');
+  if(ref)m.insertBefore(b,ref);else m.appendChild(b);
+}
+addBioSetting();setInterval(addBioSetting,1000);
+})();
 </script>
+
 </body></html>
